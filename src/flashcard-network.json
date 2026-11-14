@@ -1,0 +1,591 @@
+[
+  {
+    "id": "ftp-control",
+    "port": "21/TCP",
+    "service": "FTP control / explicit FTPS",
+    "purpose": "File Transfer Protocol sends file-transfer commands. Plain FTP does not encrypt credentials or data; explicit FTPS upgrades this control connection with AUTH TLS. Data connections use separate, negotiated ports.",
+    "appendixTerms": [
+      "FTP",
+      "FTPS"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ftp-data",
+    "port": "20/TCP (active FTP source)",
+    "service": "Active FTP data",
+    "purpose": "In classic active FTP, the server initiates the data connection from TCP source port 20 to a client-selected port. Passive FTP uses a negotiated server data port instead.",
+    "appendixTerms": [
+      "FTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ssh",
+    "port": "22/TCP",
+    "service": "SSH / SFTP",
+    "purpose": "Secure Shell provides encrypted remote access. SSH File Transfer Protocol transfers files through SSH; SFTP is different from FTP over TLS (FTPS).",
+    "appendixTerms": [
+      "SSH",
+      "SFTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "telnet",
+    "port": "23/TCP",
+    "service": "Telnet",
+    "purpose": "Remote terminal access without built-in encryption. Use SSH for encrypted remote administration.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "smtp",
+    "port": "25/TCP",
+    "service": "SMTP relay",
+    "purpose": "Simple Mail Transfer Protocol relays mail between mail servers. Encryption requires TLS negotiation and policy; the port alone does not guarantee it.",
+    "appendixTerms": [
+      "SMTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "dns",
+    "port": "53/UDP and TCP",
+    "service": "DNS",
+    "purpose": "Domain Name System resolves names and serves other DNS records. Traditional DNS uses both UDP and TCP; TCP is also used for zone transfers and when needed for larger responses.",
+    "appendixTerms": [
+      "DNS"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "dhcp",
+    "port": "67/UDP server; 68/UDP client",
+    "service": "DHCPv4",
+    "purpose": "Dynamic Host Configuration Protocol supplies IPv4 addresses and network settings. Clients normally send to server port 67; replies target client port 68.",
+    "appendixTerms": [
+      "DHCP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "tftp",
+    "port": "69/UDP (initial request)",
+    "service": "TFTP",
+    "purpose": "Trivial File Transfer Protocol offers simple file transfers without built-in authentication or encryption. The initial request targets UDP 69; the transfer uses negotiated transfer identifiers (ports).",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "http",
+    "port": "80/TCP",
+    "service": "HTTP",
+    "purpose": "Hypertext Transfer Protocol carries web requests and responses. Plain HTTP does not encrypt traffic.",
+    "appendixTerms": [
+      "HTTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "kerberos",
+    "port": "88/UDP and TCP",
+    "service": "Kerberos",
+    "purpose": "Ticket-based authentication through a Key Distribution Center. It uses symmetric cryptography and depends on synchronized clocks.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "pop3",
+    "port": "110/TCP",
+    "service": "POP3",
+    "purpose": "Post Office Protocol version 3 retrieves email. TLS can be negotiated if supported; implicit TLS uses port 995.",
+    "appendixTerms": [
+      "POP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ntp",
+    "port": "123/UDP",
+    "service": "NTP",
+    "purpose": "Network Time Protocol synchronizes clocks, supporting trustworthy timestamps and time-sensitive authentication.",
+    "appendixTerms": [
+      "NTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "imap",
+    "port": "143/TCP",
+    "service": "IMAP",
+    "purpose": "Internet Message Access Protocol accesses and synchronizes server-stored email. STARTTLS can upgrade a connection; implicit TLS uses port 993.",
+    "appendixTerms": [
+      "IMAP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "snmp",
+    "port": "161/UDP",
+    "service": "SNMP queries",
+    "purpose": "Simple Network Management Protocol reads or changes managed-device information. SNMPv3 can provide authentication and encryption when configured with authPriv.",
+    "appendixTerms": [
+      "SNMP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "snmp-trap",
+    "port": "162/UDP",
+    "service": "SNMP notifications",
+    "purpose": "Managed devices send unsolicited traps or acknowledged informs to a monitoring receiver, commonly on UDP 162.",
+    "appendixTerms": [
+      "SNMP"
+    ],
+    "objectiveIds": [
+      "4.4"
+    ],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ldap",
+    "port": "389/TCP",
+    "service": "LDAP",
+    "purpose": "Lightweight Directory Access Protocol queries and updates directory information. StartTLS can protect an LDAP connection on this port; implicit TLS uses port 636.",
+    "appendixTerms": [
+      "LDAP"
+    ],
+    "objectiveIds": [
+      "4.6"
+    ],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "https",
+    "port": "443/TCP",
+    "service": "HTTPS over HTTP/1.1 or HTTP/2",
+    "purpose": "HTTP protected by TLS provides encrypted web communication and authenticates the server through certificates. HTTP/1.1 and HTTP/2 commonly use TCP 443. DNS over HTTPS (DoH) carries DNS queries through HTTPS application endpoints on this transport.",
+    "appendixTerms": [
+      "HTTPS"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "http3",
+    "port": "443/UDP",
+    "service": "HTTP/3 over QUIC",
+    "purpose": "HTTP/3 carries HTTPS over QUIC, which uses UDP and integrates TLS 1.3. Unlike HTTP/1.1 and HTTP/2, its transport is not TCP.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "smb",
+    "port": "445/TCP",
+    "service": "SMB",
+    "purpose": "Server Message Block provides network file and printer sharing. Signing and encryption depend on the version and configuration.",
+    "appendixTerms": [
+      "SMB"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "smtp-tls",
+    "port": "465/TCP",
+    "service": "SMTPS / mail submission with implicit TLS",
+    "purpose": "A mail client submits outgoing mail to a submission server with TLS from the start of the connection. This differs from STARTTLS submission on port 587.",
+    "appendixTerms": [
+      "SMTPS"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ike",
+    "port": "500/UDP",
+    "service": "IKE",
+    "purpose": "Internet Key Exchange authenticates peers and negotiates security associations for IPsec. IPsec ESP itself is IP protocol 50, not a TCP or UDP port.",
+    "appendixTerms": [
+      "IKE"
+    ],
+    "objectiveIds": [
+      "3.2"
+    ],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "syslog",
+    "port": "514/UDP",
+    "service": "Syslog over UDP",
+    "purpose": "Forwards event messages to a log collector. Traditional UDP syslog offers no built-in confidentiality or guaranteed delivery. TLS syslog commonly uses TCP 6514.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "submission",
+    "port": "587/TCP",
+    "service": "SMTP submission with STARTTLS",
+    "purpose": "A mail client submits outgoing mail to a submission server. STARTTLS upgrades the connection to TLS when supported and required by policy.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "ldaps",
+    "port": "636/TCP",
+    "service": "LDAPS",
+    "purpose": "LDAP over TLS protects directory queries and updates with TLS from connection establishment. StartTLS is a separate upgrade mechanism on LDAP port 389.",
+    "appendixTerms": [
+      "LDAP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "imaps",
+    "port": "993/TCP",
+    "service": "IMAP over implicit TLS",
+    "purpose": "Accesses and synchronizes server-stored email with TLS established before IMAP commands.",
+    "appendixTerms": [
+      "IMAP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "pop3s",
+    "port": "995/TCP",
+    "service": "POP3 over implicit TLS",
+    "purpose": "Retrieves email with TLS established before POP3 commands.",
+    "appendixTerms": [
+      "POP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "sql-server",
+    "port": "1433/TCP",
+    "service": "Microsoft SQL Server (default instance)",
+    "purpose": "A default SQL Server instance commonly listens on TCP 1433. Named instances and administrators can select other ports.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "radius",
+    "port": "1812/UDP authentication; 1813/UDP accounting",
+    "service": "RADIUS",
+    "purpose": "Remote Authentication Dial-In User Service centralizes network access authentication, authorization, and accounting. Traditional RADIUS does not encrypt the entire packet.",
+    "appendixTerms": [
+      "RADIUS"
+    ],
+    "objectiveIds": [
+      "4.1",
+      "4.6"
+    ],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "tacacs",
+    "port": "49/TCP",
+    "service": "TACACS+",
+    "purpose": "Terminal Access Controller Access-Control System Plus supports centralized device administration with separate authentication, authorization, and accounting.",
+    "appendixTerms": [
+      "TACACS+"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "rdp",
+    "port": "3389/TCP and UDP",
+    "service": "RDP",
+    "purpose": "Remote Desktop Protocol provides graphical remote access. Modern RDP can use both TCP and UDP; security depends on authentication, TLS, and server configuration.",
+    "appendixTerms": [
+      "RDP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "ipsec-natt",
+    "port": "4500/UDP",
+    "service": "IPsec NAT traversal",
+    "purpose": "Carries UDP-encapsulated IPsec ESP when NAT traversal is negotiated. IKE also uses UDP 4500 after moving to NAT traversal.",
+    "appendixTerms": [
+      "IPSec"
+    ],
+    "objectiveIds": [
+      "3.2"
+    ],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "winrm-http",
+    "port": "5985/TCP",
+    "service": "WinRM over HTTP",
+    "purpose": "Windows Remote Management supports remote administration using WS-Management. This is the HTTP listener; message protection depends on the authentication mechanism and configuration.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "winrm-https",
+    "port": "5986/TCP",
+    "service": "WinRM over HTTPS",
+    "purpose": "Windows Remote Management uses TLS for its HTTPS listener, providing transport encryption and certificate-based server authentication.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "syslog-tls",
+    "port": "6514/TCP",
+    "service": "Syslog over TLS",
+    "purpose": "Transports event messages through TLS to protect logs in transit. TCP also provides reliable, ordered transport.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "ftps-implicit",
+    "port": "990/TCP",
+    "service": "FTPS with implicit TLS",
+    "purpose": "The FTP control connection starts inside TLS. Data channels are separate and depend on the server configuration; implicit FTPS is distinct from explicit AUTH TLS on TCP 21.",
+    "appendixTerms": [
+      "FTPS"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "dns-tls",
+    "port": "853/TCP",
+    "service": "DNS over TLS (DoT)",
+    "purpose": "Protects DNS queries and responses inside a TLS connection, commonly on TCP 853. Encryption in transit does not by itself make DNS answers authentic; DNSSEC serves a different purpose.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "dhcpv6",
+    "port": "547/UDP server; 546/UDP client",
+    "service": "DHCPv6",
+    "purpose": "Supplies IPv6 configuration to clients. Clients use UDP 546 and servers or relays use UDP 547. IPv6 router advertisements, rather than DHCPv6, normally identify the default router.",
+    "appendixTerms": [
+      "DHCP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "bgp",
+    "port": "179/TCP",
+    "service": "BGP",
+    "purpose": "Border Gateway Protocol exchanges reachability information between autonomous systems. Protect routing sessions and validate route announcements; BGP is not a VPN encryption protocol.",
+    "appendixTerms": [
+      "BGP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "l2tp",
+    "port": "1701/UDP",
+    "service": "L2TP",
+    "purpose": "Layer 2 Tunneling Protocol transports PPP sessions. L2TP does not supply encryption itself; L2TP/IPsec adds IPsec protection and its associated negotiation/NAT-traversal requirements.",
+    "appendixTerms": [
+      "L2TP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "pptp",
+    "port": "1723/TCP control; GRE IP protocol 47",
+    "service": "PPTP",
+    "purpose": "A legacy VPN tunnel whose control channel uses TCP 1723 and data uses GRE. GRE 47 is an IP protocol number, not a port. PPTP is unsuitable for new secure remote-access designs.",
+    "appendixTerms": [
+      "PPTP"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "irc",
+    "port": "6667/TCP (common default)",
+    "service": "IRC",
+    "purpose": "Internet Relay Chat supports real-time text channels and messaging. TCP 6667 is a common traditional listener, but servers can choose other ports; plain IRC has no inherent transport encryption. TLS-protected IRC commonly uses TCP 6697.",
+    "appendixTerms": [
+      "IRC"
+    ],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "appendix"
+  },
+  {
+    "id": "sip",
+    "port": "5060/UDP or TCP",
+    "service": "SIP signaling",
+    "purpose": "Session Initiation Protocol establishes, changes, and ends communication sessions such as voice calls. It is signaling; media commonly travels separately using RTP or SRTP.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  },
+  {
+    "id": "sips",
+    "port": "5061/TCP (TLS)",
+    "service": "SIP over TLS",
+    "purpose": "Protects SIP signaling with TLS, commonly on TCP 5061. Signaling protection does not automatically encrypt the media stream; SRTP addresses media protection.",
+    "appendixTerms": [],
+    "objectiveIds": [],
+    "references": [
+      "https://www.iana.org/assignments/service-names-port-numbers/"
+    ],
+    "scope": "study-extension"
+  }
+]

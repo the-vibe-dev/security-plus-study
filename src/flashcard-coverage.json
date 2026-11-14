@@ -1,0 +1,4120 @@
+{
+  "schemaVersion": 1,
+  "exam": "SY0-701",
+  "objectivesVersion": "6.0",
+  "sourceUrl": "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-701-exam-objectives-(6-0).pdf",
+  "sourceSha256": "4310b407495a6e0d04405dffbb64feb4fa8735abeb5c6787dce6f8a0196b6f93",
+  "acronymEntries": [
+    {
+      "term": "2FA",
+      "context": null,
+      "cardId": "acronym-mfa",
+      "page": 17,
+      "meaningId": "acronym-2fa"
+    },
+    {
+      "term": "3DES",
+      "context": null,
+      "cardId": "acronym-3des",
+      "page": 17,
+      "meaningId": "acronym-3des"
+    },
+    {
+      "term": "AAA",
+      "context": null,
+      "cardId": "acronym-aaa",
+      "page": 17,
+      "meaningId": "acronym-aaa"
+    },
+    {
+      "term": "ACL",
+      "context": null,
+      "cardId": "acronym-acl",
+      "page": 17,
+      "meaningId": "acronym-acl"
+    },
+    {
+      "term": "AES",
+      "context": null,
+      "cardId": "acronym-aes",
+      "page": 17,
+      "meaningId": "acronym-aes"
+    },
+    {
+      "term": "AES-256",
+      "context": null,
+      "cardId": "acronym-aes-256",
+      "page": 17,
+      "meaningId": "acronym-aes-256"
+    },
+    {
+      "term": "AH",
+      "context": null,
+      "cardId": "acronym-ah",
+      "page": 17,
+      "meaningId": "acronym-ah"
+    },
+    {
+      "term": "AI",
+      "context": null,
+      "cardId": "acronym-ai",
+      "page": 17,
+      "meaningId": "acronym-ai"
+    },
+    {
+      "term": "AIS",
+      "context": null,
+      "cardId": "acronym-ais",
+      "page": 17,
+      "meaningId": "acronym-ais"
+    },
+    {
+      "term": "ALE",
+      "context": null,
+      "cardId": "acronym-ale",
+      "page": 17,
+      "meaningId": "acronym-ale"
+    },
+    {
+      "term": "AP",
+      "context": null,
+      "cardId": "acronym-ap",
+      "page": 17,
+      "meaningId": "acronym-ap"
+    },
+    {
+      "term": "API",
+      "context": null,
+      "cardId": "acronym-api",
+      "page": 17,
+      "meaningId": "acronym-api"
+    },
+    {
+      "term": "APT",
+      "context": null,
+      "cardId": "acronym-apt",
+      "page": 17,
+      "meaningId": "acronym-apt"
+    },
+    {
+      "term": "ARO",
+      "context": null,
+      "cardId": "acronym-aro",
+      "page": 17,
+      "meaningId": "acronym-aro"
+    },
+    {
+      "term": "ARP",
+      "context": null,
+      "cardId": "acronym-arp",
+      "page": 17,
+      "meaningId": "acronym-arp"
+    },
+    {
+      "term": "ASLR",
+      "context": null,
+      "cardId": "acronym-aslr",
+      "page": 17,
+      "meaningId": "acronym-aslr"
+    },
+    {
+      "term": "ATT&CK",
+      "context": null,
+      "cardId": "acronym-att-ck",
+      "page": 17,
+      "meaningId": "acronym-att-ck"
+    },
+    {
+      "term": "AUP",
+      "context": null,
+      "cardId": "acronym-aup",
+      "page": 17,
+      "meaningId": "acronym-aup"
+    },
+    {
+      "term": "AV",
+      "context": null,
+      "cardId": "acronym-av",
+      "page": 17,
+      "meaningId": "acronym-av"
+    },
+    {
+      "term": "BASH",
+      "context": null,
+      "cardId": "acronym-bash",
+      "page": 17,
+      "meaningId": "acronym-bash"
+    },
+    {
+      "term": "BCP",
+      "context": null,
+      "cardId": "acronym-bcp",
+      "page": 17,
+      "meaningId": "acronym-bcp"
+    },
+    {
+      "term": "BGP",
+      "context": null,
+      "cardId": "port-bgp",
+      "page": 17,
+      "meaningId": "acronym-bgp"
+    },
+    {
+      "term": "BIA",
+      "context": null,
+      "cardId": "acronym-bia",
+      "page": 17,
+      "meaningId": "acronym-bia"
+    },
+    {
+      "term": "BIOS",
+      "context": null,
+      "cardId": "acronym-bios",
+      "page": 17,
+      "meaningId": "acronym-bios"
+    },
+    {
+      "term": "BPA",
+      "context": null,
+      "cardId": "acronym-bpa",
+      "page": 17,
+      "meaningId": "acronym-bpa"
+    },
+    {
+      "term": "BPDU",
+      "context": null,
+      "cardId": "acronym-bpdu",
+      "page": 17,
+      "meaningId": "acronym-bpdu"
+    },
+    {
+      "term": "BYOD",
+      "context": null,
+      "cardId": "acronym-byod",
+      "page": 17,
+      "meaningId": "acronym-byod"
+    },
+    {
+      "term": "CA",
+      "context": null,
+      "cardId": "acronym-ca",
+      "page": 17,
+      "meaningId": "acronym-ca"
+    },
+    {
+      "term": "CAPTCHA",
+      "context": null,
+      "cardId": "acronym-captcha",
+      "page": 17,
+      "meaningId": "acronym-captcha"
+    },
+    {
+      "term": "CAR",
+      "context": null,
+      "cardId": "acronym-car",
+      "page": 17,
+      "meaningId": "acronym-car"
+    },
+    {
+      "term": "CASB",
+      "context": null,
+      "cardId": "acronym-casb",
+      "page": 17,
+      "meaningId": "acronym-casb"
+    },
+    {
+      "term": "CBC",
+      "context": null,
+      "cardId": "acronym-cbc",
+      "page": 17,
+      "meaningId": "acronym-cbc"
+    },
+    {
+      "term": "CCMP",
+      "context": null,
+      "cardId": "acronym-ccmp",
+      "page": 17,
+      "meaningId": "acronym-ccmp"
+    },
+    {
+      "term": "CCTV",
+      "context": null,
+      "cardId": "acronym-cctv",
+      "page": 17,
+      "meaningId": "acronym-cctv"
+    },
+    {
+      "term": "CERT",
+      "context": null,
+      "cardId": "acronym-cert",
+      "page": 17,
+      "meaningId": "acronym-cert"
+    },
+    {
+      "term": "CFB",
+      "context": null,
+      "cardId": "acronym-cfb",
+      "page": 17,
+      "meaningId": "acronym-cfb"
+    },
+    {
+      "term": "CHAP",
+      "context": null,
+      "cardId": "acronym-chap",
+      "page": 17,
+      "meaningId": "acronym-chap"
+    },
+    {
+      "term": "CIA",
+      "context": null,
+      "cardId": "acronym-cia",
+      "page": 17,
+      "meaningId": "acronym-cia"
+    },
+    {
+      "term": "CIO",
+      "context": null,
+      "cardId": "acronym-cio",
+      "page": 17,
+      "meaningId": "acronym-cio"
+    },
+    {
+      "term": "CIRT",
+      "context": null,
+      "cardId": "acronym-cirt",
+      "page": 17,
+      "meaningId": "acronym-cirt"
+    },
+    {
+      "term": "CMS",
+      "context": null,
+      "cardId": "acronym-cms",
+      "page": 17,
+      "meaningId": "acronym-cms"
+    },
+    {
+      "term": "COBO",
+      "context": null,
+      "cardId": "acronym-cobo",
+      "page": 17,
+      "meaningId": "acronym-cobo"
+    },
+    {
+      "term": "COOP",
+      "context": null,
+      "cardId": "acronym-coop",
+      "page": 17,
+      "meaningId": "acronym-coop"
+    },
+    {
+      "term": "COPE",
+      "context": null,
+      "cardId": "acronym-cope",
+      "page": 17,
+      "meaningId": "acronym-cope"
+    },
+    {
+      "term": "CP",
+      "context": null,
+      "cardId": "acronym-cp",
+      "page": 17,
+      "meaningId": "acronym-cp"
+    },
+    {
+      "term": "CRC",
+      "context": null,
+      "cardId": "acronym-crc",
+      "page": 17,
+      "meaningId": "acronym-crc"
+    },
+    {
+      "term": "CRL",
+      "context": null,
+      "cardId": "acronym-crl",
+      "page": 17,
+      "meaningId": "acronym-crl"
+    },
+    {
+      "term": "CSO",
+      "context": null,
+      "cardId": "acronym-cso",
+      "page": 17,
+      "meaningId": "acronym-cso"
+    },
+    {
+      "term": "CSP",
+      "context": null,
+      "cardId": "acronym-csp",
+      "page": 17,
+      "meaningId": "acronym-csp"
+    },
+    {
+      "term": "CSR",
+      "context": null,
+      "cardId": "acronym-csr",
+      "page": 17,
+      "meaningId": "acronym-csr"
+    },
+    {
+      "term": "CSRF",
+      "context": null,
+      "cardId": "acronym-csrf",
+      "page": 17,
+      "meaningId": "acronym-csrf"
+    },
+    {
+      "term": "CSU",
+      "context": null,
+      "cardId": "acronym-csu",
+      "page": 17,
+      "meaningId": "acronym-csu"
+    },
+    {
+      "term": "CTM",
+      "context": null,
+      "cardId": "acronym-ctm",
+      "page": 17,
+      "meaningId": "acronym-ctm"
+    },
+    {
+      "term": "CTO",
+      "context": null,
+      "cardId": "acronym-cto",
+      "page": 17,
+      "meaningId": "acronym-cto"
+    },
+    {
+      "term": "CVE",
+      "context": null,
+      "cardId": "acronym-cve",
+      "page": 17,
+      "meaningId": "acronym-cve"
+    },
+    {
+      "term": "CVSS",
+      "context": null,
+      "cardId": "acronym-cvss",
+      "page": 17,
+      "meaningId": "acronym-cvss"
+    },
+    {
+      "term": "CYOD",
+      "context": null,
+      "cardId": "acronym-cyod",
+      "page": 17,
+      "meaningId": "acronym-cyod"
+    },
+    {
+      "term": "DAC",
+      "context": null,
+      "cardId": "acronym-dac",
+      "page": 17,
+      "meaningId": "acronym-dac"
+    },
+    {
+      "term": "DBA",
+      "context": null,
+      "cardId": "acronym-dba",
+      "page": 17,
+      "meaningId": "acronym-dba"
+    },
+    {
+      "term": "DDoS",
+      "context": null,
+      "cardId": "acronym-ddos",
+      "page": 17,
+      "meaningId": "acronym-ddos"
+    },
+    {
+      "term": "DEP",
+      "context": null,
+      "cardId": "acronym-dep",
+      "page": 17,
+      "meaningId": "acronym-dep"
+    },
+    {
+      "term": "DES",
+      "context": null,
+      "cardId": "acronym-des",
+      "page": 17,
+      "meaningId": "acronym-des"
+    },
+    {
+      "term": "DHCP",
+      "context": null,
+      "cardId": "port-dhcp",
+      "page": 17,
+      "meaningId": "acronym-dhcp"
+    },
+    {
+      "term": "DHE",
+      "context": null,
+      "cardId": "acronym-dhe",
+      "page": 17,
+      "meaningId": "acronym-dhe"
+    },
+    {
+      "term": "DKIM",
+      "context": null,
+      "cardId": "acronym-dkim",
+      "page": 17,
+      "meaningId": "acronym-dkim"
+    },
+    {
+      "term": "DLL",
+      "context": null,
+      "cardId": "acronym-dll",
+      "page": 17,
+      "meaningId": "acronym-dll"
+    },
+    {
+      "term": "DLP",
+      "context": null,
+      "cardId": "acronym-dlp",
+      "page": 17,
+      "meaningId": "acronym-dlp"
+    },
+    {
+      "term": "DMARC",
+      "context": null,
+      "cardId": "acronym-dmarc",
+      "page": 17,
+      "meaningId": "acronym-dmarc"
+    },
+    {
+      "term": "DNAT",
+      "context": null,
+      "cardId": "acronym-nat",
+      "page": 17,
+      "meaningId": "acronym-dnat"
+    },
+    {
+      "term": "DNS",
+      "context": null,
+      "cardId": "port-dns",
+      "page": 18,
+      "meaningId": "acronym-dns"
+    },
+    {
+      "term": "DNSSEC",
+      "context": null,
+      "cardId": "acronym-dnssec",
+      "page": 18,
+      "meaningId": "acronym-dnssec"
+    },
+    {
+      "term": "DoS",
+      "context": null,
+      "cardId": "acronym-dos",
+      "page": 18,
+      "meaningId": "acronym-dos"
+    },
+    {
+      "term": "DPO",
+      "context": null,
+      "cardId": "acronym-dpo",
+      "page": 18,
+      "meaningId": "acronym-dpo"
+    },
+    {
+      "term": "DRP",
+      "context": null,
+      "cardId": "acronym-drp",
+      "page": 18,
+      "meaningId": "acronym-drp"
+    },
+    {
+      "term": "DSA",
+      "context": null,
+      "cardId": "acronym-dsa",
+      "page": 18,
+      "meaningId": "acronym-dsa"
+    },
+    {
+      "term": "DSL",
+      "context": null,
+      "cardId": "acronym-dsl",
+      "page": 18,
+      "meaningId": "acronym-dsl"
+    },
+    {
+      "term": "EAP",
+      "context": null,
+      "cardId": "acronym-eap",
+      "page": 18,
+      "meaningId": "acronym-eap"
+    },
+    {
+      "term": "ECB",
+      "context": null,
+      "cardId": "acronym-ecb",
+      "page": 18,
+      "meaningId": "acronym-ecb"
+    },
+    {
+      "term": "ECC",
+      "context": null,
+      "cardId": "acronym-ecc",
+      "page": 18,
+      "meaningId": "acronym-ecc"
+    },
+    {
+      "term": "ECDHE",
+      "context": null,
+      "cardId": "acronym-ecdhe",
+      "page": 18,
+      "meaningId": "acronym-ecdhe"
+    },
+    {
+      "term": "ECDSA",
+      "context": null,
+      "cardId": "acronym-ecdsa",
+      "page": 18,
+      "meaningId": "acronym-ecdsa"
+    },
+    {
+      "term": "EDR",
+      "context": null,
+      "cardId": "acronym-edr",
+      "page": 18,
+      "meaningId": "acronym-edr"
+    },
+    {
+      "term": "EFS",
+      "context": null,
+      "cardId": "acronym-efs",
+      "page": 18,
+      "meaningId": "acronym-efs"
+    },
+    {
+      "term": "ERP",
+      "context": null,
+      "cardId": "acronym-erp",
+      "page": 18,
+      "meaningId": "acronym-erp"
+    },
+    {
+      "term": "ESN",
+      "context": null,
+      "cardId": "acronym-esn",
+      "page": 18,
+      "meaningId": "acronym-esn"
+    },
+    {
+      "term": "ESP",
+      "context": null,
+      "cardId": "acronym-esp",
+      "page": 18,
+      "meaningId": "acronym-esp"
+    },
+    {
+      "term": "EULA",
+      "context": null,
+      "cardId": "acronym-eula",
+      "page": 18,
+      "meaningId": "acronym-eula"
+    },
+    {
+      "term": "FACL",
+      "context": null,
+      "cardId": "acronym-facl",
+      "page": 18,
+      "meaningId": "acronym-facl"
+    },
+    {
+      "term": "FDE",
+      "context": null,
+      "cardId": "acronym-fde",
+      "page": 18,
+      "meaningId": "acronym-fde"
+    },
+    {
+      "term": "FIM",
+      "context": null,
+      "cardId": "acronym-fim",
+      "page": 18,
+      "meaningId": "acronym-fim"
+    },
+    {
+      "term": "FPGA",
+      "context": null,
+      "cardId": "acronym-fpga",
+      "page": 18,
+      "meaningId": "acronym-fpga"
+    },
+    {
+      "term": "FRR",
+      "context": null,
+      "cardId": "acronym-frr",
+      "page": 18,
+      "meaningId": "acronym-frr"
+    },
+    {
+      "term": "FTP",
+      "context": null,
+      "cardId": "port-ftp-control",
+      "page": 18,
+      "meaningId": "acronym-ftp"
+    },
+    {
+      "term": "FTPS",
+      "context": null,
+      "cardId": "port-ftps-implicit",
+      "page": 18,
+      "meaningId": "acronym-ftps"
+    },
+    {
+      "term": "GCM",
+      "context": null,
+      "cardId": "acronym-gcm",
+      "page": 18,
+      "meaningId": "acronym-gcm"
+    },
+    {
+      "term": "GDPR",
+      "context": null,
+      "cardId": "acronym-gdpr",
+      "page": 18,
+      "meaningId": "acronym-gdpr"
+    },
+    {
+      "term": "GPG",
+      "context": null,
+      "cardId": "acronym-gpg",
+      "page": 18,
+      "meaningId": "acronym-gpg"
+    },
+    {
+      "term": "GPO",
+      "context": null,
+      "cardId": "acronym-gpo",
+      "page": 18,
+      "meaningId": "acronym-gpo"
+    },
+    {
+      "term": "GPS",
+      "context": null,
+      "cardId": "acronym-gps",
+      "page": 18,
+      "meaningId": "acronym-gps"
+    },
+    {
+      "term": "GPU",
+      "context": null,
+      "cardId": "acronym-gpu",
+      "page": 18,
+      "meaningId": "acronym-gpu"
+    },
+    {
+      "term": "GRE",
+      "context": null,
+      "cardId": "acronym-gre",
+      "page": 18,
+      "meaningId": "acronym-gre"
+    },
+    {
+      "term": "HA",
+      "context": null,
+      "cardId": "acronym-ha",
+      "page": 18,
+      "meaningId": "acronym-ha"
+    },
+    {
+      "term": "HDD",
+      "context": null,
+      "cardId": "acronym-hdd",
+      "page": 18,
+      "meaningId": "acronym-hdd"
+    },
+    {
+      "term": "HIDS",
+      "context": null,
+      "cardId": "acronym-hids",
+      "page": 18,
+      "meaningId": "acronym-hids"
+    },
+    {
+      "term": "HIPS",
+      "context": null,
+      "cardId": "acronym-hips",
+      "page": 18,
+      "meaningId": "acronym-hips"
+    },
+    {
+      "term": "HMAC",
+      "context": null,
+      "cardId": "acronym-hmac",
+      "page": 18,
+      "meaningId": "acronym-hmac"
+    },
+    {
+      "term": "HOTP",
+      "context": null,
+      "cardId": "acronym-hotp",
+      "page": 18,
+      "meaningId": "acronym-hotp"
+    },
+    {
+      "term": "HSM",
+      "context": null,
+      "cardId": "acronym-hsm",
+      "page": 18,
+      "meaningId": "acronym-hsm"
+    },
+    {
+      "term": "HTML",
+      "context": null,
+      "cardId": "acronym-html",
+      "page": 18,
+      "meaningId": "acronym-html"
+    },
+    {
+      "term": "HTTP",
+      "context": null,
+      "cardId": "port-http",
+      "page": 18,
+      "meaningId": "acronym-http"
+    },
+    {
+      "term": "HTTPS",
+      "context": null,
+      "cardId": "port-https",
+      "page": 18,
+      "meaningId": "acronym-https"
+    },
+    {
+      "term": "HVAC",
+      "context": null,
+      "cardId": "acronym-hvac",
+      "page": 18,
+      "meaningId": "acronym-hvac"
+    },
+    {
+      "term": "IaaS",
+      "context": null,
+      "cardId": "acronym-iaas",
+      "page": 18,
+      "meaningId": "acronym-iaas"
+    },
+    {
+      "term": "IaC",
+      "context": null,
+      "cardId": "acronym-iac",
+      "page": 18,
+      "meaningId": "acronym-iac"
+    },
+    {
+      "term": "IAM",
+      "context": null,
+      "cardId": "acronym-iam",
+      "page": 18,
+      "meaningId": "acronym-iam"
+    },
+    {
+      "term": "ICMP",
+      "context": null,
+      "cardId": "acronym-icmp",
+      "page": 18,
+      "meaningId": "acronym-icmp"
+    },
+    {
+      "term": "ICS",
+      "context": null,
+      "cardId": "acronym-scada",
+      "page": 18,
+      "meaningId": "acronym-ics"
+    },
+    {
+      "term": "IDEA",
+      "context": null,
+      "cardId": "acronym-idea",
+      "page": 18,
+      "meaningId": "acronym-idea"
+    },
+    {
+      "term": "IDF",
+      "context": null,
+      "cardId": "acronym-idf",
+      "page": 18,
+      "meaningId": "acronym-idf"
+    },
+    {
+      "term": "IdP",
+      "context": null,
+      "cardId": "acronym-idp",
+      "page": 18,
+      "meaningId": "acronym-idp"
+    },
+    {
+      "term": "IDS",
+      "context": null,
+      "cardId": "acronym-ids",
+      "page": 18,
+      "meaningId": "acronym-ids"
+    },
+    {
+      "term": "IEEE",
+      "context": null,
+      "cardId": "acronym-ieee",
+      "page": 18,
+      "meaningId": "acronym-ieee"
+    },
+    {
+      "term": "IKE",
+      "context": null,
+      "cardId": "port-ike",
+      "page": 18,
+      "meaningId": "acronym-ike"
+    },
+    {
+      "term": "IM",
+      "context": null,
+      "cardId": "acronym-im",
+      "page": 18,
+      "meaningId": "acronym-im"
+    },
+    {
+      "term": "IMAP",
+      "context": null,
+      "cardId": "port-imap",
+      "page": 18,
+      "meaningId": "acronym-imap"
+    },
+    {
+      "term": "IoC",
+      "context": null,
+      "cardId": "acronym-ioc",
+      "page": 18,
+      "meaningId": "acronym-ioc"
+    },
+    {
+      "term": "IoT",
+      "context": null,
+      "cardId": "acronym-iot",
+      "page": 18,
+      "meaningId": "acronym-iot"
+    },
+    {
+      "term": "IP",
+      "context": null,
+      "cardId": "acronym-ip",
+      "page": 18,
+      "meaningId": "acronym-ip"
+    },
+    {
+      "term": "IPS",
+      "context": null,
+      "cardId": "acronym-ips",
+      "page": 18,
+      "meaningId": "acronym-ips"
+    },
+    {
+      "term": "IPSec",
+      "context": null,
+      "cardId": "acronym-ipsec",
+      "page": 18,
+      "meaningId": "acronym-ipsec"
+    },
+    {
+      "term": "IR",
+      "context": null,
+      "cardId": "acronym-ir",
+      "page": 18,
+      "meaningId": "acronym-ir"
+    },
+    {
+      "term": "IRC",
+      "context": null,
+      "cardId": "port-irc",
+      "page": 18,
+      "meaningId": "acronym-irc"
+    },
+    {
+      "term": "IRP",
+      "context": null,
+      "cardId": "acronym-irp",
+      "page": 18,
+      "meaningId": "acronym-irp"
+    },
+    {
+      "term": "ISO",
+      "context": null,
+      "cardId": "acronym-iso",
+      "page": 18,
+      "meaningId": "acronym-iso"
+    },
+    {
+      "term": "ISP",
+      "context": null,
+      "cardId": "acronym-isp",
+      "page": 18,
+      "meaningId": "acronym-isp"
+    },
+    {
+      "term": "ISSO",
+      "context": null,
+      "cardId": "acronym-isso",
+      "page": 18,
+      "meaningId": "acronym-isso"
+    },
+    {
+      "term": "IV",
+      "context": null,
+      "cardId": "acronym-iv",
+      "page": 18,
+      "meaningId": "acronym-iv"
+    },
+    {
+      "term": "KDC",
+      "context": null,
+      "cardId": "acronym-kdc",
+      "page": 18,
+      "meaningId": "acronym-kdc"
+    },
+    {
+      "term": "KEK",
+      "context": null,
+      "cardId": "acronym-kek",
+      "page": 18,
+      "meaningId": "acronym-kek"
+    },
+    {
+      "term": "L2TP",
+      "context": null,
+      "cardId": "port-l2tp",
+      "page": 18,
+      "meaningId": "acronym-l2tp"
+    },
+    {
+      "term": "LAN",
+      "context": null,
+      "cardId": "acronym-lan",
+      "page": 18,
+      "meaningId": "acronym-lan"
+    },
+    {
+      "term": "LDAP",
+      "context": null,
+      "cardId": "port-ldap",
+      "page": 18,
+      "meaningId": "acronym-ldap"
+    },
+    {
+      "term": "LEAP",
+      "context": null,
+      "cardId": "acronym-leap",
+      "page": 18,
+      "meaningId": "acronym-leap"
+    },
+    {
+      "term": "MaaS",
+      "context": null,
+      "cardId": "acronym-maas",
+      "page": 18,
+      "meaningId": "acronym-maas"
+    },
+    {
+      "term": "MAC",
+      "context": "access policy",
+      "cardId": "acronym-mac-mandatory-access-control",
+      "page": 18,
+      "meaningId": "acronym-mac-mandatory-access-control"
+    },
+    {
+      "term": "MAC",
+      "context": "network interface",
+      "cardId": "acronym-mac-media-access-control",
+      "page": 18,
+      "meaningId": "acronym-mac-media-access-control"
+    },
+    {
+      "term": "MAC",
+      "context": "cryptographic integrity",
+      "cardId": "acronym-mac-message-authentication-code",
+      "page": 18,
+      "meaningId": "acronym-mac-message-authentication-code"
+    },
+    {
+      "term": "MAN",
+      "context": null,
+      "cardId": "acronym-man",
+      "page": 18,
+      "meaningId": "acronym-man"
+    },
+    {
+      "term": "MBR",
+      "context": null,
+      "cardId": "acronym-mbr",
+      "page": 18,
+      "meaningId": "acronym-mbr"
+    },
+    {
+      "term": "MD5",
+      "context": null,
+      "cardId": "acronym-md5",
+      "page": 18,
+      "meaningId": "acronym-md5"
+    },
+    {
+      "term": "MDF",
+      "context": null,
+      "cardId": "acronym-mdf",
+      "page": 18,
+      "meaningId": "acronym-mdf"
+    },
+    {
+      "term": "MDM",
+      "context": null,
+      "cardId": "acronym-mdm",
+      "page": 18,
+      "meaningId": "acronym-mdm"
+    },
+    {
+      "term": "MFA",
+      "context": null,
+      "cardId": "acronym-mfa",
+      "page": 18,
+      "meaningId": "acronym-mfa"
+    },
+    {
+      "term": "MFD",
+      "context": null,
+      "cardId": "acronym-mfd",
+      "page": 18,
+      "meaningId": "acronym-mfd"
+    },
+    {
+      "term": "MFP",
+      "context": null,
+      "cardId": "acronym-mfp",
+      "page": 18,
+      "meaningId": "acronym-mfp"
+    },
+    {
+      "term": "ML",
+      "context": null,
+      "cardId": "acronym-ml",
+      "page": 18,
+      "meaningId": "acronym-ml"
+    },
+    {
+      "term": "MMS",
+      "context": null,
+      "cardId": "acronym-sms",
+      "page": 18,
+      "meaningId": "acronym-mms"
+    },
+    {
+      "term": "MOA",
+      "context": null,
+      "cardId": "acronym-moa",
+      "page": 18,
+      "meaningId": "acronym-moa"
+    },
+    {
+      "term": "MOU",
+      "context": null,
+      "cardId": "acronym-mou",
+      "page": 18,
+      "meaningId": "acronym-mou"
+    },
+    {
+      "term": "MPLS",
+      "context": null,
+      "cardId": "acronym-mpls",
+      "page": 18,
+      "meaningId": "acronym-mpls"
+    },
+    {
+      "term": "MSA",
+      "context": null,
+      "cardId": "acronym-msa",
+      "page": 18,
+      "meaningId": "acronym-msa"
+    },
+    {
+      "term": "MSCHAP",
+      "context": null,
+      "cardId": "acronym-mschap",
+      "page": 18,
+      "meaningId": "acronym-mschap"
+    },
+    {
+      "term": "MSP",
+      "context": null,
+      "cardId": "acronym-msp",
+      "page": 19,
+      "meaningId": "acronym-msp"
+    },
+    {
+      "term": "MSSP",
+      "context": null,
+      "cardId": "acronym-mssp",
+      "page": 19,
+      "meaningId": "acronym-mssp"
+    },
+    {
+      "term": "MTBF",
+      "context": null,
+      "cardId": "acronym-mtbf",
+      "page": 19,
+      "meaningId": "acronym-mtbf"
+    },
+    {
+      "term": "MTTF",
+      "context": null,
+      "cardId": "acronym-mttf",
+      "page": 19,
+      "meaningId": "acronym-mttf"
+    },
+    {
+      "term": "MTTR",
+      "context": null,
+      "cardId": "acronym-mttr",
+      "page": 19,
+      "meaningId": "acronym-mttr"
+    },
+    {
+      "term": "MTU",
+      "context": null,
+      "cardId": "acronym-mtu",
+      "page": 19,
+      "meaningId": "acronym-mtu"
+    },
+    {
+      "term": "NAC",
+      "context": null,
+      "cardId": "acronym-nac",
+      "page": 19,
+      "meaningId": "acronym-nac"
+    },
+    {
+      "term": "NAT",
+      "context": null,
+      "cardId": "acronym-nat",
+      "page": 19,
+      "meaningId": "acronym-nat"
+    },
+    {
+      "term": "NDA",
+      "context": null,
+      "cardId": "acronym-nda",
+      "page": 19,
+      "meaningId": "acronym-nda"
+    },
+    {
+      "term": "NFC",
+      "context": null,
+      "cardId": "acronym-nfc",
+      "page": 19,
+      "meaningId": "acronym-nfc"
+    },
+    {
+      "term": "NGFW",
+      "context": null,
+      "cardId": "acronym-ngfw",
+      "page": 19,
+      "meaningId": "acronym-ngfw"
+    },
+    {
+      "term": "NIDS",
+      "context": null,
+      "cardId": "acronym-nids",
+      "page": 19,
+      "meaningId": "acronym-nids"
+    },
+    {
+      "term": "NIPS",
+      "context": null,
+      "cardId": "acronym-nips",
+      "page": 19,
+      "meaningId": "acronym-nips"
+    },
+    {
+      "term": "NIST",
+      "context": null,
+      "cardId": "acronym-nist",
+      "page": 19,
+      "meaningId": "acronym-nist"
+    },
+    {
+      "term": "NTFS",
+      "context": null,
+      "cardId": "acronym-ntfs",
+      "page": 19,
+      "meaningId": "acronym-ntfs"
+    },
+    {
+      "term": "NTLM",
+      "context": null,
+      "cardId": "acronym-ntlm",
+      "page": 19,
+      "meaningId": "acronym-ntlm"
+    },
+    {
+      "term": "NTP",
+      "context": null,
+      "cardId": "port-ntp",
+      "page": 19,
+      "meaningId": "acronym-ntp"
+    },
+    {
+      "term": "OAUTH",
+      "context": null,
+      "cardId": "acronym-oauth",
+      "page": 19,
+      "meaningId": "acronym-oauth"
+    },
+    {
+      "term": "OCSP",
+      "context": null,
+      "cardId": "acronym-ocsp",
+      "page": 19,
+      "meaningId": "acronym-ocsp"
+    },
+    {
+      "term": "OID",
+      "context": null,
+      "cardId": "acronym-oid",
+      "page": 19,
+      "meaningId": "acronym-oid"
+    },
+    {
+      "term": "OS",
+      "context": null,
+      "cardId": "acronym-os",
+      "page": 19,
+      "meaningId": "acronym-os"
+    },
+    {
+      "term": "OSINT",
+      "context": null,
+      "cardId": "acronym-osint",
+      "page": 19,
+      "meaningId": "acronym-osint"
+    },
+    {
+      "term": "OSPF",
+      "context": null,
+      "cardId": "acronym-ospf",
+      "page": 19,
+      "meaningId": "acronym-ospf"
+    },
+    {
+      "term": "OT",
+      "context": null,
+      "cardId": "acronym-ot",
+      "page": 19,
+      "meaningId": "acronym-ot"
+    },
+    {
+      "term": "OTA",
+      "context": null,
+      "cardId": "acronym-ota",
+      "page": 19,
+      "meaningId": "acronym-ota"
+    },
+    {
+      "term": "OVAL",
+      "context": null,
+      "cardId": "acronym-oval",
+      "page": 19,
+      "meaningId": "acronym-oval"
+    },
+    {
+      "term": "P12",
+      "context": null,
+      "cardId": "acronym-p12",
+      "page": 19,
+      "meaningId": "acronym-p12"
+    },
+    {
+      "term": "P2P",
+      "context": null,
+      "cardId": "acronym-p2p",
+      "page": 19,
+      "meaningId": "acronym-p2p"
+    },
+    {
+      "term": "PaaS",
+      "context": null,
+      "cardId": "acronym-paas",
+      "page": 19,
+      "meaningId": "acronym-paas"
+    },
+    {
+      "term": "PAC",
+      "context": null,
+      "cardId": "acronym-pac",
+      "page": 19,
+      "meaningId": "acronym-pac"
+    },
+    {
+      "term": "PAM",
+      "context": "privileged accounts",
+      "cardId": "acronym-pam-privileged-access-management",
+      "page": 19,
+      "meaningId": "acronym-pam-privileged-access-management"
+    },
+    {
+      "term": "PAM",
+      "context": "Linux authentication",
+      "cardId": "acronym-pam-pluggable-authentication-modules",
+      "page": 19,
+      "meaningId": "acronym-pam-pluggable-authentication-modules"
+    },
+    {
+      "term": "PAP",
+      "context": null,
+      "cardId": "acronym-pap",
+      "page": 19,
+      "meaningId": "acronym-pap"
+    },
+    {
+      "term": "PAT",
+      "context": null,
+      "cardId": "acronym-nat",
+      "page": 19,
+      "meaningId": "acronym-pat"
+    },
+    {
+      "term": "PBKDF2",
+      "context": null,
+      "cardId": "acronym-pbkdf2",
+      "page": 19,
+      "meaningId": "acronym-pbkdf2"
+    },
+    {
+      "term": "PBX",
+      "context": null,
+      "cardId": "acronym-pbx",
+      "page": 19,
+      "meaningId": "acronym-pbx"
+    },
+    {
+      "term": "PCAP",
+      "context": null,
+      "cardId": "acronym-pcap",
+      "page": 19,
+      "meaningId": "acronym-pcap"
+    },
+    {
+      "term": "PCI DSS",
+      "context": null,
+      "cardId": "acronym-pci-dss",
+      "page": 19,
+      "meaningId": "acronym-pci-dss"
+    },
+    {
+      "term": "PDU",
+      "context": null,
+      "cardId": "acronym-pdu",
+      "page": 19,
+      "meaningId": "acronym-pdu"
+    },
+    {
+      "term": "PEAP",
+      "context": null,
+      "cardId": "acronym-peap",
+      "page": 19,
+      "meaningId": "acronym-peap"
+    },
+    {
+      "term": "PED",
+      "context": null,
+      "cardId": "acronym-ped",
+      "page": 19,
+      "meaningId": "acronym-ped"
+    },
+    {
+      "term": "PEM",
+      "context": null,
+      "cardId": "acronym-pem",
+      "page": 19,
+      "meaningId": "acronym-pem"
+    },
+    {
+      "term": "PFS",
+      "context": null,
+      "cardId": "acronym-pfs",
+      "page": 19,
+      "meaningId": "acronym-pfs"
+    },
+    {
+      "term": "PGP",
+      "context": null,
+      "cardId": "acronym-pgp",
+      "page": 19,
+      "meaningId": "acronym-pgp"
+    },
+    {
+      "term": "PHI",
+      "context": null,
+      "cardId": "acronym-phi",
+      "page": 19,
+      "meaningId": "acronym-phi"
+    },
+    {
+      "term": "PII",
+      "context": null,
+      "cardId": "acronym-pii",
+      "page": 19,
+      "meaningId": "acronym-pii"
+    },
+    {
+      "term": "PIV",
+      "context": null,
+      "cardId": "acronym-piv",
+      "page": 19,
+      "meaningId": "acronym-piv"
+    },
+    {
+      "term": "PKCS",
+      "context": null,
+      "cardId": "acronym-pkcs",
+      "page": 19,
+      "meaningId": "acronym-pkcs"
+    },
+    {
+      "term": "PKI",
+      "context": null,
+      "cardId": "acronym-pki",
+      "page": 19,
+      "meaningId": "acronym-pki"
+    },
+    {
+      "term": "POP",
+      "context": null,
+      "cardId": "port-pop3",
+      "page": 19,
+      "meaningId": "acronym-pop"
+    },
+    {
+      "term": "POTS",
+      "context": null,
+      "cardId": "acronym-pots",
+      "page": 19,
+      "meaningId": "acronym-pots"
+    },
+    {
+      "term": "PPP",
+      "context": null,
+      "cardId": "acronym-ppp",
+      "page": 19,
+      "meaningId": "acronym-ppp"
+    },
+    {
+      "term": "PPTP",
+      "context": null,
+      "cardId": "port-pptp",
+      "page": 19,
+      "meaningId": "acronym-pptp"
+    },
+    {
+      "term": "PSK",
+      "context": null,
+      "cardId": "acronym-psk",
+      "page": 19,
+      "meaningId": "acronym-psk"
+    },
+    {
+      "term": "PTZ",
+      "context": null,
+      "cardId": "acronym-ptz",
+      "page": 19,
+      "meaningId": "acronym-ptz"
+    },
+    {
+      "term": "PUP",
+      "context": null,
+      "cardId": "acronym-pup",
+      "page": 19,
+      "meaningId": "acronym-pup"
+    },
+    {
+      "term": "RA",
+      "context": "encrypted-data recovery",
+      "cardId": "acronym-ra-recovery-agent",
+      "page": 19,
+      "meaningId": "acronym-ra-recovery-agent"
+    },
+    {
+      "term": "RA",
+      "context": "certificate enrollment",
+      "cardId": "acronym-ra-registration-authority",
+      "page": 19,
+      "meaningId": "acronym-ra-registration-authority"
+    },
+    {
+      "term": "RACE",
+      "context": null,
+      "cardId": "acronym-race",
+      "page": 19,
+      "meaningId": "acronym-race"
+    },
+    {
+      "term": "RAD",
+      "context": null,
+      "cardId": "acronym-rad",
+      "page": 19,
+      "meaningId": "acronym-rad"
+    },
+    {
+      "term": "RADIUS",
+      "context": null,
+      "cardId": "port-radius",
+      "page": 19,
+      "meaningId": "acronym-radius"
+    },
+    {
+      "term": "RAID",
+      "context": null,
+      "cardId": "acronym-raid",
+      "page": 19,
+      "meaningId": "acronym-raid"
+    },
+    {
+      "term": "RAS",
+      "context": null,
+      "cardId": "acronym-ras",
+      "page": 19,
+      "meaningId": "acronym-ras"
+    },
+    {
+      "term": "RAT",
+      "context": null,
+      "cardId": "acronym-rat",
+      "page": 19,
+      "meaningId": "acronym-rat"
+    },
+    {
+      "term": "RBAC",
+      "context": "permissions by role",
+      "cardId": "acronym-rbac",
+      "page": 19,
+      "meaningId": "acronym-rbac"
+    },
+    {
+      "term": "RBAC",
+      "context": "permissions by rule",
+      "cardId": "acronym-rbac-rule-based-access-control",
+      "page": 19,
+      "meaningId": "acronym-rbac-rule-based-access-control"
+    },
+    {
+      "term": "RC4",
+      "context": null,
+      "cardId": "acronym-rc4",
+      "page": 19,
+      "meaningId": "acronym-rc4"
+    },
+    {
+      "term": "RDP",
+      "context": null,
+      "cardId": "port-rdp",
+      "page": 19,
+      "meaningId": "acronym-rdp"
+    },
+    {
+      "term": "RFID",
+      "context": null,
+      "cardId": "acronym-rfid",
+      "page": 19,
+      "meaningId": "acronym-rfid"
+    },
+    {
+      "term": "RIPEMD",
+      "context": null,
+      "cardId": "acronym-ripemd",
+      "page": 19,
+      "meaningId": "acronym-ripemd"
+    },
+    {
+      "term": "ROI",
+      "context": null,
+      "cardId": "acronym-roi",
+      "page": 19,
+      "meaningId": "acronym-roi"
+    },
+    {
+      "term": "RPO",
+      "context": null,
+      "cardId": "acronym-rpo",
+      "page": 19,
+      "meaningId": "acronym-rpo"
+    },
+    {
+      "term": "RSA",
+      "context": null,
+      "cardId": "acronym-rsa",
+      "page": 19,
+      "meaningId": "acronym-rsa"
+    },
+    {
+      "term": "RTBH",
+      "context": null,
+      "cardId": "acronym-rtbh",
+      "page": 19,
+      "meaningId": "acronym-rtbh"
+    },
+    {
+      "term": "RTO",
+      "context": null,
+      "cardId": "acronym-rto",
+      "page": 19,
+      "meaningId": "acronym-rto"
+    },
+    {
+      "term": "RTOS",
+      "context": null,
+      "cardId": "acronym-rtos",
+      "page": 19,
+      "meaningId": "acronym-rtos"
+    },
+    {
+      "term": "RTP",
+      "context": null,
+      "cardId": "acronym-rtp",
+      "page": 19,
+      "meaningId": "acronym-rtp"
+    },
+    {
+      "term": "S/MIME",
+      "context": null,
+      "cardId": "acronym-s-mime",
+      "page": 19,
+      "meaningId": "acronym-s-mime"
+    },
+    {
+      "term": "SaaS",
+      "context": null,
+      "cardId": "acronym-saas",
+      "page": 19,
+      "meaningId": "acronym-saas"
+    },
+    {
+      "term": "SAE",
+      "context": null,
+      "cardId": "acronym-wpa3",
+      "page": 19,
+      "meaningId": "acronym-sae"
+    },
+    {
+      "term": "SAML",
+      "context": null,
+      "cardId": "acronym-saml",
+      "page": 19,
+      "meaningId": "acronym-saml"
+    },
+    {
+      "term": "SAN",
+      "context": "storage networking",
+      "cardId": "acronym-san-storage-area-network",
+      "page": 19,
+      "meaningId": "acronym-san-storage-area-network"
+    },
+    {
+      "term": "SAN",
+      "context": "certificate identities",
+      "cardId": "acronym-san-subject-alternative-name",
+      "page": 19,
+      "meaningId": "acronym-san-subject-alternative-name"
+    },
+    {
+      "term": "SASE",
+      "context": null,
+      "cardId": "acronym-sase",
+      "page": 19,
+      "meaningId": "acronym-sase"
+    },
+    {
+      "term": "SCADA",
+      "context": null,
+      "cardId": "acronym-scada",
+      "page": 19,
+      "meaningId": "acronym-scada"
+    },
+    {
+      "term": "SCAP",
+      "context": null,
+      "cardId": "acronym-scap",
+      "page": 19,
+      "meaningId": "acronym-scap"
+    },
+    {
+      "term": "SCEP",
+      "context": null,
+      "cardId": "acronym-scep",
+      "page": 19,
+      "meaningId": "acronym-scep"
+    },
+    {
+      "term": "SD-WAN",
+      "context": null,
+      "cardId": "acronym-sd-wan",
+      "page": 19,
+      "meaningId": "acronym-sd-wan"
+    },
+    {
+      "term": "SDK",
+      "context": null,
+      "cardId": "acronym-sdk",
+      "page": 19,
+      "meaningId": "acronym-sdk"
+    },
+    {
+      "term": "SDLC",
+      "context": null,
+      "cardId": "acronym-sdlc",
+      "page": 20,
+      "meaningId": "acronym-sdlc"
+    },
+    {
+      "term": "SDLM",
+      "context": null,
+      "cardId": "acronym-sdlm",
+      "page": 20,
+      "meaningId": "acronym-sdlm"
+    },
+    {
+      "term": "SDN",
+      "context": null,
+      "cardId": "acronym-sdn",
+      "page": 20,
+      "meaningId": "acronym-sdn"
+    },
+    {
+      "term": "SE Linux",
+      "context": null,
+      "cardId": "acronym-se-linux",
+      "page": 20,
+      "meaningId": "acronym-se-linux"
+    },
+    {
+      "term": "SED",
+      "context": null,
+      "cardId": "acronym-sed",
+      "page": 20,
+      "meaningId": "acronym-sed"
+    },
+    {
+      "term": "SEH",
+      "context": null,
+      "cardId": "acronym-seh",
+      "page": 20,
+      "meaningId": "acronym-seh"
+    },
+    {
+      "term": "SFTP",
+      "context": null,
+      "cardId": "port-ssh",
+      "page": 20,
+      "meaningId": "acronym-sftp"
+    },
+    {
+      "term": "SHA",
+      "context": null,
+      "cardId": "acronym-sha",
+      "page": 20,
+      "meaningId": "acronym-sha"
+    },
+    {
+      "term": "SHTTP",
+      "context": null,
+      "cardId": "acronym-shttp",
+      "page": 20,
+      "meaningId": "acronym-shttp"
+    },
+    {
+      "term": "SIEM",
+      "context": null,
+      "cardId": "acronym-siem",
+      "page": 20,
+      "meaningId": "acronym-siem"
+    },
+    {
+      "term": "SIM",
+      "context": null,
+      "cardId": "acronym-sim",
+      "page": 20,
+      "meaningId": "acronym-sim"
+    },
+    {
+      "term": "SLA",
+      "context": null,
+      "cardId": "acronym-sla",
+      "page": 20,
+      "meaningId": "acronym-sla"
+    },
+    {
+      "term": "SLE",
+      "context": null,
+      "cardId": "acronym-sle",
+      "page": 20,
+      "meaningId": "acronym-sle"
+    },
+    {
+      "term": "SMB",
+      "context": null,
+      "cardId": "port-smb",
+      "page": 20,
+      "meaningId": "acronym-smb"
+    },
+    {
+      "term": "SMS",
+      "context": null,
+      "cardId": "acronym-sms",
+      "page": 20,
+      "meaningId": "acronym-sms"
+    },
+    {
+      "term": "SMTP",
+      "context": null,
+      "cardId": "port-smtp",
+      "page": 20,
+      "meaningId": "acronym-smtp"
+    },
+    {
+      "term": "SMTPS",
+      "context": null,
+      "cardId": "port-smtp-tls",
+      "page": 20,
+      "meaningId": "acronym-smtps"
+    },
+    {
+      "term": "SNMP",
+      "context": null,
+      "cardId": "port-snmp",
+      "page": 20,
+      "meaningId": "acronym-snmp"
+    },
+    {
+      "term": "SOAP",
+      "context": null,
+      "cardId": "acronym-soap",
+      "page": 20,
+      "meaningId": "acronym-soap"
+    },
+    {
+      "term": "SOAR",
+      "context": null,
+      "cardId": "acronym-soar",
+      "page": 20,
+      "meaningId": "acronym-soar"
+    },
+    {
+      "term": "SoC",
+      "context": "integrated hardware",
+      "cardId": "acronym-soc-chip",
+      "page": 20,
+      "meaningId": "acronym-soc-chip"
+    },
+    {
+      "term": "SOC",
+      "context": null,
+      "cardId": "acronym-soc",
+      "page": 20,
+      "meaningId": "acronym-soc"
+    },
+    {
+      "term": "SOW",
+      "context": null,
+      "cardId": "acronym-sow",
+      "page": 20,
+      "meaningId": "acronym-sow"
+    },
+    {
+      "term": "SPF",
+      "context": null,
+      "cardId": "acronym-spf",
+      "page": 20,
+      "meaningId": "acronym-spf"
+    },
+    {
+      "term": "SPIM",
+      "context": null,
+      "cardId": "acronym-spim",
+      "page": 20,
+      "meaningId": "acronym-spim"
+    },
+    {
+      "term": "SQL",
+      "context": null,
+      "cardId": "acronym-sql",
+      "page": 20,
+      "meaningId": "acronym-sql"
+    },
+    {
+      "term": "SQLi",
+      "context": null,
+      "cardId": "acronym-sqli",
+      "page": 20,
+      "meaningId": "acronym-sqli"
+    },
+    {
+      "term": "SRTP",
+      "context": null,
+      "cardId": "acronym-srtp",
+      "page": 20,
+      "meaningId": "acronym-srtp"
+    },
+    {
+      "term": "SSD",
+      "context": null,
+      "cardId": "acronym-ssd",
+      "page": 20,
+      "meaningId": "acronym-ssd"
+    },
+    {
+      "term": "SSH",
+      "context": null,
+      "cardId": "port-ssh",
+      "page": 20,
+      "meaningId": "acronym-ssh"
+    },
+    {
+      "term": "SSL",
+      "context": null,
+      "cardId": "acronym-ssl",
+      "page": 20,
+      "meaningId": "acronym-ssl"
+    },
+    {
+      "term": "SSO",
+      "context": null,
+      "cardId": "acronym-sso",
+      "page": 20,
+      "meaningId": "acronym-sso"
+    },
+    {
+      "term": "STIX",
+      "context": null,
+      "cardId": "acronym-stix",
+      "page": 20,
+      "meaningId": "acronym-stix"
+    },
+    {
+      "term": "SWG",
+      "context": null,
+      "cardId": "acronym-swg",
+      "page": 20,
+      "meaningId": "acronym-swg"
+    },
+    {
+      "term": "TACACS+",
+      "context": null,
+      "cardId": "acronym-tacacs-",
+      "page": 20,
+      "meaningId": "acronym-tacacs-"
+    },
+    {
+      "term": "TAXII",
+      "context": null,
+      "cardId": "acronym-taxii",
+      "page": 20,
+      "meaningId": "acronym-taxii"
+    },
+    {
+      "term": "TCP/IP",
+      "context": null,
+      "cardId": "acronym-tcp-ip",
+      "page": 20,
+      "meaningId": "acronym-tcp-ip"
+    },
+    {
+      "term": "TGT",
+      "context": null,
+      "cardId": "acronym-tgt",
+      "page": 20,
+      "meaningId": "acronym-tgt"
+    },
+    {
+      "term": "TKIP",
+      "context": null,
+      "cardId": "acronym-tkip",
+      "page": 20,
+      "meaningId": "acronym-tkip"
+    },
+    {
+      "term": "TLS",
+      "context": null,
+      "cardId": "acronym-tls",
+      "page": 20,
+      "meaningId": "acronym-tls"
+    },
+    {
+      "term": "TOC",
+      "context": null,
+      "cardId": "acronym-toc",
+      "page": 20,
+      "meaningId": "acronym-toc"
+    },
+    {
+      "term": "TOTP",
+      "context": null,
+      "cardId": "acronym-totp",
+      "page": 20,
+      "meaningId": "acronym-totp"
+    },
+    {
+      "term": "TOU",
+      "context": null,
+      "cardId": "acronym-tou",
+      "page": 20,
+      "meaningId": "acronym-tou"
+    },
+    {
+      "term": "TPM",
+      "context": null,
+      "cardId": "acronym-tpm",
+      "page": 20,
+      "meaningId": "acronym-tpm"
+    },
+    {
+      "term": "TTP",
+      "context": null,
+      "cardId": "acronym-ttp",
+      "page": 20,
+      "meaningId": "acronym-ttp"
+    },
+    {
+      "term": "TSIG",
+      "context": null,
+      "cardId": "acronym-tsig",
+      "page": 20,
+      "meaningId": "acronym-tsig"
+    },
+    {
+      "term": "UAT",
+      "context": null,
+      "cardId": "acronym-uat",
+      "page": 20,
+      "meaningId": "acronym-uat"
+    },
+    {
+      "term": "UAV",
+      "context": null,
+      "cardId": "acronym-uav",
+      "page": 20,
+      "meaningId": "acronym-uav"
+    },
+    {
+      "term": "UBA",
+      "context": null,
+      "cardId": "acronym-uba",
+      "page": 20,
+      "meaningId": "acronym-uba"
+    },
+    {
+      "term": "UDP",
+      "context": null,
+      "cardId": "acronym-udp",
+      "page": 20,
+      "meaningId": "acronym-udp"
+    },
+    {
+      "term": "UEFI",
+      "context": null,
+      "cardId": "acronym-uefi",
+      "page": 20,
+      "meaningId": "acronym-uefi"
+    },
+    {
+      "term": "UEM",
+      "context": null,
+      "cardId": "acronym-uem",
+      "page": 20,
+      "meaningId": "acronym-uem"
+    },
+    {
+      "term": "UPS",
+      "context": null,
+      "cardId": "acronym-ups",
+      "page": 20,
+      "meaningId": "acronym-ups"
+    },
+    {
+      "term": "URI",
+      "context": null,
+      "cardId": "acronym-uri",
+      "page": 20,
+      "meaningId": "acronym-uri"
+    },
+    {
+      "term": "URL",
+      "context": null,
+      "cardId": "acronym-url",
+      "page": 20,
+      "meaningId": "acronym-url"
+    },
+    {
+      "term": "USB",
+      "context": null,
+      "cardId": "acronym-usb",
+      "page": 20,
+      "meaningId": "acronym-usb"
+    },
+    {
+      "term": "USB OTG",
+      "context": null,
+      "cardId": "acronym-usb-otg",
+      "page": 20,
+      "meaningId": "acronym-usb-otg"
+    },
+    {
+      "term": "UTM",
+      "context": null,
+      "cardId": "acronym-utm",
+      "page": 20,
+      "meaningId": "acronym-utm"
+    },
+    {
+      "term": "UTP",
+      "context": null,
+      "cardId": "acronym-utp",
+      "page": 20,
+      "meaningId": "acronym-utp"
+    },
+    {
+      "term": "VBA",
+      "context": null,
+      "cardId": "acronym-vba",
+      "page": 20,
+      "meaningId": "acronym-vba"
+    },
+    {
+      "term": "VDE",
+      "context": null,
+      "cardId": "acronym-vde",
+      "page": 20,
+      "meaningId": "acronym-vde"
+    },
+    {
+      "term": "VDI",
+      "context": null,
+      "cardId": "acronym-vdi",
+      "page": 20,
+      "meaningId": "acronym-vdi"
+    },
+    {
+      "term": "VLAN",
+      "context": null,
+      "cardId": "acronym-vlan",
+      "page": 20,
+      "meaningId": "acronym-vlan"
+    },
+    {
+      "term": "VLSM",
+      "context": null,
+      "cardId": "acronym-vlsm",
+      "page": 20,
+      "meaningId": "acronym-vlsm"
+    },
+    {
+      "term": "VM",
+      "context": null,
+      "cardId": "acronym-vm",
+      "page": 20,
+      "meaningId": "acronym-vm"
+    },
+    {
+      "term": "VoIP",
+      "context": null,
+      "cardId": "acronym-voip",
+      "page": 20,
+      "meaningId": "acronym-voip"
+    },
+    {
+      "term": "VPC",
+      "context": null,
+      "cardId": "acronym-vpc",
+      "page": 20,
+      "meaningId": "acronym-vpc"
+    },
+    {
+      "term": "VPN",
+      "context": null,
+      "cardId": "acronym-vpn",
+      "page": 20,
+      "meaningId": "acronym-vpn"
+    },
+    {
+      "term": "VTC",
+      "context": null,
+      "cardId": "acronym-vtc",
+      "page": 20,
+      "meaningId": "acronym-vtc"
+    },
+    {
+      "term": "WAF",
+      "context": null,
+      "cardId": "acronym-waf",
+      "page": 20,
+      "meaningId": "acronym-waf"
+    },
+    {
+      "term": "WAP",
+      "context": null,
+      "cardId": "acronym-wap",
+      "page": 20,
+      "meaningId": "acronym-wap"
+    },
+    {
+      "term": "WEP",
+      "context": null,
+      "cardId": "acronym-wep",
+      "page": 20,
+      "meaningId": "acronym-wep"
+    },
+    {
+      "term": "WIDS",
+      "context": null,
+      "cardId": "acronym-wids",
+      "page": 20,
+      "meaningId": "acronym-wids"
+    },
+    {
+      "term": "WIPS",
+      "context": null,
+      "cardId": "acronym-wips",
+      "page": 20,
+      "meaningId": "acronym-wips"
+    },
+    {
+      "term": "WO",
+      "context": null,
+      "cardId": "acronym-wo",
+      "page": 20,
+      "meaningId": "acronym-wo"
+    },
+    {
+      "term": "WPA",
+      "context": null,
+      "cardId": "acronym-wpa",
+      "page": 20,
+      "meaningId": "acronym-wpa"
+    },
+    {
+      "term": "WPS",
+      "context": null,
+      "cardId": "acronym-wps",
+      "page": 20,
+      "meaningId": "acronym-wps"
+    },
+    {
+      "term": "WTLS",
+      "context": null,
+      "cardId": "acronym-wtls",
+      "page": 20,
+      "meaningId": "acronym-wtls"
+    },
+    {
+      "term": "XDR",
+      "context": null,
+      "cardId": "acronym-xdr",
+      "page": 20,
+      "meaningId": "acronym-xdr"
+    },
+    {
+      "term": "XML",
+      "context": null,
+      "cardId": "acronym-xml",
+      "page": 20,
+      "meaningId": "acronym-xml"
+    },
+    {
+      "term": "XOR",
+      "context": null,
+      "cardId": "acronym-xor",
+      "page": 20,
+      "meaningId": "acronym-xor"
+    },
+    {
+      "term": "XSRF",
+      "context": null,
+      "cardId": "acronym-csrf",
+      "page": 20,
+      "meaningId": "acronym-xsrf"
+    },
+    {
+      "term": "XSS",
+      "context": null,
+      "cardId": "acronym-xss",
+      "page": 20,
+      "meaningId": "acronym-xss"
+    }
+  ],
+  "legacyCardIds": [
+    "port-ftp-control",
+    "port-ftp-data",
+    "port-ssh",
+    "port-telnet",
+    "port-smtp",
+    "port-dns",
+    "port-dhcp",
+    "port-tftp",
+    "port-http",
+    "port-kerberos",
+    "port-pop3",
+    "port-ntp",
+    "port-imap",
+    "port-snmp",
+    "port-snmp-trap",
+    "port-ldap",
+    "port-https",
+    "port-http3",
+    "port-smb",
+    "port-smtp-tls",
+    "port-ike",
+    "port-syslog",
+    "port-submission",
+    "port-ldaps",
+    "port-imaps",
+    "port-pop3s",
+    "port-sql-server",
+    "port-radius",
+    "port-tacacs",
+    "port-rdp",
+    "port-ipsec-natt",
+    "port-winrm-http",
+    "port-winrm-https",
+    "port-syslog-tls",
+    "service-ftp-control",
+    "service-ftp-data",
+    "service-ssh",
+    "service-telnet",
+    "service-smtp",
+    "service-dns",
+    "service-dhcp",
+    "service-tftp",
+    "service-http",
+    "service-kerberos",
+    "service-pop3",
+    "service-ntp",
+    "service-imap",
+    "service-snmp",
+    "service-snmp-trap",
+    "service-ldap",
+    "service-https",
+    "service-http3",
+    "service-smb",
+    "service-smtp-tls",
+    "service-ike",
+    "service-syslog",
+    "service-submission",
+    "service-ldaps",
+    "service-imaps",
+    "service-pop3s",
+    "service-sql-server",
+    "service-radius",
+    "service-tacacs",
+    "service-rdp",
+    "service-ipsec-natt",
+    "service-winrm-http",
+    "service-winrm-https",
+    "service-syslog-tls",
+    "acronym-aaa",
+    "acronym-abac",
+    "acronym-aes",
+    "acronym-ale",
+    "acronym-apt",
+    "acronym-aro",
+    "acronym-arp",
+    "acronym-aup",
+    "acronym-bcp",
+    "acronym-bec",
+    "acronym-bgp",
+    "acronym-bia",
+    "acronym-byod",
+    "acronym-c2",
+    "acronym-ca",
+    "acronym-casb",
+    "acronym-ci-cd",
+    "acronym-cia",
+    "acronym-cidr",
+    "acronym-ciso",
+    "acronym-crl",
+    "acronym-cspm",
+    "acronym-csr",
+    "acronym-csrf",
+    "acronym-cve",
+    "acronym-cvss",
+    "acronym-cwe",
+    "acronym-dast",
+    "acronym-ddos",
+    "acronym-dhcp",
+    "acronym-dlp",
+    "acronym-dmz",
+    "acronym-dns",
+    "acronym-dnssec",
+    "acronym-dos",
+    "acronym-dpia",
+    "acronym-drp",
+    "acronym-eap",
+    "acronym-edr",
+    "acronym-ef",
+    "acronym-fde",
+    "acronym-fido",
+    "acronym-gdpr",
+    "acronym-grc",
+    "acronym-hids",
+    "acronym-hmac",
+    "acronym-hotp",
+    "acronym-hsm",
+    "acronym-https",
+    "acronym-iaas",
+    "acronym-iam",
+    "acronym-ids",
+    "acronym-ioa",
+    "acronym-ioc",
+    "acronym-ips",
+    "acronym-ipsec",
+    "acronym-isa",
+    "acronym-kpi",
+    "acronym-kri",
+    "acronym-ldap",
+    "acronym-ldaps",
+    "acronym-mdm",
+    "acronym-mdr",
+    "acronym-mfa",
+    "acronym-moa",
+    "acronym-mou",
+    "acronym-mtbf",
+    "acronym-mtu",
+    "acronym-nac",
+    "acronym-nat",
+    "acronym-nda",
+    "acronym-nids",
+    "acronym-ntp",
+    "acronym-ocsp",
+    "acronym-oidc",
+    "acronym-osint",
+    "acronym-paas",
+    "acronym-pat",
+    "acronym-pdp",
+    "acronym-pep",
+    "acronym-pfs",
+    "acronym-phi",
+    "acronym-pii",
+    "acronym-pki",
+    "acronym-qos",
+    "acronym-raci",
+    "acronym-radius",
+    "acronym-rbac",
+    "acronym-rdp",
+    "acronym-rmm",
+    "acronym-roi",
+    "acronym-rpo",
+    "acronym-rsa",
+    "acronym-rto",
+    "acronym-saas",
+    "acronym-sae",
+    "acronym-saml",
+    "acronym-sase",
+    "acronym-sast",
+    "acronym-sbom",
+    "acronym-sdn",
+    "acronym-sed",
+    "acronym-sftp",
+    "acronym-sha",
+    "acronym-siem",
+    "acronym-sla",
+    "acronym-sle",
+    "acronym-smb",
+    "acronym-snmp",
+    "acronym-soar",
+    "acronym-soc",
+    "acronym-sow",
+    "acronym-sqli",
+    "acronym-ssh",
+    "acronym-sso",
+    "acronym-ssrf",
+    "acronym-tcp",
+    "acronym-tls",
+    "acronym-totp",
+    "acronym-tpm",
+    "acronym-ttp",
+    "acronym-udp",
+    "acronym-ueba",
+    "acronym-uem",
+    "acronym-vlan",
+    "acronym-vpc",
+    "acronym-vpn",
+    "acronym-waf",
+    "acronym-wpa3",
+    "acronym-xdr",
+    "acronym-xss",
+    "acronym-ztna"
+  ],
+  "protocolServices": [
+    {
+      "cardId": "port-ftp-control",
+      "topic": "FTP control / explicit FTPS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "FTP",
+        "FTPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ftp-data",
+      "topic": "Active FTP data",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "FTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ssh",
+      "topic": "SSH / SFTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SSH",
+        "SFTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-telnet",
+      "topic": "Telnet",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-smtp",
+      "topic": "SMTP relay",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SMTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-dns",
+      "topic": "DNS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "DNS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-dhcp",
+      "topic": "DHCPv4",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "DHCP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-tftp",
+      "topic": "TFTP",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-http",
+      "topic": "HTTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "HTTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-kerberos",
+      "topic": "Kerberos",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-pop3",
+      "topic": "POP3",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "POP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ntp",
+      "topic": "NTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "NTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-imap",
+      "topic": "IMAP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "IMAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-snmp",
+      "topic": "SNMP queries",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SNMP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-snmp-trap",
+      "topic": "SNMP notifications",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "appendixTerms": [
+        "SNMP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ldap",
+      "topic": "LDAP",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "LDAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-https",
+      "topic": "HTTPS over HTTP/1.1 or HTTP/2",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "HTTPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-http3",
+      "topic": "HTTP/3 over QUIC",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-smb",
+      "topic": "SMB",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SMB"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-smtp-tls",
+      "topic": "SMTPS / mail submission with implicit TLS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SMTPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ike",
+      "topic": "IKE",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "IKE"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-syslog",
+      "topic": "Syslog over UDP",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-submission",
+      "topic": "SMTP submission with STARTTLS",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-ldaps",
+      "topic": "LDAPS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "LDAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-imaps",
+      "topic": "IMAP over implicit TLS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "IMAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-pop3s",
+      "topic": "POP3 over implicit TLS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "POP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-sql-server",
+      "topic": "Microsoft SQL Server (default instance)",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-radius",
+      "topic": "RADIUS",
+      "objectiveIds": [
+        "4.1",
+        "4.6"
+      ],
+      "appendixTerms": [
+        "RADIUS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-tacacs",
+      "topic": "TACACS+",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TACACS+"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-rdp",
+      "topic": "RDP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "RDP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-ipsec-natt",
+      "topic": "IPsec NAT traversal",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "IPSec"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-winrm-http",
+      "topic": "WinRM over HTTP",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-winrm-https",
+      "topic": "WinRM over HTTPS",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-syslog-tls",
+      "topic": "Syslog over TLS",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-ftps-implicit",
+      "topic": "FTPS with implicit TLS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "FTPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-dns-tls",
+      "topic": "DNS over TLS (DoT)",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-dhcpv6",
+      "topic": "DHCPv6",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "DHCP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-bgp",
+      "topic": "BGP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "BGP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-l2tp",
+      "topic": "L2TP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "L2TP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-pptp",
+      "topic": "PPTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PPTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-irc",
+      "topic": "IRC",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "IRC"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "port-sip",
+      "topic": "SIP signaling",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "port-sips",
+      "topic": "SIP over TLS",
+      "objectiveIds": [],
+      "appendixTerms": [],
+      "scope": "study-extension"
+    },
+    {
+      "cardId": "acronym-oauth",
+      "topic": "OAuth 2.0",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "OAUTH"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-saml",
+      "topic": "SAML",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "SAML"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-oidc",
+      "topic": "OpenID Connect (OIDC)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-sso",
+      "topic": "Single sign-on (SSO)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "SSO"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-idp",
+      "topic": "Identity provider (IdP)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "IdP"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-federation",
+      "topic": "Identity federation",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-iam",
+      "topic": "Identity and access management (IAM)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "IAM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-pam-privileged-access-management",
+      "topic": "Privileged access management (PAM)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "PAM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-pam-pluggable-authentication-modules",
+      "topic": "Pluggable Authentication Modules (PAM)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PAM"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-kdc",
+      "topic": "Kerberos Key Distribution Center (KDC)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "KDC",
+        "TGT"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-eap",
+      "topic": "Extensible Authentication Protocol (EAP)",
+      "objectiveIds": [
+        "3.2",
+        "4.1"
+      ],
+      "appendixTerms": [
+        "EAP"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-eap-tls",
+      "topic": "EAP-TLS",
+      "objectiveIds": [
+        "3.2",
+        "4.1"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-peap",
+      "topic": "Protected EAP (PEAP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PEAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-leap",
+      "topic": "Lightweight EAP (LEAP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "LEAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-chap",
+      "topic": "Challenge Handshake Authentication Protocol (CHAP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "CHAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-mschap",
+      "topic": "Microsoft CHAP (MSCHAP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "MSCHAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-pap",
+      "topic": "Password Authentication Protocol (PAP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ntlm",
+      "topic": "NT LAN Manager (NTLM)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "NTLM"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-8021x",
+      "topic": "IEEE 802.1X",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-mfa",
+      "topic": "Multifactor authentication (MFA)",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [
+        "MFA",
+        "2FA"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-fido",
+      "topic": "FIDO / passwordless authentication",
+      "objectiveIds": [
+        "4.6"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-dkim",
+      "topic": "DKIM",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "DKIM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-spf",
+      "topic": "SPF",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "SPF"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-dmarc",
+      "topic": "DMARC",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "DMARC"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-s-mime",
+      "topic": "S/MIME",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "S/MIME"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-pgp",
+      "topic": "OpenPGP / PGP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PGP",
+        "GPG"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-email-gateway",
+      "topic": "Email security gateway",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-dnssec",
+      "topic": "DNSSEC",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "DNSSEC"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-tsig",
+      "topic": "DNS transaction signatures (TSIG)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TSIG"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-dns-filtering",
+      "topic": "DNS filtering",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ocsp",
+      "topic": "Online Certificate Status Protocol (OCSP)",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [
+        "OCSP"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-crl",
+      "topic": "Certificate Revocation List (CRL)",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [
+        "CRL"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-pki",
+      "topic": "Public key infrastructure (PKI)",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [
+        "PKI"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ca",
+      "topic": "Certificate authority (CA)",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [
+        "CA"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ra-registration-authority",
+      "topic": "Registration authority (RA)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "RA"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-scep",
+      "topic": "Simple Certificate Enrollment Protocol (SCEP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SCEP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-kms",
+      "topic": "Key management system (KMS)",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-tls",
+      "topic": "TLS",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "TLS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ssl",
+      "topic": "SSL (legacy)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SSL"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-wtls",
+      "topic": "WTLS (legacy)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WTLS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-shttp",
+      "topic": "SHTTP (legacy)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SHTTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ipsec",
+      "topic": "IPsec",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "IPSec"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-esp",
+      "topic": "IPsec ESP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "ESP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ah",
+      "topic": "IPsec AH",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "AH"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-gre",
+      "topic": "GRE",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "GRE"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ppp",
+      "topic": "PPP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "PPP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-vpn",
+      "topic": "Virtual private network (VPN)",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "VPN"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-rtp",
+      "topic": "RTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "RTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-srtp",
+      "topic": "SRTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SRTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-voip",
+      "topic": "Voice over IP (VoIP)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "VoIP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-tcp",
+      "topic": "TCP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TCP/IP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-udp",
+      "topic": "UDP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "UDP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ip",
+      "topic": "IP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "IP",
+        "TCP/IP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-icmp",
+      "topic": "ICMP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "ICMP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-arp",
+      "topic": "ARP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "ARP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ospf",
+      "topic": "OSPF",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "OSPF"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-mpls",
+      "topic": "MPLS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "MPLS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-nat",
+      "topic": "NAT / PAT / DNAT",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "NAT",
+        "PAT",
+        "DNAT"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-soap",
+      "topic": "SOAP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SOAP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-scap",
+      "topic": "SCAP",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "appendixTerms": [
+        "SCAP"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-oval",
+      "topic": "OVAL",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "OVAL"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-stix",
+      "topic": "STIX",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "STIX"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-taxii",
+      "topic": "TAXII",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TAXII"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ais",
+      "topic": "Automated Indicator Sharing (AIS)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "AIS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-siem",
+      "topic": "SIEM",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "appendixTerms": [
+        "SIEM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-soar",
+      "topic": "SOAR",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "SOAR"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-netflow",
+      "topic": "NetFlow",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ids",
+      "topic": "IDS",
+      "objectiveIds": [
+        "3.2",
+        "4.5"
+      ],
+      "appendixTerms": [
+        "IDS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ips",
+      "topic": "IPS",
+      "objectiveIds": [
+        "3.2",
+        "4.5"
+      ],
+      "appendixTerms": [
+        "IPS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-hids",
+      "topic": "HIDS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "HIDS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-nids",
+      "topic": "NIDS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "NIDS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-hips",
+      "topic": "HIPS",
+      "objectiveIds": [
+        "2.5"
+      ],
+      "appendixTerms": [
+        "HIPS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-nips",
+      "topic": "NIPS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "NIPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-wids",
+      "topic": "WIDS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WIDS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-wips",
+      "topic": "WIPS",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WIPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-edr",
+      "topic": "EDR",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "EDR"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-xdr",
+      "topic": "XDR",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "XDR"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-fim",
+      "topic": "File integrity monitoring (FIM)",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "FIM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-dlp",
+      "topic": "Data loss prevention (DLP)",
+      "objectiveIds": [
+        "4.4",
+        "4.5"
+      ],
+      "appendixTerms": [
+        "DLP"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-nac",
+      "topic": "Network access control (NAC)",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "NAC"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-uba",
+      "topic": "User behavior analytics (UBA)",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "UBA"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-waf",
+      "topic": "Web application firewall (WAF)",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "WAF"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-ngfw",
+      "topic": "Next-generation firewall (NGFW)",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "NGFW"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-utm",
+      "topic": "Unified threat management (UTM)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "UTM"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "service-proxy",
+      "topic": "Proxy server",
+      "objectiveIds": [
+        "3.2",
+        "4.5"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-load-balancer",
+      "topic": "Load balancer",
+      "objectiveIds": [
+        "3.2",
+        "3.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-jump-server",
+      "topic": "Jump server / bastion",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-swg",
+      "topic": "Web filtering / SWG",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "SWG"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-sase",
+      "topic": "Secure access service edge (SASE)",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "SASE"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-sd-wan",
+      "topic": "SD-WAN",
+      "objectiveIds": [
+        "3.2"
+      ],
+      "appendixTerms": [
+        "SD-WAN"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-sdn",
+      "topic": "Software-defined networking (SDN)",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "appendixTerms": [
+        "SDN"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-casb",
+      "topic": "Cloud access security broker (CASB)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "CASB"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-iaas",
+      "topic": "Infrastructure as a service (IaaS)",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "appendixTerms": [
+        "IaaS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-paas",
+      "topic": "Platform as a service (PaaS)",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "appendixTerms": [
+        "PaaS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-saas",
+      "topic": "Software as a service (SaaS)",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "appendixTerms": [
+        "SaaS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-mdm",
+      "topic": "Mobile device management (MDM)",
+      "objectiveIds": [
+        "4.1"
+      ],
+      "appendixTerms": [
+        "MDM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-uem",
+      "topic": "Unified endpoint management (UEM)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "UEM"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-gpo",
+      "topic": "Group Policy / GPO",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "GPO"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-se-linux",
+      "topic": "SELinux",
+      "objectiveIds": [
+        "4.5"
+      ],
+      "appendixTerms": [
+        "SE Linux"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-av",
+      "topic": "Antivirus / antimalware",
+      "objectiveIds": [
+        "4.4"
+      ],
+      "appendixTerms": [
+        "AV"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-vulnerability-scanner",
+      "topic": "Vulnerability scanning service",
+      "objectiveIds": [
+        "4.3",
+        "4.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-api",
+      "topic": "Application programming interface (API)",
+      "objectiveIds": [
+        "4.7"
+      ],
+      "appendixTerms": [
+        "API"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-bluetooth",
+      "topic": "Bluetooth",
+      "objectiveIds": [
+        "2.2",
+        "4.1"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-wifi",
+      "topic": "Wi-Fi",
+      "objectiveIds": [
+        "4.1"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-wpa3",
+      "topic": "WPA3 / SAE",
+      "objectiveIds": [
+        "4.1"
+      ],
+      "appendixTerms": [
+        "SAE"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-wpa",
+      "topic": "WPA (legacy generation)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WPA"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-wep",
+      "topic": "WEP (legacy)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WEP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-tkip",
+      "topic": "TKIP (legacy)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TKIP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-ccmp",
+      "topic": "CCMP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "CCMP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-wps",
+      "topic": "Wi-Fi Protected Setup (WPS)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "WPS"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-sms",
+      "topic": "SMS / MMS",
+      "objectiveIds": [
+        "2.2"
+      ],
+      "appendixTerms": [
+        "SMS",
+        "MMS"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-im",
+      "topic": "Instant messaging (IM)",
+      "objectiveIds": [
+        "2.2"
+      ],
+      "appendixTerms": [
+        "IM"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-backup",
+      "topic": "Backup and recovery service",
+      "objectiveIds": [
+        "3.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-aaa",
+      "topic": "AAA services",
+      "objectiveIds": [
+        "1.2"
+      ],
+      "appendixTerms": [
+        "AAA"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-hotp",
+      "topic": "HOTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "HOTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-totp",
+      "topic": "TOTP",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "TOTP"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "cardId": "acronym-scada",
+      "topic": "ICS / SCADA services",
+      "objectiveIds": [
+        "3.1",
+        "4.1"
+      ],
+      "appendixTerms": [
+        "ICS",
+        "SCADA"
+      ],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-serverless",
+      "topic": "Serverless service",
+      "objectiveIds": [
+        "3.1"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "service-key-escrow",
+      "topic": "Key escrow service",
+      "objectiveIds": [
+        "1.4"
+      ],
+      "appendixTerms": [],
+      "scope": "objectives"
+    },
+    {
+      "cardId": "acronym-rtbh",
+      "topic": "Remotely triggered black hole (RTBH)",
+      "objectiveIds": [],
+      "appendixTerms": [
+        "RTBH"
+      ],
+      "scope": "appendix"
+    }
+  ],
+  "deduplication": "Shared terms use one canonical recall card. Section membership and legacy aliases do not create extra cards."
+}

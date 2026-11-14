@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from './api.js';
-import { FLASHCARDS, FLASHCARD_SECTIONS, selectFlashcards, flashcardsCsv } from './flashcardData.js';
+import { FLASHCARDS, FLASHCARD_SECTIONS, FLASHCARD_REFERENCE, selectFlashcards, flashcardsCsv } from './flashcardData.js';
 import './flashcards.css';
 
 const allSections = FLASHCARD_SECTIONS.map(({ id }) => id);
@@ -20,6 +20,7 @@ export function Flashcards() {
   const [exportScope, setExportScope] = useState('all');
   const [exportSections, setExportSections] = useState(allSections);
   const [notice, setNotice] = useState('');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     const request = new AbortController();
@@ -36,7 +37,7 @@ export function Flashcards() {
   }, [loadKey]);
 
   const tags = taggedIds || [];
-  const cards = selectFlashcards({ sections: section === 'all' ? allSections : [section], taggedOnly, taggedIds: tags });
+  const cards = selectFlashcards({ sections: section === 'all' ? allSections : [section], taggedOnly, taggedIds: tags, query });
   const currentIndex = Math.min(index, Math.max(0, cards.length - 1));
   const card = cards[currentIndex];
   const flipped = Boolean(card && flippedId === card.id);
@@ -108,8 +109,13 @@ export function Flashcards() {
           {[{ id: 'all', label: 'All cards' }, ...FLASHCARD_SECTIONS].map(({ id, label }) => <button
             type="button" key={id} aria-pressed={section === id} disabled={saving}
             onClick={() => changeDeck(id, taggedOnly)}
-          >{label}<span>{id === 'all' ? FLASHCARDS.length : FLASHCARDS.filter((entry) => entry.section === id).length}</span></button>)}
+          >{label}<span>{id === 'all' ? FLASHCARDS.length : selectFlashcards({ sections: [id] }).length}</span></button>)}
         </div>
+        <p className="flashcard-save-note">Cards can belong to several sections. All cards and CSV downloads include each card once.</p>
+        <label className="flashcard-search">Find a card
+          <input type="search" placeholder="Search acronyms, services, or ports" value={query} disabled={saving}
+            onChange={(event) => { setQuery(event.target.value); setIndex(0); setFlippedId(null); }} />
+        </label>
         <div className="flashcard-toolbar">
           <label><input type="checkbox" checked={taggedOnly} disabled={taggedIds === null || saving}
             onChange={(event) => changeDeck(section, event.target.checked)} /> Tagged cards only</label>
@@ -143,9 +149,9 @@ export function Flashcards() {
           </div>
           {currentIndex === cards.length - 1 && <p className="flashcard-end">You’ve reached the end of this deck. <button type="button" disabled={saving} onClick={() => move(0)}>Start again</button></p>}
         </> : <div className="flashcard-empty">
-          <strong>No tagged cards in this section yet.</strong>
-          <p>Tag a difficult card while studying, then return here for focused review.</p>
-          <button type="button" className="practical-primary" onClick={() => changeDeck(section, false)}>Show all cards in this section</button>
+          <strong>{query.trim() ? 'No cards match this search and the current filters.' : 'No tagged cards in this section yet.'}</strong>
+          <p>{query.trim() ? 'Try another term, choose another section, or clear the search.' : 'Tag a difficult card while studying, then return here for focused review.'}</p>
+          <button type="button" className="practical-primary" onClick={() => { setQuery(''); changeDeck(section, false); }}>Show all cards in this section</button>
         </div>}
         <p className="flashcard-save-note">Review tags save to this site. Visitors using the same study instance or login share tags. These tags are separate from question flags and bookmarks.</p>
       </section>
@@ -171,13 +177,15 @@ export function Flashcards() {
           <p className="flashcard-export-count">{exportCards.length} cards selected for download</p>
           <button type="button" className="practical-primary" disabled={!exportCards.length || taggedIds === null || saving} onClick={download}>Download CSV ↓</button>
           {!exportCards.length && <p className="flashcard-save-note">{exportSections.length ? 'Tag cards in these sections to include them.' : 'Choose at least one section.'}</p>}
-          <p className="flashcard-save-note">Includes Section, Front, Back, and Tagged for review columns. Download choices are independent of the deck you are studying.</p>
+          <p className="flashcard-save-note">Includes Sections, Front, Back, and Tagged for review columns. Download choices are independent of the deck you are studying.</p>
           {notice && <p className="flashcard-download-notice" role="status">{notice}</p>}
         </section>
         <section className="practical-panel flashcard-notes">
           <h2>Use the context</h2>
           <p>Ports show common defaults and transports. Services can be configured differently; a port alone does not identify or secure traffic. Acronyms may have other meanings in other contexts.</p>
-          <p>This collection supplements the question bank and is not a complete exam checklist.</p>
+          <p>Covers all {FLASHCARD_REFERENCE.appendixEntries} acronym entries from the SY0-701 v{FLASHCARD_REFERENCE.objectivesVersion} appendix. Shared concepts are combined; context distinguishes ambiguous terms. Port cards include the service names and expansions.</p>
+          <p>The objectives do not provide an exhaustive port-number checklist. These cards supplement the question bank.</p>
+          <a href={FLASHCARD_REFERENCE.sourceUrl} target="_blank" rel="noreferrer">Official SY0-701 objectives ↗</a>
           <a href="https://www.iana.org/assignments/service-names-port-numbers/" target="_blank" rel="noreferrer">IANA port registry ↗</a>
         </section>
       </aside>

@@ -1,530 +1,2642 @@
 [
   {
-    "term": "AAA",
-    "expansion": "Authentication, Authorization, and Accounting"
+    "id": "acronym-2fa",
+    "term": "2FA",
+    "expansion": "Two-factor Authentication",
+    "note": "Requires two different factor categories, not two passwords.",
+    "appendixPage": 17,
+    "cardId": "acronym-mfa"
   },
   {
+    "id": "acronym-3des",
+    "term": "3DES",
+    "expansion": "Triple Data Encryption Standard",
+    "note": "Also called TDEA. A legacy cipher; use modern approved cryptography for new designs.",
+    "appendixPage": 17,
+    "cardId": "acronym-3des"
+  },
+  {
+    "term": "AAA",
+    "expansion": "Authentication, Authorization, and Accounting",
+    "id": "acronym-aaa",
+    "appendixPage": 17,
+    "cardId": "acronym-aaa"
+  },
+  {
+    "id": "acronym-abac",
     "term": "ABAC",
-    "expansion": "Attribute-Based Access Control"
+    "expansion": "Attribute-Based Access Control",
+    "cardId": "acronym-abac"
+  },
+  {
+    "id": "acronym-acl",
+    "term": "ACL",
+    "expansion": "Access Control List",
+    "appendixPage": 17,
+    "cardId": "acronym-acl"
   },
   {
     "term": "AES",
-    "expansion": "Advanced Encryption Standard"
+    "expansion": "Advanced Encryption Standard",
+    "id": "acronym-aes",
+    "appendixPage": 17,
+    "cardId": "acronym-aes"
+  },
+  {
+    "id": "acronym-aes-256",
+    "term": "AES-256",
+    "expansion": "Advanced Encryption Standard with a 256-bit key",
+    "appendixPage": 17,
+    "cardId": "acronym-aes-256"
+  },
+  {
+    "id": "acronym-ah",
+    "term": "AH",
+    "expansion": "Authentication Header",
+    "note": "IPsec authentication and integrity without payload encryption. Uses IP protocol number 51, not port 51.",
+    "appendixPage": 17,
+    "cardId": "acronym-ah"
+  },
+  {
+    "id": "acronym-ai",
+    "term": "AI",
+    "expansion": "Artificial Intelligence",
+    "appendixPage": 17,
+    "cardId": "acronym-ai"
+  },
+  {
+    "id": "acronym-ais",
+    "term": "AIS",
+    "expansion": "Automated Indicator Sharing",
+    "note": "Threat-indicator sharing; distinguish the exchange service from the STIX data format and TAXII transport.",
+    "appendixPage": 17,
+    "cardId": "acronym-ais"
   },
   {
     "term": "ALE",
-    "expansion": "Annualized Loss Expectancy"
+    "expansion": "Annualized Loss Expectancy",
+    "id": "acronym-ale",
+    "appendixPage": 17,
+    "cardId": "acronym-ale"
+  },
+  {
+    "id": "acronym-ap",
+    "term": "AP",
+    "expansion": "Access Point",
+    "appendixPage": 17,
+    "cardId": "acronym-ap"
+  },
+  {
+    "id": "acronym-api",
+    "term": "API",
+    "expansion": "Application Programming Interface",
+    "appendixPage": 17,
+    "cardId": "acronym-api"
   },
   {
     "term": "APT",
-    "expansion": "Advanced Persistent Threat"
+    "expansion": "Advanced Persistent Threat",
+    "id": "acronym-apt",
+    "appendixPage": 17,
+    "cardId": "acronym-apt"
   },
   {
     "term": "ARO",
-    "expansion": "Annualized Rate of Occurrence"
+    "expansion": "Annualized Rate of Occurrence",
+    "id": "acronym-aro",
+    "appendixPage": 17,
+    "cardId": "acronym-aro"
   },
   {
     "term": "ARP",
-    "expansion": "Address Resolution Protocol"
+    "expansion": "Address Resolution Protocol",
+    "id": "acronym-arp",
+    "appendixPage": 17,
+    "cardId": "acronym-arp"
+  },
+  {
+    "id": "acronym-aslr",
+    "term": "ASLR",
+    "expansion": "Address Space Layout Randomization",
+    "note": "Randomizes memory locations to make exploitation less predictable.",
+    "appendixPage": 17,
+    "cardId": "acronym-aslr"
+  },
+  {
+    "id": "acronym-att-ck",
+    "term": "ATT&CK",
+    "expansion": "Adversarial Tactics, Techniques, and Common Knowledge",
+    "note": "MITRE knowledge base for adversary behavior organized into tactics and techniques.",
+    "appendixPage": 17,
+    "cardId": "acronym-att-ck"
   },
   {
     "term": "AUP",
-    "expansion": "Acceptable Use Policy"
+    "expansion": "Acceptable Use Policy",
+    "id": "acronym-aup",
+    "appendixPage": 17,
+    "cardId": "acronym-aup"
+  },
+  {
+    "id": "acronym-av",
+    "term": "AV",
+    "expansion": "Antivirus",
+    "appendixPage": 17,
+    "cardId": "acronym-av"
+  },
+  {
+    "id": "acronym-bash",
+    "term": "BASH",
+    "expansion": "Bourne Again Shell",
+    "appendixPage": 17,
+    "cardId": "acronym-bash"
   },
   {
     "term": "BCP",
-    "expansion": "Business Continuity Plan"
+    "expansion": "Business Continuity Plan / Business Continuity Planning",
+    "id": "acronym-bcp",
+    "appendixPage": 17,
+    "cardId": "acronym-bcp"
   },
   {
+    "id": "acronym-bec",
     "term": "BEC",
-    "expansion": "Business Email Compromise"
+    "expansion": "Business Email Compromise",
+    "cardId": "acronym-bec"
   },
   {
     "term": "BGP",
-    "expansion": "Border Gateway Protocol"
+    "expansion": "Border Gateway Protocol",
+    "id": "acronym-bgp",
+    "appendixPage": 17,
+    "cardId": "port-bgp"
   },
   {
     "term": "BIA",
-    "expansion": "Business Impact Analysis"
+    "expansion": "Business Impact Analysis",
+    "id": "acronym-bia",
+    "appendixPage": 17,
+    "cardId": "acronym-bia"
+  },
+  {
+    "id": "acronym-bios",
+    "term": "BIOS",
+    "expansion": "Basic Input/Output System",
+    "appendixPage": 17,
+    "cardId": "acronym-bios"
+  },
+  {
+    "id": "acronym-bpa",
+    "term": "BPA",
+    "expansion": "Business Partners Agreement",
+    "note": "Defines responsibilities and expectations between business partners.",
+    "appendixPage": 17,
+    "cardId": "acronym-bpa"
+  },
+  {
+    "id": "acronym-bpdu",
+    "term": "BPDU",
+    "expansion": "Bridge Protocol Data Unit",
+    "note": "Spanning Tree control message used to maintain a loop-free Layer 2 topology.",
+    "appendixPage": 17,
+    "cardId": "acronym-bpdu"
   },
   {
     "term": "BYOD",
-    "expansion": "Bring Your Own Device"
+    "expansion": "Bring Your Own Device",
+    "id": "acronym-byod",
+    "appendixPage": 17,
+    "cardId": "acronym-byod"
   },
   {
+    "id": "acronym-c2",
     "term": "C2",
-    "expansion": "Command and Control"
+    "expansion": "Command and Control",
+    "cardId": "acronym-c2"
   },
   {
     "term": "CA",
-    "expansion": "Certificate Authority (also called Certification Authority)"
+    "expansion": "Certificate Authority (also called Certification Authority)",
+    "id": "acronym-ca",
+    "appendixPage": 17,
+    "cardId": "acronym-ca"
+  },
+  {
+    "id": "acronym-captcha",
+    "term": "CAPTCHA",
+    "expansion": "Completely Automated Public Turing Test to Tell Computers and Humans Apart",
+    "appendixPage": 17,
+    "cardId": "acronym-captcha"
+  },
+  {
+    "id": "acronym-car",
+    "term": "CAR",
+    "expansion": "Corrective Action Report",
+    "appendixPage": 17,
+    "cardId": "acronym-car"
   },
   {
     "term": "CASB",
-    "expansion": "Cloud Access Security Broker"
+    "expansion": "Cloud Access Security Broker",
+    "id": "acronym-casb",
+    "appendixPage": 17,
+    "cardId": "acronym-casb"
   },
   {
+    "id": "acronym-cbc",
+    "term": "CBC",
+    "expansion": "Cipher Block Chaining",
+    "note": "A block-cipher mode. It does not provide authentication by itself.",
+    "appendixPage": 17,
+    "cardId": "acronym-cbc"
+  },
+  {
+    "id": "acronym-ccmp",
+    "term": "CCMP",
+    "expansion": "Counter Mode with Cipher Block Chaining Message Authentication Code Protocol",
+    "note": "An AES-based Wi-Fi protection protocol; distinguish it from legacy TKIP.",
+    "appendixPage": 17,
+    "cardId": "acronym-ccmp"
+  },
+  {
+    "id": "acronym-cctv",
+    "term": "CCTV",
+    "expansion": "Closed-circuit Television",
+    "appendixPage": 17,
+    "cardId": "acronym-cctv"
+  },
+  {
+    "id": "acronym-cert",
+    "term": "CERT",
+    "expansion": "Computer Emergency Response Team",
+    "appendixPage": 17,
+    "cardId": "acronym-cert"
+  },
+  {
+    "id": "acronym-cfb",
+    "term": "CFB",
+    "expansion": "Cipher Feedback",
+    "appendixPage": 17,
+    "cardId": "acronym-cfb"
+  },
+  {
+    "id": "acronym-chap",
+    "term": "CHAP",
+    "expansion": "Challenge Handshake Authentication Protocol",
+    "note": "Challenge-response authentication; older schemes have limitations and should not be confused with phishing-resistant MFA.",
+    "appendixPage": 17,
+    "cardId": "acronym-chap"
+  },
+  {
+    "id": "acronym-ci-cd",
     "term": "CI/CD",
-    "expansion": "Continuous Integration / Continuous Delivery; CD can also mean Continuous Deployment, depending on the workflow."
+    "expansion": "Continuous Integration / Continuous Delivery; CD can also mean Continuous Deployment, depending on the workflow.",
+    "cardId": "acronym-ci-cd"
   },
   {
     "term": "CIA",
-    "expansion": "Confidentiality, Integrity, and Availability"
+    "expansion": "Confidentiality, Integrity, and Availability",
+    "id": "acronym-cia",
+    "appendixPage": 17,
+    "cardId": "acronym-cia"
   },
   {
+    "id": "acronym-cidr",
     "term": "CIDR",
-    "expansion": "Classless Inter-Domain Routing"
+    "expansion": "Classless Inter-Domain Routing",
+    "cardId": "acronym-cidr"
   },
   {
+    "id": "acronym-cio",
+    "term": "CIO",
+    "expansion": "Chief Information Officer",
+    "appendixPage": 17,
+    "cardId": "acronym-cio"
+  },
+  {
+    "id": "acronym-cirt",
+    "term": "CIRT",
+    "expansion": "Computer Incident Response Team",
+    "appendixPage": 17,
+    "cardId": "acronym-cirt"
+  },
+  {
+    "id": "acronym-ciso",
     "term": "CISO",
-    "expansion": "Chief Information Security Officer"
+    "expansion": "Chief Information Security Officer",
+    "cardId": "acronym-ciso"
+  },
+  {
+    "id": "acronym-cms",
+    "term": "CMS",
+    "expansion": "Content Management System",
+    "appendixPage": 17,
+    "cardId": "acronym-cms"
+  },
+  {
+    "id": "acronym-cobo",
+    "term": "COBO",
+    "expansion": "Corporate-owned, Business-only",
+    "note": "Organization-owned equipment limited to business use.",
+    "appendixPage": 17,
+    "cardId": "acronym-cobo"
+  },
+  {
+    "id": "acronym-coop",
+    "term": "COOP",
+    "expansion": "Continuity of Operation Planning",
+    "note": "Maintaining essential organizational functions through a disruption.",
+    "appendixPage": 17,
+    "cardId": "acronym-coop"
+  },
+  {
+    "id": "acronym-cope",
+    "term": "COPE",
+    "expansion": "Corporate Owned, Personally Enabled",
+    "note": "Organization-owned equipment with authorized personal use.",
+    "appendixPage": 17,
+    "cardId": "acronym-cope"
+  },
+  {
+    "id": "acronym-cp",
+    "term": "CP",
+    "expansion": "Contingency Planning",
+    "appendixPage": 17,
+    "cardId": "acronym-cp"
+  },
+  {
+    "id": "acronym-crc",
+    "term": "CRC",
+    "expansion": "Cyclic Redundancy Check",
+    "appendixPage": 17,
+    "cardId": "acronym-crc"
   },
   {
     "term": "CRL",
-    "expansion": "Certificate Revocation List"
+    "expansion": "Certificate Revocation List",
+    "id": "acronym-crl",
+    "appendixPage": 17,
+    "cardId": "acronym-crl"
   },
   {
+    "id": "acronym-cso",
+    "term": "CSO",
+    "expansion": "Chief Security Officer",
+    "appendixPage": 17,
+    "cardId": "acronym-cso"
+  },
+  {
+    "id": "acronym-csp",
+    "term": "CSP",
+    "expansion": "Cloud Service Provider",
+    "appendixPage": 17,
+    "cardId": "acronym-csp"
+  },
+  {
+    "id": "acronym-cspm",
     "term": "CSPM",
-    "expansion": "Cloud Security Posture Management"
+    "expansion": "Cloud Security Posture Management",
+    "cardId": "acronym-cspm"
   },
   {
     "term": "CSR",
-    "expansion": "Certificate Signing Request"
+    "expansion": "Certificate Signing Request",
+    "id": "acronym-csr",
+    "appendixPage": 17,
+    "cardId": "acronym-csr"
   },
   {
     "term": "CSRF",
-    "expansion": "Cross-Site Request Forgery"
+    "expansion": "Cross-Site Request Forgery",
+    "id": "acronym-csrf",
+    "appendixPage": 17,
+    "cardId": "acronym-csrf"
+  },
+  {
+    "id": "acronym-csu",
+    "term": "CSU",
+    "expansion": "Channel Service Unit",
+    "appendixPage": 17,
+    "cardId": "acronym-csu"
+  },
+  {
+    "id": "acronym-ctm",
+    "term": "CTM",
+    "expansion": "Counter Mode",
+    "note": "Counter-mode encryption, commonly abbreviated CTR in technical specifications.",
+    "appendixPage": 17,
+    "cardId": "acronym-ctm"
+  },
+  {
+    "id": "acronym-cto",
+    "term": "CTO",
+    "expansion": "Chief Technology Officer",
+    "appendixPage": 17,
+    "cardId": "acronym-cto"
   },
   {
     "term": "CVE",
-    "expansion": "Common Vulnerabilities and Exposures"
+    "expansion": "Common Vulnerabilities and Exposures",
+    "id": "acronym-cve",
+    "note": "An identifier names a vulnerability; CVSS expresses severity, not an identifier.",
+    "appendixPage": 17,
+    "cardId": "acronym-cve"
   },
   {
     "term": "CVSS",
-    "expansion": "Common Vulnerability Scoring System"
+    "expansion": "Common Vulnerability Scoring System",
+    "id": "acronym-cvss",
+    "appendixPage": 17,
+    "cardId": "acronym-cvss"
   },
   {
+    "id": "acronym-cwe",
     "term": "CWE",
-    "expansion": "Common Weakness Enumeration"
+    "expansion": "Common Weakness Enumeration",
+    "cardId": "acronym-cwe"
   },
   {
+    "id": "acronym-cyod",
+    "term": "CYOD",
+    "expansion": "Choose Your Own Device",
+    "appendixPage": 17,
+    "cardId": "acronym-cyod"
+  },
+  {
+    "id": "acronym-dac",
+    "term": "DAC",
+    "expansion": "Discretionary Access Control",
+    "note": "Resource owners decide who receives access.",
+    "appendixPage": 17,
+    "cardId": "acronym-dac"
+  },
+  {
+    "id": "acronym-dast",
     "term": "DAST",
-    "expansion": "Dynamic Application Security Testing"
+    "expansion": "Dynamic Application Security Testing",
+    "cardId": "acronym-dast"
+  },
+  {
+    "id": "acronym-dba",
+    "term": "DBA",
+    "expansion": "Database Administrator",
+    "appendixPage": 17,
+    "cardId": "acronym-dba"
   },
   {
     "term": "DDoS",
-    "expansion": "Distributed Denial of Service"
+    "expansion": "Distributed Denial of Service",
+    "id": "acronym-ddos",
+    "appendixPage": 17,
+    "cardId": "acronym-ddos"
+  },
+  {
+    "id": "acronym-dep",
+    "term": "DEP",
+    "expansion": "Data Execution Prevention",
+    "note": "Marks memory regions non-executable to help limit code-injection attacks.",
+    "appendixPage": 17,
+    "cardId": "acronym-dep"
+  },
+  {
+    "id": "acronym-des",
+    "term": "DES",
+    "expansion": "Data Encryption Standard",
+    "note": "A legacy 56-bit-key block cipher; unsuitable for new security designs.",
+    "appendixPage": 17,
+    "cardId": "acronym-des"
   },
   {
     "term": "DHCP",
-    "expansion": "Dynamic Host Configuration Protocol"
+    "expansion": "Dynamic Host Configuration Protocol",
+    "id": "acronym-dhcp",
+    "appendixPage": 17,
+    "cardId": "port-dhcp"
+  },
+  {
+    "id": "acronym-dhe",
+    "term": "DHE",
+    "expansion": "Diffie-Hellman Ephemeral",
+    "note": "Ephemeral Diffie-Hellman exchanges can provide forward secrecy.",
+    "appendixPage": 17,
+    "cardId": "acronym-dhe"
+  },
+  {
+    "id": "acronym-dkim",
+    "term": "DKIM",
+    "expansion": "DomainKeys Identified Mail",
+    "note": "A domain signs selected message content; verifiers obtain its public key from DNS.",
+    "appendixPage": 17,
+    "cardId": "acronym-dkim"
+  },
+  {
+    "id": "acronym-dll",
+    "term": "DLL",
+    "expansion": "Dynamic Link Library",
+    "appendixPage": 17,
+    "cardId": "acronym-dll"
   },
   {
     "term": "DLP",
-    "expansion": "Data Loss Prevention"
+    "expansion": "Data Loss Prevention",
+    "id": "acronym-dlp",
+    "appendixPage": 17,
+    "cardId": "acronym-dlp"
   },
   {
+    "id": "acronym-dmarc",
+    "term": "DMARC",
+    "expansion": "Domain-based Message Authentication, Reporting, and Conformance",
+    "note": "Requires alignment of a passing SPF or DKIM result with the visible From domain; also publishes policy and reporting instructions.",
+    "appendixPage": 17,
+    "cardId": "acronym-dmarc"
+  },
+  {
+    "id": "acronym-dmz",
     "term": "DMZ",
-    "expansion": "Demilitarized Zone"
+    "expansion": "Demilitarized Zone",
+    "cardId": "acronym-dmz"
+  },
+  {
+    "id": "acronym-dnat",
+    "term": "DNAT",
+    "expansion": "Destination Network Address Translation",
+    "appendixPage": 17,
+    "cardId": "acronym-nat"
   },
   {
     "term": "DNS",
-    "expansion": "Domain Name System"
+    "expansion": "Domain Name System",
+    "id": "acronym-dns",
+    "appendixPage": 18,
+    "cardId": "port-dns"
   },
   {
     "term": "DNSSEC",
-    "expansion": "Domain Name System Security Extensions"
+    "expansion": "Domain Name System Security Extensions",
+    "id": "acronym-dnssec",
+    "appendixPage": 18,
+    "cardId": "acronym-dnssec"
   },
   {
     "term": "DoS",
-    "expansion": "Denial of Service"
+    "expansion": "Denial of Service",
+    "id": "acronym-dos",
+    "appendixPage": 18,
+    "cardId": "acronym-dos"
   },
   {
+    "id": "acronym-dpia",
     "term": "DPIA",
-    "expansion": "Data Protection Impact Assessment"
+    "expansion": "Data Protection Impact Assessment",
+    "cardId": "acronym-dpia"
+  },
+  {
+    "id": "acronym-dpo",
+    "term": "DPO",
+    "expansion": "Data Privacy Officer",
+    "note": "Privacy oversight role; also commonly expanded Data Protection Officer.",
+    "appendixPage": 18,
+    "cardId": "acronym-dpo"
   },
   {
     "term": "DRP",
-    "expansion": "Disaster Recovery Plan"
+    "expansion": "Disaster Recovery Plan",
+    "id": "acronym-drp",
+    "appendixPage": 18,
+    "cardId": "acronym-drp"
+  },
+  {
+    "id": "acronym-dsa",
+    "term": "DSA",
+    "expansion": "Digital Signature Algorithm",
+    "note": "A digital-signature algorithm, not an encryption algorithm.",
+    "appendixPage": 18,
+    "cardId": "acronym-dsa"
+  },
+  {
+    "id": "acronym-dsl",
+    "term": "DSL",
+    "expansion": "Digital Subscriber Line",
+    "appendixPage": 18,
+    "cardId": "acronym-dsl"
   },
   {
     "term": "EAP",
-    "expansion": "Extensible Authentication Protocol"
+    "expansion": "Extensible Authentication Protocol",
+    "id": "acronym-eap",
+    "appendixPage": 18,
+    "cardId": "acronym-eap"
+  },
+  {
+    "id": "acronym-ecb",
+    "term": "ECB",
+    "expansion": "Electronic Code Book",
+    "note": "Identical plaintext blocks produce identical ciphertext blocks under one key; patterns can leak.",
+    "appendixPage": 18,
+    "cardId": "acronym-ecb"
+  },
+  {
+    "id": "acronym-ecc",
+    "term": "ECC",
+    "expansion": "Elliptic Curve Cryptography",
+    "note": "A family of public-key techniques; ECDSA signs while ECDHE establishes shared keys.",
+    "appendixPage": 18,
+    "cardId": "acronym-ecc"
+  },
+  {
+    "id": "acronym-ecdhe",
+    "term": "ECDHE",
+    "expansion": "Elliptic Curve Diffie-Hellman Ephemeral",
+    "note": "Ephemeral elliptic-curve key agreement can provide forward secrecy.",
+    "appendixPage": 18,
+    "cardId": "acronym-ecdhe"
+  },
+  {
+    "id": "acronym-ecdsa",
+    "term": "ECDSA",
+    "expansion": "Elliptic Curve Digital Signature Algorithm",
+    "note": "Creates and verifies digital signatures; it does not encrypt messages.",
+    "appendixPage": 18,
+    "cardId": "acronym-ecdsa"
   },
   {
     "term": "EDR",
-    "expansion": "Endpoint Detection and Response"
+    "expansion": "Endpoint Detection and Response",
+    "id": "acronym-edr",
+    "appendixPage": 18,
+    "cardId": "acronym-edr"
   },
   {
+    "id": "acronym-ef",
     "term": "EF",
-    "expansion": "Exposure Factor"
+    "expansion": "Exposure Factor",
+    "cardId": "acronym-ef"
+  },
+  {
+    "id": "acronym-efs",
+    "term": "EFS",
+    "expansion": "Encrypting File System",
+    "appendixPage": 18,
+    "cardId": "acronym-efs"
+  },
+  {
+    "id": "acronym-erp",
+    "term": "ERP",
+    "expansion": "Enterprise Resource Planning",
+    "appendixPage": 18,
+    "cardId": "acronym-erp"
+  },
+  {
+    "id": "acronym-esn",
+    "term": "ESN",
+    "expansion": "Electronic Serial Number",
+    "appendixPage": 18,
+    "cardId": "acronym-esn"
+  },
+  {
+    "id": "acronym-esp",
+    "term": "ESP",
+    "expansion": "Encapsulating Security Payload",
+    "note": "IPsec payload protection. Native ESP uses IP protocol 50; NAT traversal can encapsulate it in UDP.",
+    "appendixPage": 18,
+    "cardId": "acronym-esp"
+  },
+  {
+    "id": "acronym-eula",
+    "term": "EULA",
+    "expansion": "End User License Agreement",
+    "appendixPage": 18,
+    "cardId": "acronym-eula"
+  },
+  {
+    "id": "acronym-facl",
+    "term": "FACL",
+    "expansion": "File System Access Control List",
+    "appendixPage": 18,
+    "cardId": "acronym-facl"
   },
   {
     "term": "FDE",
-    "expansion": "Full Disk Encryption"
+    "expansion": "Full Disk Encryption",
+    "id": "acronym-fde",
+    "appendixPage": 18,
+    "cardId": "acronym-fde"
   },
   {
+    "id": "acronym-fido",
     "term": "FIDO",
-    "expansion": "Fast IDentity Online"
+    "expansion": "Fast IDentity Online",
+    "cardId": "acronym-fido"
+  },
+  {
+    "id": "acronym-fim",
+    "term": "FIM",
+    "expansion": "File Integrity Monitoring (also called File Integrity Management)",
+    "note": "Detects unexpected changes by comparing files or attributes with trusted baselines.",
+    "appendixPage": 18,
+    "cardId": "acronym-fim"
+  },
+  {
+    "id": "acronym-fpga",
+    "term": "FPGA",
+    "expansion": "Field Programmable Gate Array",
+    "appendixPage": 18,
+    "cardId": "acronym-fpga"
+  },
+  {
+    "id": "acronym-frr",
+    "term": "FRR",
+    "expansion": "False Rejection Rate",
+    "note": "Measures legitimate users incorrectly rejected by an authentication system.",
+    "appendixPage": 18,
+    "cardId": "acronym-frr"
+  },
+  {
+    "id": "acronym-ftp",
+    "term": "FTP",
+    "expansion": "File Transfer Protocol",
+    "appendixPage": 18,
+    "cardId": "port-ftp-control"
+  },
+  {
+    "id": "acronym-ftps",
+    "term": "FTPS",
+    "expansion": "FTP over TLS (File Transfer Protocol over Transport Layer Security)",
+    "note": "Protects FTP with TLS. SFTP instead uses SSH; their protocols and firewall requirements differ.",
+    "appendixPage": 18,
+    "cardId": "port-ftps-implicit"
+  },
+  {
+    "id": "acronym-gcm",
+    "term": "GCM",
+    "expansion": "Galois Counter Mode",
+    "note": "An authenticated-encryption mode; nonce reuse under one key can destroy its security.",
+    "appendixPage": 18,
+    "cardId": "acronym-gcm"
   },
   {
     "term": "GDPR",
-    "expansion": "General Data Protection Regulation"
+    "expansion": "General Data Protection Regulation",
+    "id": "acronym-gdpr",
+    "appendixPage": 18,
+    "cardId": "acronym-gdpr"
   },
   {
+    "id": "acronym-gpg",
+    "term": "GPG",
+    "expansion": "Gnu Privacy Guard",
+    "appendixPage": 18,
+    "cardId": "acronym-gpg"
+  },
+  {
+    "id": "acronym-gpo",
+    "term": "GPO",
+    "expansion": "Group Policy Object",
+    "appendixPage": 18,
+    "cardId": "acronym-gpo"
+  },
+  {
+    "id": "acronym-gps",
+    "term": "GPS",
+    "expansion": "Global Positioning System",
+    "appendixPage": 18,
+    "cardId": "acronym-gps"
+  },
+  {
+    "id": "acronym-gpu",
+    "term": "GPU",
+    "expansion": "Graphics Processing Unit",
+    "appendixPage": 18,
+    "cardId": "acronym-gpu"
+  },
+  {
+    "id": "acronym-grc",
     "term": "GRC",
-    "expansion": "Governance, Risk, and Compliance"
+    "expansion": "Governance, Risk, and Compliance",
+    "cardId": "acronym-grc"
+  },
+  {
+    "id": "acronym-gre",
+    "term": "GRE",
+    "expansion": "Generic Routing Encapsulation",
+    "note": "A tunneling protocol using IP protocol number 47; it does not encrypt by itself.",
+    "appendixPage": 18,
+    "cardId": "acronym-gre"
+  },
+  {
+    "id": "acronym-ha",
+    "term": "HA",
+    "expansion": "High Availability",
+    "appendixPage": 18,
+    "cardId": "acronym-ha"
+  },
+  {
+    "id": "acronym-hdd",
+    "term": "HDD",
+    "expansion": "Hard Disk Drive",
+    "appendixPage": 18,
+    "cardId": "acronym-hdd"
   },
   {
     "term": "HIDS",
-    "expansion": "Host Intrusion Detection System"
+    "expansion": "Host Intrusion Detection System",
+    "id": "acronym-hids",
+    "appendixPage": 18,
+    "cardId": "acronym-hids"
+  },
+  {
+    "id": "acronym-hips",
+    "term": "HIPS",
+    "expansion": "Host-based Intrusion Prevention System",
+    "note": "Prevention operates on the protected host; HIDS primarily detects and alerts.",
+    "appendixPage": 18,
+    "cardId": "acronym-hips"
   },
   {
     "term": "HMAC",
-    "expansion": "Keyed-Hash Message Authentication Code (also called Hash-based Message Authentication Code)"
+    "expansion": "Keyed-Hash Message Authentication Code (also called Hash-based Message Authentication Code)",
+    "id": "acronym-hmac",
+    "note": "Uses a secret key plus a hash function to provide message authentication and integrity.",
+    "appendixPage": 18,
+    "cardId": "acronym-hmac"
   },
   {
     "term": "HOTP",
-    "expansion": "HMAC-based One-Time Password"
+    "expansion": "HMAC-based One-Time Password",
+    "id": "acronym-hotp",
+    "appendixPage": 18,
+    "cardId": "acronym-hotp"
   },
   {
     "term": "HSM",
-    "expansion": "Hardware Security Module"
+    "expansion": "Hardware Security Module",
+    "id": "acronym-hsm",
+    "appendixPage": 18,
+    "cardId": "acronym-hsm"
+  },
+  {
+    "id": "acronym-html",
+    "term": "HTML",
+    "expansion": "Hypertext Markup Language",
+    "appendixPage": 18,
+    "cardId": "acronym-html"
+  },
+  {
+    "id": "acronym-http",
+    "term": "HTTP",
+    "expansion": "Hypertext Transfer Protocol",
+    "appendixPage": 18,
+    "cardId": "port-http"
   },
   {
     "term": "HTTPS",
-    "expansion": "Hypertext Transfer Protocol Secure"
+    "expansion": "Hypertext Transfer Protocol Secure",
+    "id": "acronym-https",
+    "appendixPage": 18,
+    "cardId": "port-https"
+  },
+  {
+    "id": "acronym-hvac",
+    "term": "HVAC",
+    "expansion": "Heating, Ventilation, and Air Conditioning",
+    "appendixPage": 18,
+    "cardId": "acronym-hvac"
   },
   {
     "term": "IaaS",
-    "expansion": "Infrastructure as a Service"
+    "expansion": "Infrastructure as a Service",
+    "id": "acronym-iaas",
+    "appendixPage": 18,
+    "cardId": "acronym-iaas"
+  },
+  {
+    "id": "acronym-iac",
+    "term": "IaC",
+    "expansion": "Infrastructure as Code",
+    "appendixPage": 18,
+    "cardId": "acronym-iac"
   },
   {
     "term": "IAM",
-    "expansion": "Identity and Access Management"
+    "expansion": "Identity and Access Management",
+    "id": "acronym-iam",
+    "appendixPage": 18,
+    "cardId": "acronym-iam"
+  },
+  {
+    "id": "acronym-icmp",
+    "term": "ICMP",
+    "expansion": "Internet Control Message Protocol",
+    "note": "Reports IP errors and supports diagnostics. Uses an IP protocol number, not TCP/UDP ports.",
+    "appendixPage": 18,
+    "cardId": "acronym-icmp"
+  },
+  {
+    "id": "acronym-ics",
+    "term": "ICS",
+    "expansion": "Industrial Control Systems",
+    "appendixPage": 18,
+    "cardId": "acronym-scada"
+  },
+  {
+    "id": "acronym-idea",
+    "term": "IDEA",
+    "expansion": "International Data Encryption Algorithm",
+    "note": "A historical symmetric block cipher; recognize the term without treating it as a modern deployment recommendation.",
+    "appendixPage": 18,
+    "cardId": "acronym-idea"
+  },
+  {
+    "id": "acronym-idf",
+    "term": "IDF",
+    "expansion": "Intermediate Distribution Frame",
+    "appendixPage": 18,
+    "cardId": "acronym-idf"
+  },
+  {
+    "id": "acronym-idp",
+    "term": "IdP",
+    "expansion": "Identity Provider",
+    "note": "Authenticates a user and provides identity assertions or tokens to relying services.",
+    "appendixPage": 18,
+    "cardId": "acronym-idp"
   },
   {
     "term": "IDS",
-    "expansion": "Intrusion Detection System"
+    "expansion": "Intrusion Detection System",
+    "id": "acronym-ids",
+    "appendixPage": 18,
+    "cardId": "acronym-ids"
   },
   {
+    "id": "acronym-ieee",
+    "term": "IEEE",
+    "expansion": "Institute of Electrical and Electronics Engineers",
+    "appendixPage": 18,
+    "cardId": "acronym-ieee"
+  },
+  {
+    "id": "acronym-ike",
+    "term": "IKE",
+    "expansion": "Internet Key Exchange",
+    "note": "Negotiates IPsec keys and security associations; commonly UDP 500 or UDP 4500 with NAT traversal.",
+    "appendixPage": 18,
+    "cardId": "port-ike"
+  },
+  {
+    "id": "acronym-im",
+    "term": "IM",
+    "expansion": "Instant Messaging",
+    "appendixPage": 18,
+    "cardId": "acronym-im"
+  },
+  {
+    "id": "acronym-imap",
+    "term": "IMAP",
+    "expansion": "Internet Message Access Protocol",
+    "appendixPage": 18,
+    "cardId": "port-imap"
+  },
+  {
+    "id": "acronym-ioa",
     "term": "IoA",
-    "expansion": "Indicator of Attack"
+    "expansion": "Indicator of Attack",
+    "cardId": "acronym-ioa"
   },
   {
     "term": "IoC",
-    "expansion": "Indicator of Compromise"
+    "expansion": "Indicator of Compromise",
+    "id": "acronym-ioc",
+    "appendixPage": 18,
+    "cardId": "acronym-ioc"
+  },
+  {
+    "id": "acronym-iot",
+    "term": "IoT",
+    "expansion": "Internet of Things",
+    "appendixPage": 18,
+    "cardId": "acronym-iot"
+  },
+  {
+    "id": "acronym-ip",
+    "term": "IP",
+    "expansion": "Internet Protocol",
+    "appendixPage": 18,
+    "cardId": "acronym-ip"
   },
   {
     "term": "IPS",
-    "expansion": "Intrusion Prevention System"
+    "expansion": "Intrusion Prevention System",
+    "id": "acronym-ips",
+    "appendixPage": 18,
+    "cardId": "acronym-ips"
   },
   {
     "term": "IPsec",
-    "expansion": "Internet Protocol Security"
+    "expansion": "Internet Protocol Security",
+    "id": "acronym-ipsec",
+    "appendixPage": 18,
+    "cardId": "acronym-ipsec"
   },
   {
+    "id": "acronym-ir",
+    "term": "IR",
+    "expansion": "Incident Response",
+    "appendixPage": 18,
+    "cardId": "acronym-ir"
+  },
+  {
+    "id": "acronym-irc",
+    "term": "IRC",
+    "expansion": "Internet Relay Chat",
+    "appendixPage": 18,
+    "cardId": "port-irc"
+  },
+  {
+    "id": "acronym-irp",
+    "term": "IRP",
+    "expansion": "Incident Response Plan",
+    "appendixPage": 18,
+    "cardId": "acronym-irp"
+  },
+  {
+    "id": "acronym-isa",
     "term": "ISA",
-    "expansion": "Interconnection Security Agreement"
+    "expansion": "Interconnection Security Agreement",
+    "cardId": "acronym-isa"
   },
   {
+    "id": "acronym-iso",
+    "term": "ISO",
+    "expansion": "International Organization for Standardization",
+    "note": "ISO is the organization’s short name, used across languages.",
+    "appendixPage": 18,
+    "cardId": "acronym-iso"
+  },
+  {
+    "id": "acronym-isp",
+    "term": "ISP",
+    "expansion": "Internet Service Provider",
+    "appendixPage": 18,
+    "cardId": "acronym-isp"
+  },
+  {
+    "id": "acronym-isso",
+    "term": "ISSO",
+    "expansion": "Information Systems Security Officer",
+    "appendixPage": 18,
+    "cardId": "acronym-isso"
+  },
+  {
+    "id": "acronym-iv",
+    "term": "IV",
+    "expansion": "Initialization Vector",
+    "note": "Initialization value used by a cryptographic mode; requirements depend on the algorithm.",
+    "appendixPage": 18,
+    "cardId": "acronym-iv"
+  },
+  {
+    "id": "acronym-kdc",
+    "term": "KDC",
+    "expansion": "Key Distribution Center",
+    "note": "Kerberos component that issues tickets and manages shared-secret authentication.",
+    "appendixPage": 18,
+    "cardId": "acronym-kdc"
+  },
+  {
+    "id": "acronym-kek",
+    "term": "KEK",
+    "expansion": "Key Encryption Key",
+    "note": "A key used to wrap or protect other keys, rather than encrypting application data directly.",
+    "appendixPage": 18,
+    "cardId": "acronym-kek"
+  },
+  {
+    "id": "acronym-kpi",
     "term": "KPI",
-    "expansion": "Key Performance Indicator"
+    "expansion": "Key Performance Indicator",
+    "cardId": "acronym-kpi"
   },
   {
+    "id": "acronym-kri",
     "term": "KRI",
-    "expansion": "Key Risk Indicator"
+    "expansion": "Key Risk Indicator",
+    "cardId": "acronym-kri"
+  },
+  {
+    "id": "acronym-l2tp",
+    "term": "L2TP",
+    "expansion": "Layer 2 Tunneling Protocol",
+    "note": "A tunneling protocol; usually combined with IPsec for encryption.",
+    "appendixPage": 18,
+    "cardId": "port-l2tp"
+  },
+  {
+    "id": "acronym-lan",
+    "term": "LAN",
+    "expansion": "Local Area Network",
+    "appendixPage": 18,
+    "cardId": "acronym-lan"
   },
   {
     "term": "LDAP",
-    "expansion": "Lightweight Directory Access Protocol"
+    "expansion": "Lightweight Directory Access Protocol",
+    "id": "acronym-ldap",
+    "appendixPage": 18,
+    "cardId": "port-ldap"
   },
   {
+    "id": "acronym-ldaps",
     "term": "LDAPS",
-    "expansion": "Lightweight Directory Access Protocol Secure (LDAP over TLS)"
+    "expansion": "Lightweight Directory Access Protocol Secure (LDAP over TLS)",
+    "cardId": "port-ldaps"
+  },
+  {
+    "id": "acronym-leap",
+    "term": "LEAP",
+    "expansion": "Lightweight Extensible Authentication Protocol",
+    "note": "An older Cisco EAP method with known weaknesses; distinguish it from modern EAP-TLS.",
+    "appendixPage": 18,
+    "cardId": "acronym-leap"
+  },
+  {
+    "id": "acronym-maas",
+    "term": "MaaS",
+    "expansion": "Monitoring as a Service",
+    "appendixPage": 18,
+    "cardId": "acronym-maas"
+  },
+  {
+    "id": "acronym-mac-mandatory-access-control",
+    "term": "MAC",
+    "expansion": "Mandatory Access Control",
+    "context": "access policy",
+    "appendixPage": 18,
+    "cardId": "acronym-mac-mandatory-access-control"
+  },
+  {
+    "id": "acronym-mac-message-authentication-code",
+    "term": "MAC",
+    "expansion": "Message Authentication Code",
+    "context": "cryptographic integrity",
+    "appendixPage": 18,
+    "cardId": "acronym-mac-message-authentication-code"
+  },
+  {
+    "id": "acronym-mac-media-access-control",
+    "term": "MAC",
+    "expansion": "Media Access Control",
+    "context": "network interface",
+    "appendixPage": 18,
+    "cardId": "acronym-mac-media-access-control"
+  },
+  {
+    "id": "acronym-man",
+    "term": "MAN",
+    "expansion": "Metropolitan Area Network",
+    "appendixPage": 18,
+    "cardId": "acronym-man"
+  },
+  {
+    "id": "acronym-mbr",
+    "term": "MBR",
+    "expansion": "Master Boot Record",
+    "appendixPage": 18,
+    "cardId": "acronym-mbr"
+  },
+  {
+    "id": "acronym-md5",
+    "term": "MD5",
+    "expansion": "Message Digest 5",
+    "note": "A legacy hash with broken collision resistance; unsuitable for digital-signature security.",
+    "appendixPage": 18,
+    "cardId": "acronym-md5"
+  },
+  {
+    "id": "acronym-mdf",
+    "term": "MDF",
+    "expansion": "Main Distribution Frame",
+    "appendixPage": 18,
+    "cardId": "acronym-mdf"
   },
   {
     "term": "MDM",
-    "expansion": "Mobile Device Management"
+    "expansion": "Mobile Device Management",
+    "id": "acronym-mdm",
+    "appendixPage": 18,
+    "cardId": "acronym-mdm"
   },
   {
+    "id": "acronym-mdr",
     "term": "MDR",
-    "expansion": "Managed Detection and Response"
+    "expansion": "Managed Detection and Response",
+    "cardId": "acronym-mdr"
   },
   {
     "term": "MFA",
-    "expansion": "Multifactor Authentication"
+    "expansion": "Multifactor Authentication",
+    "id": "acronym-mfa",
+    "appendixPage": 18,
+    "cardId": "acronym-mfa"
+  },
+  {
+    "id": "acronym-mfd",
+    "term": "MFD",
+    "expansion": "Multifunction Device",
+    "appendixPage": 18,
+    "cardId": "acronym-mfd"
+  },
+  {
+    "id": "acronym-mfp",
+    "term": "MFP",
+    "expansion": "Multifunction Printer",
+    "appendixPage": 18,
+    "cardId": "acronym-mfp"
+  },
+  {
+    "id": "acronym-ml",
+    "term": "ML",
+    "expansion": "Machine Learning",
+    "appendixPage": 18,
+    "cardId": "acronym-ml"
+  },
+  {
+    "id": "acronym-mms",
+    "term": "MMS",
+    "expansion": "Multimedia Message Service",
+    "appendixPage": 18,
+    "cardId": "acronym-sms"
   },
   {
     "term": "MOA",
-    "expansion": "Memorandum of Agreement"
+    "expansion": "Memorandum of Agreement",
+    "id": "acronym-moa",
+    "appendixPage": 18,
+    "cardId": "acronym-moa"
   },
   {
     "term": "MOU",
-    "expansion": "Memorandum of Understanding"
+    "expansion": "Memorandum of Understanding",
+    "id": "acronym-mou",
+    "appendixPage": 18,
+    "cardId": "acronym-mou"
+  },
+  {
+    "id": "acronym-mpls",
+    "term": "MPLS",
+    "expansion": "Multi-protocol Label Switching",
+    "appendixPage": 18,
+    "cardId": "acronym-mpls"
+  },
+  {
+    "id": "acronym-msa",
+    "term": "MSA",
+    "expansion": "Master Service Agreement",
+    "appendixPage": 18,
+    "cardId": "acronym-msa"
+  },
+  {
+    "id": "acronym-mschap",
+    "term": "MSCHAP",
+    "expansion": "Microsoft Challenge Handshake Authentication Protocol",
+    "note": "A legacy password-based challenge-response family; secure deployment requires attention to version and surrounding protection.",
+    "appendixPage": 18,
+    "cardId": "acronym-mschap"
+  },
+  {
+    "id": "acronym-msp",
+    "term": "MSP",
+    "expansion": "Managed Service Provider",
+    "appendixPage": 19,
+    "cardId": "acronym-msp"
+  },
+  {
+    "id": "acronym-mssp",
+    "term": "MSSP",
+    "expansion": "Managed Security Service Provider",
+    "appendixPage": 19,
+    "cardId": "acronym-mssp"
   },
   {
     "term": "MTBF",
-    "expansion": "Mean Time Between Failures"
+    "expansion": "Mean Time Between Failures",
+    "id": "acronym-mtbf",
+    "appendixPage": 19,
+    "cardId": "acronym-mtbf"
+  },
+  {
+    "id": "acronym-mttf",
+    "term": "MTTF",
+    "expansion": "Mean Time to Failure",
+    "appendixPage": 19,
+    "cardId": "acronym-mttf"
+  },
+  {
+    "id": "acronym-mttr",
+    "term": "MTTR",
+    "expansion": "Mean Time to Recover; also Mean Time to Repair, depending on the metric",
+    "note": "Read the scenario: restoring service and repairing a component can measure different intervals.",
+    "appendixPage": 19,
+    "cardId": "acronym-mttr"
   },
   {
     "term": "MTU",
-    "expansion": "Maximum Transmission Unit"
+    "expansion": "Maximum Transmission Unit",
+    "id": "acronym-mtu",
+    "appendixPage": 19,
+    "cardId": "acronym-mtu"
   },
   {
     "term": "NAC",
-    "expansion": "Network Access Control"
+    "expansion": "Network Access Control",
+    "id": "acronym-nac",
+    "appendixPage": 19,
+    "cardId": "acronym-nac"
   },
   {
     "term": "NAT",
-    "expansion": "Network Address Translation"
+    "expansion": "Network Address Translation",
+    "id": "acronym-nat",
+    "appendixPage": 19,
+    "cardId": "acronym-nat"
   },
   {
     "term": "NDA",
-    "expansion": "Non-Disclosure Agreement"
+    "expansion": "Non-Disclosure Agreement",
+    "id": "acronym-nda",
+    "appendixPage": 19,
+    "cardId": "acronym-nda"
+  },
+  {
+    "id": "acronym-nfc",
+    "term": "NFC",
+    "expansion": "Near Field Communication",
+    "appendixPage": 19,
+    "cardId": "acronym-nfc"
+  },
+  {
+    "id": "acronym-ngfw",
+    "term": "NGFW",
+    "expansion": "Next-generation Firewall",
+    "appendixPage": 19,
+    "cardId": "acronym-ngfw"
   },
   {
     "term": "NIDS",
-    "expansion": "Network Intrusion Detection System"
+    "expansion": "Network Intrusion Detection System",
+    "id": "acronym-nids",
+    "appendixPage": 19,
+    "cardId": "acronym-nids"
+  },
+  {
+    "id": "acronym-nips",
+    "term": "NIPS",
+    "expansion": "Network-based Intrusion Prevention System",
+    "note": "Network prevention can block traffic; NIDS primarily detects and alerts.",
+    "appendixPage": 19,
+    "cardId": "acronym-nips"
+  },
+  {
+    "id": "acronym-nist",
+    "term": "NIST",
+    "expansion": "National Institute of Standards & Technology",
+    "appendixPage": 19,
+    "cardId": "acronym-nist"
+  },
+  {
+    "id": "acronym-ntfs",
+    "term": "NTFS",
+    "expansion": "New Technology File System",
+    "appendixPage": 19,
+    "cardId": "acronym-ntfs"
+  },
+  {
+    "id": "acronym-ntlm",
+    "term": "NTLM",
+    "expansion": "NT LAN Manager (NT: New Technology)",
+    "note": "A Microsoft challenge-response authentication family; Kerberos is preferred where supported.",
+    "appendixPage": 19,
+    "cardId": "acronym-ntlm"
   },
   {
     "term": "NTP",
-    "expansion": "Network Time Protocol"
+    "expansion": "Network Time Protocol",
+    "id": "acronym-ntp",
+    "appendixPage": 19,
+    "cardId": "port-ntp"
+  },
+  {
+    "id": "acronym-oauth",
+    "term": "OAUTH",
+    "expansion": "Open Authorization (OAuth)",
+    "note": "Delegates authorization. OAuth alone does not define user authentication; OpenID Connect adds an identity layer.",
+    "appendixPage": 19,
+    "cardId": "acronym-oauth"
   },
   {
     "term": "OCSP",
-    "expansion": "Online Certificate Status Protocol"
+    "expansion": "Online Certificate Status Protocol",
+    "id": "acronym-ocsp",
+    "appendixPage": 19,
+    "cardId": "acronym-ocsp"
   },
   {
+    "id": "acronym-oid",
+    "term": "OID",
+    "expansion": "Object Identifier",
+    "appendixPage": 19,
+    "cardId": "acronym-oid"
+  },
+  {
+    "id": "acronym-oidc",
     "term": "OIDC",
-    "expansion": "OpenID Connect"
+    "expansion": "OpenID Connect",
+    "cardId": "acronym-oidc"
+  },
+  {
+    "id": "acronym-os",
+    "term": "OS",
+    "expansion": "Operating System",
+    "appendixPage": 19,
+    "cardId": "acronym-os"
   },
   {
     "term": "OSINT",
-    "expansion": "Open-Source Intelligence"
+    "expansion": "Open-Source Intelligence",
+    "id": "acronym-osint",
+    "appendixPage": 19,
+    "cardId": "acronym-osint"
+  },
+  {
+    "id": "acronym-ospf",
+    "term": "OSPF",
+    "expansion": "Open Shortest Path First",
+    "appendixPage": 19,
+    "cardId": "acronym-ospf"
+  },
+  {
+    "id": "acronym-ot",
+    "term": "OT",
+    "expansion": "Operational Technology",
+    "appendixPage": 19,
+    "cardId": "acronym-ot"
+  },
+  {
+    "id": "acronym-ota",
+    "term": "OTA",
+    "expansion": "Over the Air",
+    "appendixPage": 19,
+    "cardId": "acronym-ota"
+  },
+  {
+    "id": "acronym-oval",
+    "term": "OVAL",
+    "expansion": "Open Vulnerability and Assessment Language",
+    "note": "Expresses machine-state tests used in configuration and vulnerability assessment.",
+    "appendixPage": 19,
+    "cardId": "acronym-oval"
+  },
+  {
+    "id": "acronym-p12",
+    "term": "P12",
+    "expansion": "PKCS #12",
+    "note": "A PKCS #12 archive can bundle certificates and private keys; protect exported key material.",
+    "appendixPage": 19,
+    "cardId": "acronym-p12"
+  },
+  {
+    "id": "acronym-p2p",
+    "term": "P2P",
+    "expansion": "Peer to Peer",
+    "appendixPage": 19,
+    "cardId": "acronym-p2p"
   },
   {
     "term": "PaaS",
-    "expansion": "Platform as a Service"
+    "expansion": "Platform as a Service",
+    "id": "acronym-paas",
+    "appendixPage": 19,
+    "cardId": "acronym-paas"
+  },
+  {
+    "id": "acronym-pac",
+    "term": "PAC",
+    "expansion": "Proxy Auto Configuration",
+    "appendixPage": 19,
+    "cardId": "acronym-pac"
+  },
+  {
+    "id": "acronym-pam-pluggable-authentication-modules",
+    "term": "PAM",
+    "expansion": "Pluggable Authentication Modules",
+    "context": "Linux authentication",
+    "appendixPage": 19,
+    "cardId": "acronym-pam-pluggable-authentication-modules"
+  },
+  {
+    "id": "acronym-pam-privileged-access-management",
+    "term": "PAM",
+    "expansion": "Privileged Access Management",
+    "context": "privileged accounts",
+    "appendixPage": 19,
+    "cardId": "acronym-pam-privileged-access-management"
+  },
+  {
+    "id": "acronym-pap",
+    "term": "PAP",
+    "expansion": "Password Authentication Protocol",
+    "note": "Sends a reusable password without protection provided by PAP itself; requires a protected surrounding channel.",
+    "appendixPage": 19,
+    "cardId": "acronym-pap"
   },
   {
     "term": "PAT",
-    "expansion": "Port Address Translation"
+    "expansion": "Port Address Translation",
+    "id": "acronym-pat",
+    "appendixPage": 19,
+    "cardId": "acronym-nat"
   },
   {
+    "id": "acronym-pbkdf2",
+    "term": "PBKDF2",
+    "expansion": "Password-based Key Derivation Function 2",
+    "note": "Derives keys from passwords using a salt and repeated pseudorandom-function evaluations.",
+    "appendixPage": 19,
+    "cardId": "acronym-pbkdf2"
+  },
+  {
+    "id": "acronym-pbx",
+    "term": "PBX",
+    "expansion": "Private Branch Exchange",
+    "appendixPage": 19,
+    "cardId": "acronym-pbx"
+  },
+  {
+    "id": "acronym-pcap",
+    "term": "PCAP",
+    "expansion": "Packet Capture",
+    "note": "A packet capture may include sensitive content and metadata; handle it accordingly.",
+    "appendixPage": 19,
+    "cardId": "acronym-pcap"
+  },
+  {
+    "id": "acronym-pci-dss",
+    "term": "PCI DSS",
+    "expansion": "Payment Card Industry Data Security Standard",
+    "note": "An industry security standard for environments handling payment account data.",
+    "appendixPage": 19,
+    "cardId": "acronym-pci-dss"
+  },
+  {
+    "id": "acronym-pdp",
     "term": "PDP",
-    "expansion": "Policy Decision Point"
+    "expansion": "Policy Decision Point",
+    "cardId": "acronym-pdp"
   },
   {
+    "id": "acronym-pdu",
+    "term": "PDU",
+    "expansion": "Power Distribution Unit",
+    "appendixPage": 19,
+    "cardId": "acronym-pdu"
+  },
+  {
+    "id": "acronym-peap",
+    "term": "PEAP",
+    "expansion": "Protected Extensible Authentication Protocol",
+    "note": "Protects an inner authentication exchange inside a TLS tunnel; certificate validation matters.",
+    "appendixPage": 19,
+    "cardId": "acronym-peap"
+  },
+  {
+    "id": "acronym-ped",
+    "term": "PED",
+    "expansion": "Personal Electronic Device",
+    "appendixPage": 19,
+    "cardId": "acronym-ped"
+  },
+  {
+    "id": "acronym-pem",
+    "term": "PEM",
+    "expansion": "Privacy Enhanced Mail",
+    "note": "Common textual armor for certificates and keys. A PEM label alone does not mean a private key is encrypted.",
+    "appendixPage": 19,
+    "cardId": "acronym-pem"
+  },
+  {
+    "id": "acronym-pep",
     "term": "PEP",
-    "expansion": "Policy Enforcement Point"
+    "expansion": "Policy Enforcement Point",
+    "cardId": "acronym-pep"
   },
   {
     "term": "PFS",
-    "expansion": "Perfect Forward Secrecy"
+    "expansion": "Perfect Forward Secrecy",
+    "id": "acronym-pfs",
+    "appendixPage": 19,
+    "cardId": "acronym-pfs"
+  },
+  {
+    "id": "acronym-pgp",
+    "term": "PGP",
+    "expansion": "Pretty Good Privacy",
+    "appendixPage": 19,
+    "cardId": "acronym-pgp"
   },
   {
     "term": "PHI",
-    "expansion": "Protected Health Information"
+    "expansion": "Protected Health Information",
+    "id": "acronym-phi",
+    "note": "In U.S. HIPAA usage, individually identifiable health information subject to the applicable protection requirements.",
+    "appendixPage": 19,
+    "cardId": "acronym-phi"
   },
   {
     "term": "PII",
-    "expansion": "Personally Identifiable Information"
+    "expansion": "Personally Identifiable Information",
+    "id": "acronym-pii",
+    "appendixPage": 19,
+    "cardId": "acronym-pii"
+  },
+  {
+    "id": "acronym-piv",
+    "term": "PIV",
+    "expansion": "Personal Identity Verification",
+    "appendixPage": 19,
+    "cardId": "acronym-piv"
+  },
+  {
+    "id": "acronym-pkcs",
+    "term": "PKCS",
+    "expansion": "Public Key Cryptography Standards",
+    "note": "A family of public-key cryptography standards; PKCS #12 is a container format.",
+    "appendixPage": 19,
+    "cardId": "acronym-pkcs"
   },
   {
     "term": "PKI",
-    "expansion": "Public Key Infrastructure"
+    "expansion": "Public Key Infrastructure",
+    "id": "acronym-pki",
+    "appendixPage": 19,
+    "cardId": "acronym-pki"
   },
   {
+    "id": "acronym-pop",
+    "term": "POP",
+    "expansion": "Post Office Protocol",
+    "appendixPage": 19,
+    "cardId": "port-pop3"
+  },
+  {
+    "id": "acronym-pots",
+    "term": "POTS",
+    "expansion": "Plain Old Telephone Service",
+    "appendixPage": 19,
+    "cardId": "acronym-pots"
+  },
+  {
+    "id": "acronym-ppp",
+    "term": "PPP",
+    "expansion": "Point-to-Point Protocol",
+    "appendixPage": 19,
+    "cardId": "acronym-ppp"
+  },
+  {
+    "id": "acronym-pptp",
+    "term": "PPTP",
+    "expansion": "Point-to-Point Tunneling Protocol",
+    "note": "A legacy remote-access tunnel using TCP 1723 and GRE. Avoid it for new secure VPN designs.",
+    "appendixPage": 19,
+    "cardId": "port-pptp"
+  },
+  {
+    "id": "acronym-psk",
+    "term": "PSK",
+    "expansion": "Pre-shared Key",
+    "note": "A secret established before a session; protect its distribution and replacement.",
+    "appendixPage": 19,
+    "cardId": "acronym-psk"
+  },
+  {
+    "id": "acronym-ptz",
+    "term": "PTZ",
+    "expansion": "Pan-tilt-zoom",
+    "appendixPage": 19,
+    "cardId": "acronym-ptz"
+  },
+  {
+    "id": "acronym-pup",
+    "term": "PUP",
+    "expansion": "Potentially Unwanted Program",
+    "appendixPage": 19,
+    "cardId": "acronym-pup"
+  },
+  {
+    "id": "acronym-qos",
     "term": "QoS",
-    "expansion": "Quality of Service"
+    "expansion": "Quality of Service",
+    "cardId": "acronym-qos"
   },
   {
+    "id": "acronym-ra-registration-authority",
+    "term": "RA",
+    "expansion": "Registration Authority",
+    "context": "certificate enrollment",
+    "appendixPage": 19,
+    "cardId": "acronym-ra-registration-authority"
+  },
+  {
+    "id": "acronym-ra-recovery-agent",
+    "term": "RA",
+    "expansion": "Recovery Agent",
+    "context": "encrypted-data recovery",
+    "appendixPage": 19,
+    "cardId": "acronym-ra-recovery-agent"
+  },
+  {
+    "id": "acronym-race",
+    "term": "RACE",
+    "expansion": "Research and Development in Advanced Communications Technologies in Europe",
+    "note": "Historical European research-program name; also part of the origin of RIPEMD.",
+    "appendixPage": 19,
+    "cardId": "acronym-race"
+  },
+  {
+    "id": "acronym-raci",
     "term": "RACI",
-    "expansion": "Responsible, Accountable, Consulted, and Informed"
+    "expansion": "Responsible, Accountable, Consulted, and Informed",
+    "cardId": "acronym-raci"
+  },
+  {
+    "id": "acronym-rad",
+    "term": "RAD",
+    "expansion": "Rapid Application Development",
+    "appendixPage": 19,
+    "cardId": "acronym-rad"
   },
   {
     "term": "RADIUS",
-    "expansion": "Remote Authentication Dial-In User Service"
+    "expansion": "Remote Authentication Dial-In User Service",
+    "id": "acronym-radius",
+    "appendixPage": 19,
+    "cardId": "port-radius"
+  },
+  {
+    "id": "acronym-raid",
+    "term": "RAID",
+    "expansion": "Redundant Array of Independent Disks (historically Inexpensive Disks)",
+    "appendixPage": 19,
+    "cardId": "acronym-raid"
+  },
+  {
+    "id": "acronym-ras",
+    "term": "RAS",
+    "expansion": "Remote Access Server",
+    "appendixPage": 19,
+    "cardId": "acronym-ras"
+  },
+  {
+    "id": "acronym-rat",
+    "term": "RAT",
+    "expansion": "Remote Access Trojan",
+    "appendixPage": 19,
+    "cardId": "acronym-rat"
   },
   {
     "term": "RBAC",
-    "expansion": "Role-Based Access Control"
+    "expansion": "Role-Based Access Control",
+    "id": "acronym-rbac",
+    "context": "permissions by role",
+    "appendixPage": 19,
+    "cardId": "acronym-rbac"
+  },
+  {
+    "id": "acronym-rbac-rule-based-access-control",
+    "term": "RBAC",
+    "expansion": "Rule-based Access Control",
+    "context": "permissions by rule",
+    "appendixPage": 19,
+    "cardId": "acronym-rbac-rule-based-access-control"
+  },
+  {
+    "id": "acronym-rc4",
+    "term": "RC4",
+    "expansion": "Rivest Cipher version 4",
+    "appendixPage": 19,
+    "cardId": "acronym-rc4"
   },
   {
     "term": "RDP",
-    "expansion": "Remote Desktop Protocol"
+    "expansion": "Remote Desktop Protocol",
+    "id": "acronym-rdp",
+    "appendixPage": 19,
+    "cardId": "port-rdp"
   },
   {
+    "id": "acronym-rfid",
+    "term": "RFID",
+    "expansion": "Radio Frequency Identifier",
+    "appendixPage": 19,
+    "cardId": "acronym-rfid"
+  },
+  {
+    "id": "acronym-ripemd",
+    "term": "RIPEMD",
+    "expansion": "RACE Integrity Primitives Evaluation Message Digest",
+    "note": "A hash-function family. Recognize the historical expansion; algorithm choice still needs current technical guidance.",
+    "appendixPage": 19,
+    "cardId": "acronym-ripemd"
+  },
+  {
+    "id": "acronym-rmm",
     "term": "RMM",
-    "expansion": "Remote Monitoring and Management"
+    "expansion": "Remote Monitoring and Management",
+    "cardId": "acronym-rmm"
   },
   {
     "term": "ROI",
-    "expansion": "Return on Investment"
+    "expansion": "Return on Investment",
+    "id": "acronym-roi",
+    "appendixPage": 19,
+    "cardId": "acronym-roi"
   },
   {
     "term": "RPO",
-    "expansion": "Recovery Point Objective"
+    "expansion": "Recovery Point Objective",
+    "id": "acronym-rpo",
+    "appendixPage": 19,
+    "cardId": "acronym-rpo"
   },
   {
     "term": "RSA",
-    "expansion": "Rivest-Shamir-Adleman"
+    "expansion": "Rivest-Shamir-Adleman",
+    "id": "acronym-rsa",
+    "appendixPage": 19,
+    "cardId": "acronym-rsa"
+  },
+  {
+    "id": "acronym-rtbh",
+    "term": "RTBH",
+    "expansion": "Remotely Triggered Black Hole",
+    "note": "Routes selected traffic to a discard destination to contain an attack; it also drops legitimate traffic to that destination.",
+    "appendixPage": 19,
+    "cardId": "acronym-rtbh"
   },
   {
     "term": "RTO",
-    "expansion": "Recovery Time Objective"
+    "expansion": "Recovery Time Objective",
+    "id": "acronym-rto",
+    "appendixPage": 19,
+    "cardId": "acronym-rto"
+  },
+  {
+    "id": "acronym-rtos",
+    "term": "RTOS",
+    "expansion": "Real-time Operating System",
+    "appendixPage": 19,
+    "cardId": "acronym-rtos"
+  },
+  {
+    "id": "acronym-rtp",
+    "term": "RTP",
+    "expansion": "Real-time Transport Protocol",
+    "appendixPage": 19,
+    "cardId": "acronym-rtp"
+  },
+  {
+    "id": "acronym-s-mime",
+    "term": "S/MIME",
+    "expansion": "Secure/Multipurpose Internet Mail Extensions",
+    "appendixPage": 19,
+    "cardId": "acronym-s-mime"
   },
   {
     "term": "SaaS",
-    "expansion": "Software as a Service"
+    "expansion": "Software as a Service",
+    "id": "acronym-saas",
+    "appendixPage": 19,
+    "cardId": "acronym-saas"
   },
   {
     "term": "SAE",
-    "expansion": "Simultaneous Authentication of Equals"
+    "expansion": "Simultaneous Authentication of Equals",
+    "id": "acronym-sae",
+    "appendixPage": 19,
+    "cardId": "acronym-wpa3"
   },
   {
     "term": "SAML",
-    "expansion": "Security Assertion Markup Language"
+    "expansion": "Security Assertion Markup Language",
+    "id": "acronym-saml",
+    "appendixPage": 19,
+    "cardId": "acronym-saml"
+  },
+  {
+    "id": "acronym-san-subject-alternative-name",
+    "term": "SAN",
+    "expansion": "Subject Alternative Name",
+    "context": "certificate identities",
+    "appendixPage": 19,
+    "cardId": "acronym-san-subject-alternative-name"
+  },
+  {
+    "id": "acronym-san-storage-area-network",
+    "term": "SAN",
+    "expansion": "Storage Area Network",
+    "context": "storage networking",
+    "appendixPage": 19,
+    "cardId": "acronym-san-storage-area-network"
   },
   {
     "term": "SASE",
-    "expansion": "Secure Access Service Edge"
+    "expansion": "Secure Access Service Edge",
+    "id": "acronym-sase",
+    "appendixPage": 19,
+    "cardId": "acronym-sase"
   },
   {
+    "id": "acronym-sast",
     "term": "SAST",
-    "expansion": "Static Application Security Testing"
+    "expansion": "Static Application Security Testing",
+    "cardId": "acronym-sast"
   },
   {
+    "id": "acronym-sbom",
     "term": "SBOM",
-    "expansion": "Software Bill of Materials"
+    "expansion": "Software Bill of Materials",
+    "cardId": "acronym-sbom"
+  },
+  {
+    "id": "acronym-scada",
+    "term": "SCADA",
+    "expansion": "Supervisory Control and Data Acquisition",
+    "appendixPage": 19,
+    "cardId": "acronym-scada"
+  },
+  {
+    "id": "acronym-scap",
+    "term": "SCAP",
+    "expansion": "Security Content Automation Protocol",
+    "appendixPage": 19,
+    "cardId": "acronym-scap"
+  },
+  {
+    "id": "acronym-scep",
+    "term": "SCEP",
+    "expansion": "Simple Certificate Enrollment Protocol",
+    "note": "An automated certificate-enrollment protocol; commonly carried over HTTP or HTTPS.",
+    "appendixPage": 19,
+    "cardId": "acronym-scep"
+  },
+  {
+    "id": "acronym-sd-wan",
+    "term": "SD-WAN",
+    "expansion": "Software-defined Wide Area Network",
+    "appendixPage": 19,
+    "cardId": "acronym-sd-wan"
+  },
+  {
+    "id": "acronym-sdk",
+    "term": "SDK",
+    "expansion": "Software Development Kit",
+    "appendixPage": 19,
+    "cardId": "acronym-sdk"
+  },
+  {
+    "id": "acronym-sdlc",
+    "term": "SDLC",
+    "expansion": "Software Development Lifecycle",
+    "appendixPage": 20,
+    "cardId": "acronym-sdlc"
+  },
+  {
+    "id": "acronym-sdlm",
+    "term": "SDLM",
+    "expansion": "Software Development Lifecycle Methodology",
+    "note": "A methodology for managing software development phases, not a distinct network protocol.",
+    "appendixPage": 20,
+    "cardId": "acronym-sdlm"
   },
   {
     "term": "SDN",
-    "expansion": "Software-Defined Networking"
+    "expansion": "Software-Defined Networking",
+    "id": "acronym-sdn",
+    "appendixPage": 20,
+    "cardId": "acronym-sdn"
+  },
+  {
+    "id": "acronym-se-linux",
+    "term": "SE Linux",
+    "expansion": "Security-enhanced Linux",
+    "note": "Usually written SELinux; applies mandatory access-control policy on Linux.",
+    "appendixPage": 20,
+    "cardId": "acronym-se-linux"
   },
   {
     "term": "SED",
-    "expansion": "Self-Encrypting Drive"
+    "expansion": "Self-Encrypting Drive",
+    "id": "acronym-sed",
+    "appendixPage": 20,
+    "cardId": "acronym-sed"
+  },
+  {
+    "id": "acronym-seh",
+    "term": "SEH",
+    "expansion": "Structured Exception Handler",
+    "appendixPage": 20,
+    "cardId": "acronym-seh"
   },
   {
     "term": "SFTP",
-    "expansion": "SSH File Transfer Protocol"
+    "expansion": "SSH File Transfer Protocol",
+    "id": "acronym-sftp",
+    "note": "Transfers files over SSH, commonly TCP 22. Different from FTP protected with TLS.",
+    "appendixPage": 20,
+    "cardId": "port-ssh"
   },
   {
     "term": "SHA",
-    "expansion": "Secure Hash Algorithm"
+    "expansion": "Secure Hash Algorithm",
+    "id": "acronym-sha",
+    "note": "A hash family. SHA-1 is legacy; distinguish it from SHA-2 and SHA-3.",
+    "appendixPage": 20,
+    "cardId": "acronym-sha"
+  },
+  {
+    "id": "acronym-shttp",
+    "term": "SHTTP",
+    "expansion": "Secure Hypertext Transfer Protocol",
+    "note": "Historical message-level Secure HTTP, distinct from HTTPS over TLS.",
+    "appendixPage": 20,
+    "cardId": "acronym-shttp"
   },
   {
     "term": "SIEM",
-    "expansion": "Security Information and Event Management"
+    "expansion": "Security Information and Event Management",
+    "id": "acronym-siem",
+    "appendixPage": 20,
+    "cardId": "acronym-siem"
+  },
+  {
+    "id": "acronym-sim",
+    "term": "SIM",
+    "expansion": "Subscriber Identity Module",
+    "appendixPage": 20,
+    "cardId": "acronym-sim"
   },
   {
     "term": "SLA",
-    "expansion": "Service-Level Agreement"
+    "expansion": "Service-Level Agreement",
+    "id": "acronym-sla",
+    "appendixPage": 20,
+    "cardId": "acronym-sla"
   },
   {
     "term": "SLE",
-    "expansion": "Single Loss Expectancy"
+    "expansion": "Single Loss Expectancy",
+    "id": "acronym-sle",
+    "appendixPage": 20,
+    "cardId": "acronym-sle"
   },
   {
     "term": "SMB",
-    "expansion": "Server Message Block"
+    "expansion": "Server Message Block",
+    "id": "acronym-smb",
+    "appendixPage": 20,
+    "cardId": "port-smb"
+  },
+  {
+    "id": "acronym-sms",
+    "term": "SMS",
+    "expansion": "Short Message Service",
+    "appendixPage": 20,
+    "cardId": "acronym-sms"
+  },
+  {
+    "id": "acronym-smtp",
+    "term": "SMTP",
+    "expansion": "Simple Mail Transfer Protocol",
+    "appendixPage": 20,
+    "cardId": "port-smtp"
+  },
+  {
+    "id": "acronym-smtps",
+    "term": "SMTPS",
+    "expansion": "Simple Mail Transfer Protocol Secure",
+    "appendixPage": 20,
+    "cardId": "port-smtp-tls"
   },
   {
     "term": "SNMP",
-    "expansion": "Simple Network Management Protocol"
+    "expansion": "Simple Network Management Protocol",
+    "id": "acronym-snmp",
+    "appendixPage": 20,
+    "cardId": "port-snmp"
+  },
+  {
+    "id": "acronym-soap",
+    "term": "SOAP",
+    "expansion": "Simple Object Access Protocol",
+    "appendixPage": 20,
+    "cardId": "acronym-soap"
   },
   {
     "term": "SOAR",
-    "expansion": "Security Orchestration, Automation, and Response"
+    "expansion": "Security Orchestration, Automation, and Response",
+    "id": "acronym-soar",
+    "appendixPage": 20,
+    "cardId": "acronym-soar"
   },
   {
     "term": "SOC",
-    "expansion": "Security Operations Center"
+    "expansion": "Security Operations Center",
+    "id": "acronym-soc",
+    "appendixPage": 20,
+    "cardId": "acronym-soc"
+  },
+  {
+    "id": "acronym-soc-chip",
+    "term": "SoC",
+    "expansion": "System on Chip",
+    "context": "integrated hardware",
+    "appendixPage": 20,
+    "cardId": "acronym-soc-chip"
   },
   {
     "term": "SOW",
-    "expansion": "Statement of Work"
+    "expansion": "Statement of Work",
+    "id": "acronym-sow",
+    "appendixPage": 20,
+    "cardId": "acronym-sow"
+  },
+  {
+    "id": "acronym-spf",
+    "term": "SPF",
+    "expansion": "Sender Policy Framework",
+    "note": "A DNS policy for authorized envelope senders. It does not sign mail or automatically validate the visible From address.",
+    "appendixPage": 20,
+    "cardId": "acronym-spf"
+  },
+  {
+    "id": "acronym-spim",
+    "term": "SPIM",
+    "expansion": "Spam over Internet Messaging",
+    "appendixPage": 20,
+    "cardId": "acronym-spim"
+  },
+  {
+    "id": "acronym-sql",
+    "term": "SQL",
+    "expansion": "Structured Query Language",
+    "appendixPage": 20,
+    "cardId": "acronym-sql"
   },
   {
     "term": "SQLi",
-    "expansion": "SQL Injection"
+    "expansion": "SQL Injection",
+    "id": "acronym-sqli",
+    "appendixPage": 20,
+    "cardId": "acronym-sqli"
+  },
+  {
+    "id": "acronym-srtp",
+    "term": "SRTP",
+    "expansion": "Secure Real-Time Protocol",
+    "note": "Protects real-time media; it does not itself define SIP call signaling or one universal media port.",
+    "appendixPage": 20,
+    "cardId": "acronym-srtp"
+  },
+  {
+    "id": "acronym-ssd",
+    "term": "SSD",
+    "expansion": "Solid State Drive",
+    "appendixPage": 20,
+    "cardId": "acronym-ssd"
   },
   {
     "term": "SSH",
-    "expansion": "Secure Shell"
+    "expansion": "Secure Shell",
+    "id": "acronym-ssh",
+    "appendixPage": 20,
+    "cardId": "port-ssh"
+  },
+  {
+    "id": "acronym-ssl",
+    "term": "SSL",
+    "expansion": "Secure Sockets Layer",
+    "note": "A legacy predecessor to TLS; the name persists in everyday terminology, but SSL versions should not be deployed.",
+    "appendixPage": 20,
+    "cardId": "acronym-ssl"
   },
   {
     "term": "SSO",
-    "expansion": "Single Sign-On"
+    "expansion": "Single Sign-On",
+    "id": "acronym-sso",
+    "appendixPage": 20,
+    "cardId": "acronym-sso"
   },
   {
+    "id": "acronym-ssrf",
     "term": "SSRF",
-    "expansion": "Server-Side Request Forgery"
+    "expansion": "Server-Side Request Forgery",
+    "cardId": "acronym-ssrf"
   },
   {
+    "id": "acronym-stix",
+    "term": "STIX",
+    "expansion": "Structured Threat Information Expression",
+    "note": "Represents threat intelligence such as indicators, actors, and relationships; TAXII provides an exchange protocol.",
+    "appendixPage": 20,
+    "cardId": "acronym-stix"
+  },
+  {
+    "id": "acronym-swg",
+    "term": "SWG",
+    "expansion": "Secure Web Gateway",
+    "appendixPage": 20,
+    "cardId": "acronym-swg"
+  },
+  {
+    "id": "acronym-tacacs-",
+    "term": "TACACS+",
+    "expansion": "Terminal Access Controller Access-Control System Plus",
+    "note": "Often used for network-device administration and separate authentication, authorization, and accounting decisions.",
+    "appendixPage": 20,
+    "cardId": "acronym-tacacs-"
+  },
+  {
+    "id": "acronym-taxii",
+    "term": "TAXII",
+    "expansion": "Trusted Automated Exchange of Intelligence Information",
+    "note": "Exchanges cyber-threat intelligence, commonly STIX content, through application endpoints.",
+    "appendixPage": 20,
+    "cardId": "acronym-taxii"
+  },
+  {
+    "id": "acronym-tcp",
     "term": "TCP",
-    "expansion": "Transmission Control Protocol"
+    "expansion": "Transmission Control Protocol",
+    "cardId": "acronym-tcp"
+  },
+  {
+    "id": "acronym-tcp-ip",
+    "term": "TCP/IP",
+    "expansion": "Transmission Control Protocol/Internet Protocol",
+    "note": "A protocol suite. IP handles packet addressing/routing; TCP supplies a reliable byte stream.",
+    "appendixPage": 20,
+    "cardId": "acronym-tcp-ip"
+  },
+  {
+    "id": "acronym-tgt",
+    "term": "TGT",
+    "expansion": "Ticket Granting Ticket",
+    "note": "A Kerberos ticket used to request service tickets; not the same as a ticket for one application.",
+    "appendixPage": 20,
+    "cardId": "acronym-tgt"
+  },
+  {
+    "id": "acronym-tkip",
+    "term": "TKIP",
+    "expansion": "Temporal Key Integrity Protocol",
+    "note": "Legacy Wi-Fi protection associated with early WPA; replace it with modern authenticated encryption.",
+    "appendixPage": 20,
+    "cardId": "acronym-tkip"
   },
   {
     "term": "TLS",
-    "expansion": "Transport Layer Security"
+    "expansion": "Transport Layer Security",
+    "id": "acronym-tls",
+    "appendixPage": 20,
+    "cardId": "acronym-tls"
+  },
+  {
+    "id": "acronym-toc",
+    "term": "TOC",
+    "expansion": "Time-of-check",
+    "appendixPage": 20,
+    "cardId": "acronym-toc"
   },
   {
     "term": "TOTP",
-    "expansion": "Time-based One-Time Password"
+    "expansion": "Time-based One-Time Password",
+    "id": "acronym-totp",
+    "appendixPage": 20,
+    "cardId": "acronym-totp"
+  },
+  {
+    "id": "acronym-tou",
+    "term": "TOU",
+    "expansion": "Time-of-use",
+    "appendixPage": 20,
+    "cardId": "acronym-tou"
   },
   {
     "term": "TPM",
-    "expansion": "Trusted Platform Module"
+    "expansion": "Trusted Platform Module",
+    "id": "acronym-tpm",
+    "appendixPage": 20,
+    "cardId": "acronym-tpm"
+  },
+  {
+    "id": "acronym-tsig",
+    "term": "TSIG",
+    "expansion": "Transaction Signature",
+    "note": "Authenticates selected DNS transactions using shared-secret message authentication; distinct from DNSSEC data signatures.",
+    "appendixPage": 20,
+    "cardId": "acronym-tsig"
   },
   {
     "term": "TTP",
-    "expansion": "Tactics, Techniques, and Procedures"
+    "expansion": "Tactics, Techniques, and Procedures",
+    "id": "acronym-ttp",
+    "appendixPage": 20,
+    "cardId": "acronym-ttp"
+  },
+  {
+    "id": "acronym-uat",
+    "term": "UAT",
+    "expansion": "User Acceptance Testing",
+    "appendixPage": 20,
+    "cardId": "acronym-uat"
+  },
+  {
+    "id": "acronym-uav",
+    "term": "UAV",
+    "expansion": "Unmanned Aerial Vehicle",
+    "appendixPage": 20,
+    "cardId": "acronym-uav"
+  },
+  {
+    "id": "acronym-uba",
+    "term": "UBA",
+    "expansion": "User Behavior Analytics",
+    "note": "Behavior analytics focused on users; UEBA also considers entities such as devices.",
+    "appendixPage": 20,
+    "cardId": "acronym-uba"
   },
   {
     "term": "UDP",
-    "expansion": "User Datagram Protocol"
+    "expansion": "User Datagram Protocol",
+    "id": "acronym-udp",
+    "appendixPage": 20,
+    "cardId": "acronym-udp"
   },
   {
+    "id": "acronym-ueba",
     "term": "UEBA",
-    "expansion": "User and Entity Behavior Analytics"
+    "expansion": "User and Entity Behavior Analytics",
+    "cardId": "acronym-ueba"
+  },
+  {
+    "id": "acronym-uefi",
+    "term": "UEFI",
+    "expansion": "Unified Extensible Firmware Interface",
+    "note": "Modern firmware interface; Secure Boot is one optional security capability.",
+    "appendixPage": 20,
+    "cardId": "acronym-uefi"
   },
   {
     "term": "UEM",
-    "expansion": "Unified Endpoint Management"
+    "expansion": "Unified Endpoint Management",
+    "id": "acronym-uem",
+    "appendixPage": 20,
+    "cardId": "acronym-uem"
+  },
+  {
+    "id": "acronym-ups",
+    "term": "UPS",
+    "expansion": "Uninterruptible Power Supply",
+    "appendixPage": 20,
+    "cardId": "acronym-ups"
+  },
+  {
+    "id": "acronym-uri",
+    "term": "URI",
+    "expansion": "Uniform Resource Identifier",
+    "note": "An identifier syntax; a URL is a type of URI that identifies a resource by location/access mechanism.",
+    "appendixPage": 20,
+    "cardId": "acronym-uri"
+  },
+  {
+    "id": "acronym-url",
+    "term": "URL",
+    "expansion": "Uniform Resource Locator",
+    "appendixPage": 20,
+    "cardId": "acronym-url"
+  },
+  {
+    "id": "acronym-usb",
+    "term": "USB",
+    "expansion": "Universal Serial Bus",
+    "appendixPage": 20,
+    "cardId": "acronym-usb"
+  },
+  {
+    "id": "acronym-usb-otg",
+    "term": "USB OTG",
+    "expansion": "USB On the Go",
+    "appendixPage": 20,
+    "cardId": "acronym-usb-otg"
+  },
+  {
+    "id": "acronym-utm",
+    "term": "UTM",
+    "expansion": "Unified Threat Management",
+    "note": "Combines several security functions in one platform or service.",
+    "appendixPage": 20,
+    "cardId": "acronym-utm"
+  },
+  {
+    "id": "acronym-utp",
+    "term": "UTP",
+    "expansion": "Unshielded Twisted Pair",
+    "appendixPage": 20,
+    "cardId": "acronym-utp"
+  },
+  {
+    "id": "acronym-vba",
+    "term": "VBA",
+    "expansion": "Visual Basic",
+    "appendixPage": 20,
+    "cardId": "acronym-vba"
+  },
+  {
+    "id": "acronym-vde",
+    "term": "VDE",
+    "expansion": "Virtual Desktop Environment",
+    "appendixPage": 20,
+    "cardId": "acronym-vde"
+  },
+  {
+    "id": "acronym-vdi",
+    "term": "VDI",
+    "expansion": "Virtual Desktop Infrastructure",
+    "appendixPage": 20,
+    "cardId": "acronym-vdi"
   },
   {
     "term": "VLAN",
-    "expansion": "Virtual Local Area Network"
+    "expansion": "Virtual Local Area Network",
+    "id": "acronym-vlan",
+    "appendixPage": 20,
+    "cardId": "acronym-vlan"
+  },
+  {
+    "id": "acronym-vlsm",
+    "term": "VLSM",
+    "expansion": "Variable Length Subnet Masking",
+    "appendixPage": 20,
+    "cardId": "acronym-vlsm"
+  },
+  {
+    "id": "acronym-vm",
+    "term": "VM",
+    "expansion": "Virtual Machine",
+    "appendixPage": 20,
+    "cardId": "acronym-vm"
+  },
+  {
+    "id": "acronym-voip",
+    "term": "VoIP",
+    "expansion": "Voice over IP",
+    "appendixPage": 20,
+    "cardId": "acronym-voip"
   },
   {
     "term": "VPC",
-    "expansion": "Virtual Private Cloud"
+    "expansion": "Virtual Private Cloud",
+    "id": "acronym-vpc",
+    "appendixPage": 20,
+    "cardId": "acronym-vpc"
   },
   {
     "term": "VPN",
-    "expansion": "Virtual Private Network"
+    "expansion": "Virtual Private Network",
+    "id": "acronym-vpn",
+    "appendixPage": 20,
+    "cardId": "acronym-vpn"
+  },
+  {
+    "id": "acronym-vtc",
+    "term": "VTC",
+    "expansion": "Video Teleconferencing",
+    "appendixPage": 20,
+    "cardId": "acronym-vtc"
   },
   {
     "term": "WAF",
-    "expansion": "Web Application Firewall"
+    "expansion": "Web Application Firewall",
+    "id": "acronym-waf",
+    "appendixPage": 20,
+    "cardId": "acronym-waf"
   },
   {
+    "id": "acronym-wap",
+    "term": "WAP",
+    "expansion": "Wireless Access Point",
+    "appendixPage": 20,
+    "cardId": "acronym-wap"
+  },
+  {
+    "id": "acronym-wep",
+    "term": "WEP",
+    "expansion": "Wired Equivalent Privacy",
+    "note": "Obsolete Wi-Fi protection with serious design weaknesses.",
+    "appendixPage": 20,
+    "cardId": "acronym-wep"
+  },
+  {
+    "id": "acronym-wids",
+    "term": "WIDS",
+    "expansion": "Wireless Intrusion Detection System",
+    "appendixPage": 20,
+    "cardId": "acronym-wids"
+  },
+  {
+    "id": "acronym-wips",
+    "term": "WIPS",
+    "expansion": "Wireless Intrusion Prevention System",
+    "appendixPage": 20,
+    "cardId": "acronym-wips"
+  },
+  {
+    "id": "acronym-wo",
+    "term": "WO",
+    "expansion": "Work Order",
+    "appendixPage": 20,
+    "cardId": "acronym-wo"
+  },
+  {
+    "id": "acronym-wpa",
+    "term": "WPA",
+    "expansion": "Wi-Fi Protected Access",
+    "note": "Wi-Fi security family; distinguish early WPA/TKIP from WPA2 and WPA3.",
+    "appendixPage": 20,
+    "cardId": "acronym-wpa"
+  },
+  {
+    "id": "acronym-wpa3",
     "term": "WPA3",
-    "expansion": "Wi-Fi Protected Access 3"
+    "expansion": "Wi-Fi Protected Access 3",
+    "cardId": "acronym-wpa3"
+  },
+  {
+    "id": "acronym-wps",
+    "term": "WPS",
+    "expansion": "Wi-Fi Protected Setup",
+    "note": "Wi-Fi enrollment convenience feature; PIN-based enrollment has security weaknesses.",
+    "appendixPage": 20,
+    "cardId": "acronym-wps"
+  },
+  {
+    "id": "acronym-wtls",
+    "term": "WTLS",
+    "expansion": "Wireless Transport Layer Security",
+    "note": "A historical Wireless Application Protocol security protocol, not modern Wi-Fi encryption.",
+    "appendixPage": 20,
+    "cardId": "acronym-wtls"
   },
   {
     "term": "XDR",
-    "expansion": "Extended Detection and Response"
+    "expansion": "Extended Detection and Response",
+    "id": "acronym-xdr",
+    "appendixPage": 20,
+    "cardId": "acronym-xdr"
+  },
+  {
+    "id": "acronym-xml",
+    "term": "XML",
+    "expansion": "Extensible Markup Language",
+    "appendixPage": 20,
+    "cardId": "acronym-xml"
+  },
+  {
+    "id": "acronym-xor",
+    "term": "XOR",
+    "expansion": "Exclusive Or",
+    "appendixPage": 20,
+    "cardId": "acronym-xor"
+  },
+  {
+    "id": "acronym-xsrf",
+    "term": "XSRF",
+    "expansion": "Cross-site Request Forgery",
+    "note": "Another abbreviation for cross-site request forgery (CSRF).",
+    "appendixPage": 20,
+    "cardId": "acronym-csrf"
   },
   {
     "term": "XSS",
-    "expansion": "Cross-Site Scripting"
+    "expansion": "Cross-Site Scripting",
+    "id": "acronym-xss",
+    "appendixPage": 20,
+    "cardId": "acronym-xss"
   },
   {
+    "id": "acronym-ztna",
     "term": "ZTNA",
-    "expansion": "Zero Trust Network Access"
+    "expansion": "Zero Trust Network Access",
+    "cardId": "acronym-ztna"
   }
 ]

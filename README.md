@@ -18,7 +18,7 @@ Practice includes matching, ordering, ports and protocols, acronyms, architectur
 
 CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only.
 
-**Flashcards** adds 200 recall cards: 34 ports, 34 services, and 132 acronyms. Click a card (or press Enter/Space) to spin it to the answer, move Back/Next, and tag difficult cards for focused review.
+**Flashcards** offers 395 unique recall cards. Section filters include 43 port cards, 163 service-related cards, and 359 acronym-related cards; these sections overlap. Click a card (or press Enter/Space) to spin it to the answer, move Back/Next, and tag difficult cards for focused review.
 
 ## Install and start
 
@@ -72,13 +72,13 @@ Timed assessments reveal feedback after submission. Learning practice allows fee
 
 ## Flashcards and printing
 
-Choose **All cards**, **Ports**, **Services**, or **Acronyms**. Click the card to reveal the answer, then use **Back** and **Next**. **Tag for review** saves difficult cards; **Tagged cards only** narrows the study deck. Each new card starts with its front showing. The rotation respects reduced-motion preferences and the controls support keyboard use.
+Choose **All cards**, **Ports**, **Services**, or **Acronyms**. Click the card to reveal the answer, then use **Back** and **Next**. **Tag for review** saves difficult cards; **Tagged cards only** narrows the study deck. Use **Find a card** to search terms, expansions, and service details. Each new card starts with its front showing. The rotation respects reduced-motion preferences and the controls support keyboard use.
 
-The download panel offers **All cards**, **Choose sections**, and **Tagged cards**. Section checkboxes also let you download only tagged cards from particular sections. Downloads are independent of the current study filter and include Section, Front, Back, and Tagged for review columns. Open the UTF-8 CSV in a spreadsheet, enable text wrapping, and print the columns you need. This is a printable table, not an automatically aligned duplex card template.
+The download panel offers **All cards**, **Choose sections**, and **Tagged cards**. Section checkboxes also let you download only tagged cards from particular sections. A card may belong to more than one section, but combined selections and CSV exports include each card only once. Downloads are independent of the current study filter and include Sections, Front, Back, and Tagged for review columns. Open the UTF-8 CSV in a spreadsheet, enable text wrapping, and print the columns you need. This is a printable table, not an automatically aligned duplex card template.
 
-Flashcard review tags save in `STUDY_DATA_DIR/flashcard-review/`, including during password-free local use, and survive restarts. Visitors sharing a local instance or a site login share its tags. Tags remain separate from question bookmarks, attempt markers, and Human Review concerns. Back up the data directory to retain them.
+Flashcard review tags save in `STUDY_DATA_DIR/flashcard-review/`, including during password-free local use, and survive restarts. Visitors sharing a local instance or a site login share its tags. Tags remain separate from question bookmarks, attempt markers, and Human Review concerns. Older tags for consolidated service/acronym cards automatically resolve to their shared card. Back up the data directory to retain them.
 
-Ports describe common defaults and typical transports; they are not proof of what a configured service actually does. Acronyms reuse the bundled study material, with contextual wording where needed. The collection supplements the question bank and is not an exhaustive exam checklist. Port references include the [IANA registry](https://www.iana.org/assignments/service-names-port-numbers/), [FTP](https://www.rfc-editor.org/rfc/rfc959), [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114), and [mail submission over TLS](https://www.rfc-editor.org/rfc/rfc8314).
+Ports describe common defaults and typical transports; they are not proof of what a configured service actually does. The acronym deck covers all **334 entries (328 distinct abbreviations)** in the official SY0-701 v6.0 appendix, plus 33 supplemental terms. Shared concepts are combined into one card; ambiguous meanings have clear context, including MAC, PAM, RA, RBAC, SAN, and SoC/SOC. For example, the port 25 card includes SMTP and its expansion instead of adding reverse service and acronym cards. Protocol/service purpose cards include email security, federation, PKI, monitoring, wireless security, and legacy protocols. See the [coverage guide and references](docs/flashcard-coverage.md) for the mapped scope. CompTIA does not publish an exhaustive port-number checklist in these objectives; port cards use common defaults and deployment notes. Port references include the [IANA registry](https://www.iana.org/assignments/service-names-port-numbers/), [FTP](https://www.rfc-editor.org/rfc/rfc959), [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114), and [mail submission over TLS](https://www.rfc-editor.org/rfc/rfc8314).
 
 ## Review questionable material
 
@@ -155,11 +155,12 @@ The application does not send questions or progress to a third-party API. Fonts 
 ```bash
 npm ci --include=dev
 npm run practical:validate
+npm run flashcards:validate
 npm run build
 npm run check
 ```
 
-Checks cover pack structure, imports, item grading, renderers, assessment save/resume, browser drafts, API origin checks, local Human Review storage, flashcard tag persistence, and CSV exports. Passing tests demonstrate the tested behavior and internal consistency; they do not establish factual accuracy or instructor approval.
+Checks cover pack structure, imports, item grading, renderers, assessment save/resume, browser drafts, API origin checks, local Human Review storage, flashcard tag persistence, official acronym-meaning coverage, protocol/service coverage, existing card identities, and CSV exports. Passing tests demonstrate the tested behavior and internal consistency; they do not establish factual accuracy or instructor approval.
 
 Rebuild source packs from their authored CSV/JSON/JSONL files with Python 3:
 

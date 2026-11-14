@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "oauth",
+    "service": "OAuth 2.0",
+    "purpose": "Delegates limited access to a resource through authorization grants and tokens. OAuth is an authorization framework; OpenID Connect supplies an identity layer for user authentication.",
+    "transport": "Uses application endpoints, normally HTTPS; no dedicated OAuth port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "OAUTH"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6749"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-oauth"
+  },
+  {
+    "id": "saml",
+    "service": "SAML",
+    "purpose": "Security Assertion Markup Language exchanges signed identity/security assertions between an identity provider and a service provider, often for browser single sign-on. Validate signatures, audience, recipient, and validity.",
+    "transport": "Common web bindings use HTTPS; SAML has no dedicated port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "SAML"
+    ],
+    "references": [
+      "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-saml"
+  },
+  {
+    "id": "openid-connect",
+    "service": "OpenID Connect (OIDC)",
+    "purpose": "An authentication layer built on OAuth 2.0. An ID token conveys claims about the authenticated user; it is different from an access token for a resource API.",
+    "transport": "Typically uses HTTPS endpoints; no dedicated OIDC port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [],
+    "references": [
+      "https://openid.net/specs/openid-connect-core-1_0.html"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-oidc"
+  },
+  {
+    "id": "sso",
+    "service": "Single sign-on (SSO)",
+    "purpose": "Lets a user authenticate through a trusted identity system and access multiple authorized applications. Authentication does not imply unlimited authorization.",
+    "transport": "A capability, not one protocol or fixed port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "SSO"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-sso"
+  },
+  {
+    "id": "idp",
+    "service": "Identity provider (IdP)",
+    "purpose": "Authenticates users and issues assertions or tokens for relying applications. Federation relies on correctly configured trust, identifiers, and token validation.",
+    "transport": "Transport depends on the federation protocol, often HTTPS.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "IdP"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-idp"
+  },
+  {
+    "id": "federation",
+    "service": "Identity federation",
+    "purpose": "Establishes trust between separate identity domains so one organization can accept identity information from another while applying its own authorization policy.",
+    "transport": "Often uses SAML or OpenID Connect over HTTPS; no universal port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-federation"
+  },
+  {
+    "id": "iam",
+    "service": "Identity and access management (IAM)",
+    "purpose": "Manages identity lifecycles, authentication, authorization, and access reviews. Remove access when it is no longer justified.",
+    "transport": "A set of processes and services, not a single network protocol.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "IAM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-iam"
+  },
+  {
+    "id": "pam",
+    "service": "Privileged access management (PAM)",
+    "purpose": "Controls administrative credentials and sessions using measures such as vaulting, approval, just-in-time access, rotation, and audit trails.",
+    "transport": "Management transport is product-specific; PAM has no dedicated port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "PAM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-pam-privileged-access-management"
+  },
+  {
+    "id": "pam-linux",
+    "service": "Pluggable Authentication Modules (PAM)",
+    "purpose": "A modular authentication/account/session framework for Linux and related systems. It can connect applications to local or remote authentication methods.",
+    "transport": "A host framework, not a service with one fixed port. Distinct from privileged access management.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "PAM"
+    ],
+    "references": [
+      "https://www.linux-pam.org/Linux-PAM-html/Linux-PAM_SAG.html"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-pam-pluggable-authentication-modules"
+  },
+  {
+    "id": "kdc",
+    "service": "Kerberos Key Distribution Center (KDC)",
+    "purpose": "Provides Kerberos authentication and ticket-granting services. A ticket-granting ticket is used to request application service tickets.",
+    "transport": "Kerberos commonly uses TCP/UDP 88; clients also need appropriate time synchronization.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "KDC",
+      "TGT"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-kdc"
+  },
+  {
+    "id": "eap",
+    "service": "Extensible Authentication Protocol (EAP)",
+    "purpose": "A framework for carrying authentication methods such as EAP-TLS. EAP itself is not one password scheme and does not guarantee encryption or strong authentication.",
+    "transport": "Can use EAP over LAN for 802.1X and be carried inside RADIUS; no single EAP TCP/UDP port.",
+    "objectiveIds": [
+      "3.2",
+      "4.1"
+    ],
+    "appendixTerms": [
+      "EAP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3748"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-eap"
+  },
+  {
+    "id": "eap-tls",
+    "service": "EAP-TLS",
+    "purpose": "Uses TLS certificates to authenticate the server and client in an EAP exchange. Correct certificate validation and private-key protection are essential.",
+    "transport": "An EAP method often used with 802.1X and RADIUS; it has no separate fixed port.",
+    "objectiveIds": [
+      "3.2",
+      "4.1"
+    ],
+    "appendixTerms": [],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9190"
+    ],
+    "scope": "objectives",
+    "cardId": "service-eap-tls"
+  },
+  {
+    "id": "peap",
+    "service": "Protected EAP (PEAP)",
+    "purpose": "Builds a TLS tunnel to protect an inner authentication method. A client must validate the authentication server's certificate to avoid trusting an impostor.",
+    "transport": "Carried by EAP infrastructure, commonly 802.1X/RADIUS; no separate PEAP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "PEAP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-peap"
+  },
+  {
+    "id": "leap",
+    "service": "Lightweight EAP (LEAP)",
+    "purpose": "An older Cisco password-based EAP method. Recognize its dictionary-attack weaknesses and distinguish it from certificate-based EAP-TLS.",
+    "transport": "A legacy EAP method, not a separate port-based service.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "LEAP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-leap"
+  },
+  {
+    "id": "chap",
+    "service": "Challenge Handshake Authentication Protocol (CHAP)",
+    "purpose": "Checks knowledge of a shared secret through challenge-response, avoiding direct transmission of that secret by CHAP. Older constructions still have security limitations.",
+    "transport": "Historically used with PPP; no independent CHAP TCP/UDP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "CHAP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1994"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-chap"
+  },
+  {
+    "id": "mschap",
+    "service": "Microsoft CHAP (MSCHAP)",
+    "purpose": "A Microsoft challenge-response authentication family. Versions and surrounding tunnel/certificate configuration affect security; do not assume a password challenge alone is strong protection.",
+    "transport": "Used within other access protocols; no dedicated MSCHAP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "MSCHAP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-mschap"
+  },
+  {
+    "id": "pap",
+    "service": "Password Authentication Protocol (PAP)",
+    "purpose": "Authenticates by sending a reusable username/password pair. PAP provides no encryption for the password by itself and needs a protected surrounding channel.",
+    "transport": "Historically a PPP authentication method; no dedicated PAP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "PAP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1334"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-pap"
+  },
+  {
+    "id": "ntlm",
+    "service": "NT LAN Manager (NTLM)",
+    "purpose": "A Microsoft challenge-response authentication family used by several application protocols. Relay and credential-handling risks matter; Kerberos is preferred where available.",
+    "transport": "May be carried by SMB, HTTP, or other protocols; no single NTLM port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "NTLM"
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ntlm"
+  },
+  {
+    "id": "8021x",
+    "service": "IEEE 802.1X",
+    "purpose": "Controls network admission through a supplicant, authenticator, and authentication server. EAP carries the authentication method; access policy determines the resulting authorization.",
+    "transport": "EAP over LAN is Layer 2; a backend commonly uses RADIUS. 802.1X is not TCP port 8021.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-8021x"
+  },
+  {
+    "id": "mfa",
+    "service": "Multifactor authentication (MFA)",
+    "purpose": "Combines different factor categories such as knowledge, possession, and inherence. Two passwords are one factor category; phishing resistance depends on the mechanism.",
+    "transport": "A security capability, not one protocol or fixed port.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [
+      "MFA",
+      "2FA"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-mfa"
+  },
+  {
+    "id": "fido",
+    "service": "FIDO / passwordless authentication",
+    "purpose": "Uses public-key credentials and an authenticator, commonly through WebAuthn/passkeys. A relying party verifies a scoped assertion rather than receiving the user's reusable password.",
+    "transport": "Web deployments commonly use HTTPS; authenticator transports vary.",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "appendixTerms": [],
+    "references": [
+      "https://fidoalliance.org/fido2/"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-fido"
+  },
+  {
+    "id": "dkim",
+    "service": "DKIM",
+    "purpose": "DomainKeys Identified Mail signs selected email headers and message content. A receiver retrieves the signing domain's public key from DNS and checks the signature; DKIM does not encrypt the message.",
+    "transport": "Uses DNS key records and email processing, not a separate DKIM listening port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "DKIM"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6376"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-dkim"
+  },
+  {
+    "id": "spf",
+    "service": "SPF",
+    "purpose": "Sender Policy Framework publishes which hosts may send for an envelope-sender or HELO domain. Forwarding can affect evaluation; SPF alone does not validate the visible From domain.",
+    "transport": "Published in DNS TXT records; no separate SPF port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "SPF"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7208"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-spf"
+  },
+  {
+    "id": "dmarc",
+    "service": "DMARC",
+    "purpose": "Domain-based Message Authentication, Reporting, and Conformance checks alignment of the visible From domain with a passing SPF or DKIM result, and publishes receiver policy and reporting preferences.",
+    "transport": "Uses DNS policy records and email authentication results; no dedicated DMARC port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "DMARC"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7489"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-dmarc"
+  },
+  {
+    "id": "smime",
+    "service": "S/MIME",
+    "purpose": "Secure/Multipurpose Internet Mail Extensions supports message signing and encryption using certificates. Signing provides integrity/authentication; encryption provides confidentiality.",
+    "transport": "Protects message content carried by mail protocols; no separate S/MIME port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "S/MIME"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8551"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-s-mime"
+  },
+  {
+    "id": "pgp",
+    "service": "OpenPGP / PGP",
+    "purpose": "Provides public-key-based message/file encryption and signatures. Key validation and distribution determine whose key is trusted; a signed message is not necessarily encrypted.",
+    "transport": "A content-protection format/ecosystem, not a fixed-port mail transport.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "PGP",
+      "GPG"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9580"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-pgp"
+  },
+  {
+    "id": "email-gateway",
+    "service": "Email security gateway",
+    "purpose": "Filters incoming or outgoing mail for malicious content, impersonation, spam, and policy violations. It can combine reputation, attachment analysis, and authentication checks.",
+    "transport": "Mail transport commonly uses SMTP; management and scanning interfaces vary.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-email-gateway"
+  },
+  {
+    "id": "dnssec",
+    "service": "DNSSEC",
+    "purpose": "Domain Name System Security Extensions validates signed DNS data and authenticated denial of existence. It provides origin authentication/integrity, not query confidentiality.",
+    "transport": "Uses DNS infrastructure and records, commonly TCP/UDP 53; DoT/DoH address transport privacy.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "DNSSEC"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4033"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-dnssec"
+  },
+  {
+    "id": "tsig",
+    "service": "DNS transaction signatures (TSIG)",
+    "purpose": "Authenticates selected DNS transactions using a shared secret and message authentication. Frequently used between cooperating DNS systems; distinct from DNSSEC's signed zone data.",
+    "transport": "Travels with DNS messages; no separate TSIG port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "TSIG"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8945"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-tsig"
+  },
+  {
+    "id": "dns-filtering",
+    "service": "DNS filtering",
+    "purpose": "Applies policy when resolving domain names to block or redirect access to known malicious or disallowed domains. It is a policy layer, not a guarantee that every allowed site is safe.",
+    "transport": "Resolver transport can use traditional DNS, DoT, or DoH.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-dns-filtering"
+  },
+  {
+    "id": "ocsp",
+    "service": "Online Certificate Status Protocol (OCSP)",
+    "purpose": "Asks a responder about a certificate's revocation status. A signed response can be good, revoked, or unknown; validity and issuer trust still require separate checks.",
+    "transport": "Usually an HTTP/HTTPS responder URL identified by certificate/PKI configuration; no exclusive OCSP port.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [
+      "OCSP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6960"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-ocsp"
+  },
+  {
+    "id": "crl",
+    "service": "Certificate Revocation List (CRL)",
+    "purpose": "An issuer-signed list identifies revoked certificates. Clients must obtain a sufficiently current list and verify its signature and scope.",
+    "transport": "Distribution may use HTTP, HTTPS, LDAP, or other configured locations; no exclusive CRL port.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [
+      "CRL"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc5280"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-crl"
+  },
+  {
+    "id": "pki",
+    "service": "Public key infrastructure (PKI)",
+    "purpose": "Combines certificate authorities, registration, certificates, trust policies, key protection, and revocation services to bind identities to public keys.",
+    "transport": "An infrastructure, not one service port; enrollment and status protocols vary.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [
+      "PKI"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-pki"
+  },
+  {
+    "id": "ca",
+    "service": "Certificate authority (CA)",
+    "purpose": "Issues and signs certificates according to a trust policy. Trust in the issuing chain and protection of signing keys are central to certificate validation.",
+    "transport": "Enrollment and management transport varies; a CA is not defined by one listening port.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [
+      "CA"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-ca"
+  },
+  {
+    "id": "ra",
+    "service": "Registration authority (RA)",
+    "purpose": "Checks an applicant's identity or eligibility before certificate issuance. It supports enrollment decisions and is distinct from the CA that signs the certificate.",
+    "transport": "PKI enrollment transport varies; no universal RA port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "RA"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-ra-registration-authority"
+  },
+  {
+    "id": "scep",
+    "service": "Simple Certificate Enrollment Protocol (SCEP)",
+    "purpose": "Automates certificate enrollment and related PKI messages. Enrollment authorization and the protection of keys/challenges matter.",
+    "transport": "Commonly HTTP or HTTPS; SCEP is not tied to its own exclusive port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SCEP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8894"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-scep"
+  },
+  {
+    "id": "kms",
+    "service": "Key management system (KMS)",
+    "purpose": "Controls key generation, storage, distribution, rotation, access, and retirement. Key-encryption keys can protect other keys; access policy must separate duties appropriately.",
+    "transport": "An implementation-dependent management/API service; no universal KMS port.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-kms"
+  },
+  {
+    "id": "tls",
+    "service": "TLS",
+    "purpose": "Transport Layer Security protects application communication through negotiated cryptography and authenticated key establishment. Certificate validation authenticates the intended peer; TLS is not an application authorization policy.",
+    "transport": "No universal TLS port; common uses include HTTPS TCP 443 and application-specific listeners.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "TLS"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8446"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-tls"
+  },
+  {
+    "id": "ssl",
+    "service": "SSL (legacy)",
+    "purpose": "Secure Sockets Layer is the obsolete predecessor to TLS. Recognize the name in older terminology without enabling SSL protocol versions for new services.",
+    "transport": "Historically used by applications on their own ports; no single SSL port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SSL"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc7568"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ssl"
+  },
+  {
+    "id": "wtls",
+    "service": "WTLS (legacy)",
+    "purpose": "Wireless Transport Layer Security protected historical Wireless Application Protocol communications. It is distinct from Wi-Fi link security such as WPA3.",
+    "transport": "A historical mobile protocol; no universal modern-service port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WTLS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wtls"
+  },
+  {
+    "id": "shttp",
+    "service": "SHTTP (legacy)",
+    "purpose": "Secure HTTP applied security to HTTP message content. It is a different historical protocol from HTTPS, which carries HTTP through TLS.",
+    "transport": "Do not confuse the term with the common HTTPS default TCP 443.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SHTTP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2660"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-shttp"
+  },
+  {
+    "id": "ipsec",
+    "service": "IPsec",
+    "purpose": "Internet Protocol Security protects IP traffic using security associations and protocols such as ESP and AH. Tunnel and transport modes protect different packet portions; IKE negotiates keys.",
+    "transport": "ESP is IP protocol 50 and AH is 51; IKE commonly uses UDP 500/4500. These are not all port numbers.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "IPSec"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4301"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-ipsec"
+  },
+  {
+    "id": "esp",
+    "service": "IPsec ESP",
+    "purpose": "Encapsulating Security Payload supports IP payload confidentiality and integrity/authentication, depending on the selected security association. NAT traversal can encapsulate ESP in UDP.",
+    "transport": "Native ESP uses IP protocol 50, not TCP/UDP port 50; NAT traversal commonly uses UDP 4500.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "ESP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4303"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-esp"
+  },
+  {
+    "id": "ah",
+    "service": "IPsec AH",
+    "purpose": "Authentication Header authenticates packet data and selected IP-header fields without encrypting the payload. Its coverage creates difficulties with address translation.",
+    "transport": "Uses IP protocol 51, not TCP/UDP port 51.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "AH"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4302"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ah"
+  },
+  {
+    "id": "gre",
+    "service": "GRE",
+    "purpose": "Generic Routing Encapsulation carries another protocol across an IP network. Encapsulation alone does not authenticate or encrypt the carried traffic.",
+    "transport": "Uses IP protocol 47, not TCP/UDP port 47.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "GRE"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2784"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-gre"
+  },
+  {
+    "id": "ppp",
+    "service": "PPP",
+    "purpose": "Point-to-Point Protocol carries network-layer packets over point-to-point links and can negotiate authentication methods such as PAP or CHAP.",
+    "transport": "A link-layer protocol, not a TCP/UDP service port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "PPP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1661"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ppp"
+  },
+  {
+    "id": "vpn",
+    "service": "Virtual private network (VPN)",
+    "purpose": "Creates protected connectivity across an untrusted network. Choose protocols, authentication, routes, and endpoint posture for the intended remote-access or site-to-site use.",
+    "transport": "Transport depends on the implementation, such as IPsec/IKE or TLS; no universal VPN port.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "VPN"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-vpn"
+  },
+  {
+    "id": "rtp",
+    "service": "RTP",
+    "purpose": "Real-time Transport Protocol carries time-sensitive media with sequence and timestamp information. Ordinary RTP does not itself encrypt or authenticate media.",
+    "transport": "Commonly uses negotiated UDP media ports; there is no single universal RTP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "RTP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3550"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-rtp"
+  },
+  {
+    "id": "srtp",
+    "service": "SRTP",
+    "purpose": "Secure Real-time Transport Protocol adds protection such as encryption and message authentication for RTP media. Key establishment and call signaling are separate concerns.",
+    "transport": "Usually uses negotiated media ports rather than one universally fixed SRTP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SRTP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3711"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-srtp"
+  },
+  {
+    "id": "voip",
+    "service": "Voice over IP (VoIP)",
+    "purpose": "Carries voice services over IP networks. Signaling establishes calls; media transport carries the audio. Protect both and maintain availability and quality.",
+    "transport": "Common designs combine SIP/SIPS signaling with RTP/SRTP media; ports depend on the chosen protocols.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "VoIP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-voip"
+  },
+  {
+    "id": "tcp",
+    "service": "TCP",
+    "purpose": "Transmission Control Protocol supplies a reliable ordered byte stream with connection state and retransmission. Reliability does not provide encryption or peer authentication.",
+    "transport": "IP protocol 6; applications select source/destination TCP ports.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "TCP/IP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-tcp"
+  },
+  {
+    "id": "udp",
+    "service": "UDP",
+    "purpose": "User Datagram Protocol sends datagrams without TCP-style delivery, ordering, or retransmission guarantees. Applications must add any needed reliability and security.",
+    "transport": "IP protocol 17; applications select source/destination UDP ports.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "UDP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-udp"
+  },
+  {
+    "id": "ip",
+    "service": "IP",
+    "purpose": "Internet Protocol handles packet addressing and routing across networks. IP alone does not provide confidentiality, reliable delivery, or application authorization.",
+    "transport": "A network-layer protocol; TCP/UDP ports belong to higher-layer protocols.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "IP",
+      "TCP/IP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-ip"
+  },
+  {
+    "id": "icmp",
+    "service": "ICMP",
+    "purpose": "Internet Control Message Protocol reports network errors and supports diagnostics. Echo request/reply is one use; filtering must also consider necessary control messages.",
+    "transport": "ICMPv4 uses IP protocol 1; ICMPv6 uses 58. Neither has TCP/UDP ports.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "ICMP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc792"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-icmp"
+  },
+  {
+    "id": "arp",
+    "service": "ARP",
+    "purpose": "Address Resolution Protocol maps an IPv4 address to a link-layer address on a local network. Unauthenticated ARP information can be spoofed.",
+    "transport": "A local link-layer mechanism; no TCP/UDP port. IPv6 uses Neighbor Discovery instead.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "ARP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc826"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-arp"
+  },
+  {
+    "id": "ospf",
+    "service": "OSPF",
+    "purpose": "Open Shortest Path First computes routes within an autonomous system using link-state information. Protect routing adjacencies and configuration.",
+    "transport": "Uses IP protocol 89, not TCP/UDP port 89.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "OSPF"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2328"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ospf"
+  },
+  {
+    "id": "mpls",
+    "service": "MPLS",
+    "purpose": "Multiprotocol Label Switching forwards traffic using labels along configured paths. Traffic separation by labels is not equivalent to payload encryption.",
+    "transport": "Uses label-based forwarding; a customer VPN service may still need encryption for confidentiality.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "MPLS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-mpls"
+  },
+  {
+    "id": "nat",
+    "service": "NAT / PAT / DNAT",
+    "purpose": "Network address translation rewrites addresses; port address translation also distinguishes flows with transport ports. Destination NAT changes the destination mapping. Translation is not a substitute for an access-control policy.",
+    "transport": "A network function, not a single listener or encryption protocol.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "NAT",
+      "PAT",
+      "DNAT"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-nat"
+  },
+  {
+    "id": "soap",
+    "service": "SOAP",
+    "purpose": "An XML-based messaging framework for exchanging structured application messages. Validate messages and enforce authentication/authorization at the application layer.",
+    "transport": "Often carried over HTTP/HTTPS, but SOAP has no universally required transport or port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SOAP"
+    ],
+    "references": [
+      "https://www.w3.org/TR/soap12-part1/"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-soap"
+  },
+  {
+    "id": "scap",
+    "service": "SCAP",
+    "purpose": "Security Content Automation Protocol combines specifications for expressing and assessing security configuration/vulnerability information in a machine-readable way.",
+    "transport": "A standards ecosystem, not one network listener or port.",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "appendixTerms": [
+      "SCAP"
+    ],
+    "references": [
+      "https://csrc.nist.gov/projects/security-content-automation-protocol"
+    ],
+    "scope": "objectives",
+    "cardId": "acronym-scap"
+  },
+  {
+    "id": "oval",
+    "service": "OVAL",
+    "purpose": "Open Vulnerability and Assessment Language represents machine-state tests for configuration, vulnerability, and related checks. It describes checks rather than running every check itself.",
+    "transport": "An assessment-content language; no dedicated OVAL port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "OVAL"
+    ],
+    "references": [
+      "https://oval.mitre.org/"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-oval"
+  },
+  {
+    "id": "stix",
+    "service": "STIX",
+    "purpose": "Structured Threat Information Expression represents threat intelligence such as indicators, actors, techniques, and relationships in a structured format.",
+    "transport": "A data representation, not a transport or listening port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "STIX"
+    ],
+    "references": [
+      "https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-stix"
+  },
+  {
+    "id": "taxii",
+    "service": "TAXII",
+    "purpose": "Trusted Automated Exchange of Intelligence Information supports sharing cyber-threat intelligence between systems, commonly STIX content through collections/APIs.",
+    "transport": "TAXII 2 uses HTTPS application endpoints; no separate exclusive TAXII port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "TAXII"
+    ],
+    "references": [
+      "https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.html"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-taxii"
+  },
+  {
+    "id": "ais",
+    "service": "Automated Indicator Sharing (AIS)",
+    "purpose": "An information-sharing capability for exchanging cyber-threat indicators and defensive measures. STIX can represent the intelligence and TAXII can transport it.",
+    "transport": "An exchange service, not one universal port or a replacement for indicator validation.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "AIS"
+    ],
+    "references": [
+      "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/automated-indicator-sharing-ais"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-ais"
+  },
+  {
+    "id": "siem",
+    "service": "SIEM",
+    "purpose": "Security Information and Event Management collects and correlates security telemetry to support investigation and detection. Retention, timestamp quality, and useful alert tuning affect its value.",
+    "transport": "Ingestion can use agents, APIs, syslog, or other collectors; no universal SIEM port.",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "appendixTerms": [
+      "SIEM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-siem"
+  },
+  {
+    "id": "soar",
+    "service": "SOAR",
+    "purpose": "Security Orchestration, Automation, and Response connects security tools and runs response workflows. Approval steps and safeguards are useful for actions with operational impact.",
+    "transport": "Uses product-specific integrations/APIs; no dedicated SOAR port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "SOAR"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-soar"
+  },
+  {
+    "id": "netflow",
+    "service": "NetFlow",
+    "purpose": "Summarizes network conversations using flow metadata such as endpoints, ports, byte counts, and time. Flow records differ from a full packet capture.",
+    "transport": "Collector ports and export versions are configurable; no single universal NetFlow port.",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-netflow"
+  },
+  {
+    "id": "ids",
+    "service": "IDS",
+    "purpose": "An intrusion detection system identifies suspicious activity and alerts. Detection does not necessarily place the tool inline or authorize it to block traffic.",
+    "transport": "Network sensors and agents use implementation-specific collection/management channels.",
+    "objectiveIds": [
+      "3.2",
+      "4.5"
+    ],
+    "appendixTerms": [
+      "IDS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-ids"
+  },
+  {
+    "id": "ips",
+    "service": "IPS",
+    "purpose": "An intrusion prevention system can take enforcement action against suspicious activity, often inline. Tuning must consider false positives and availability.",
+    "transport": "No universal management or inspection port; deployment determines its position and visibility.",
+    "objectiveIds": [
+      "3.2",
+      "4.5"
+    ],
+    "appendixTerms": [
+      "IPS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-ips"
+  },
+  {
+    "id": "hids",
+    "service": "HIDS",
+    "purpose": "Host-based intrusion detection examines activity on one host, such as logs, processes, or file changes, and raises alerts.",
+    "transport": "A host control with implementation-specific reporting; no dedicated HIDS port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "HIDS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-hids"
+  },
+  {
+    "id": "nids",
+    "service": "NIDS",
+    "purpose": "Network-based intrusion detection observes traffic to identify suspicious patterns. Encryption and sensor placement limit what it can inspect.",
+    "transport": "A network sensor with implementation-specific management channels.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "NIDS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-nids"
+  },
+  {
+    "id": "hips",
+    "service": "HIPS",
+    "purpose": "Host-based intrusion prevention can block suspicious actions on an endpoint, such as exploit behavior or prohibited process activity.",
+    "transport": "A host enforcement control; no dedicated HIPS port.",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "appendixTerms": [
+      "HIPS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-hips"
+  },
+  {
+    "id": "nips",
+    "service": "NIPS",
+    "purpose": "Network-based intrusion prevention can block or reject malicious network traffic. Inline deployment adds enforcement and availability considerations.",
+    "transport": "No universal NIPS port; traffic visibility depends on placement.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "NIPS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-nips"
+  },
+  {
+    "id": "wids",
+    "service": "WIDS",
+    "purpose": "Wireless intrusion detection monitors wireless activity for threats such as rogue access points or suspicious associations.",
+    "transport": "Radio monitoring and implementation-specific management; no dedicated WIDS port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WIDS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wids"
+  },
+  {
+    "id": "wips",
+    "service": "WIPS",
+    "purpose": "Wireless intrusion prevention adds enforcement capabilities to wireless threat detection. Authorized scope and effects on nearby networks matter.",
+    "transport": "Radio/network controls vary by deployment; no universal WIPS port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WIPS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wips"
+  },
+  {
+    "id": "edr",
+    "service": "EDR",
+    "purpose": "Endpoint Detection and Response collects endpoint telemetry for threat investigation and response actions such as host isolation.",
+    "transport": "Agent and cloud/API transport is product-specific.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "EDR"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-edr"
+  },
+  {
+    "id": "xdr",
+    "service": "XDR",
+    "purpose": "Extended Detection and Response correlates detections across multiple security layers or data sources to coordinate investigation and response.",
+    "transport": "An integrated capability, not one universal network protocol or port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "XDR"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-xdr"
+  },
+  {
+    "id": "fim",
+    "service": "File integrity monitoring (FIM)",
+    "purpose": "Compares files or attributes against trusted baselines to detect unexpected changes. A difference requires investigation; it does not alone prove malicious activity.",
+    "transport": "Host checks and reporting are implementation-specific.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "FIM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-fim"
+  },
+  {
+    "id": "dlp",
+    "service": "Data loss prevention (DLP)",
+    "purpose": "Classifies or detects sensitive data and applies policy to storage, endpoint use, or transmission. Effectiveness depends on coverage, classification, and tuning.",
+    "transport": "A collection of controls, not a single universal DLP port.",
+    "objectiveIds": [
+      "4.4",
+      "4.5"
+    ],
+    "appendixTerms": [
+      "DLP"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-dlp"
+  },
+  {
+    "id": "nac",
+    "service": "Network access control (NAC)",
+    "purpose": "Uses identity, device posture, and policy to decide network admission and access level. It can place a device in a restricted network for remediation.",
+    "transport": "May integrate 802.1X, RADIUS, and endpoint checks; no single NAC port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "NAC"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-nac"
+  },
+  {
+    "id": "uba",
+    "service": "User behavior analytics (UBA)",
+    "purpose": "Looks for behavior that differs from expected user activity. An anomaly is a lead to investigate, not automatic proof of compromise.",
+    "transport": "Analytics services ingest logs/telemetry through configured channels.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "UBA"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-uba"
+  },
+  {
+    "id": "waf",
+    "service": "Web application firewall (WAF)",
+    "purpose": "Examines application-layer web requests/responses and applies rules to reduce attacks such as common injection patterns. It complements secure application development.",
+    "transport": "Protects web applications, commonly HTTP/HTTPS; management interfaces are separate.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "WAF"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-waf"
+  },
+  {
+    "id": "ngfw",
+    "service": "Next-generation firewall (NGFW)",
+    "purpose": "Combines network policy enforcement with capabilities such as application awareness and intrusion prevention. Features and inspection visibility depend on the product and deployment.",
+    "transport": "Applies policy across selected traffic; it is not defined by one listener port.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "NGFW"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-ngfw"
+  },
+  {
+    "id": "utm",
+    "service": "Unified threat management (UTM)",
+    "purpose": "Combines multiple security functions, such as firewalling, malware filtering, and intrusion prevention, in one platform or service.",
+    "transport": "Traffic and management ports depend on the enabled functions.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "UTM"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-utm"
+  },
+  {
+    "id": "proxy",
+    "service": "Proxy server",
+    "purpose": "Acts as an intermediary between a client and another service. Forward proxies serve clients; reverse proxies front services and can enforce policy or terminate TLS.",
+    "transport": "Listener ports are configured; common web proxies use HTTP/HTTPS or alternate ports.",
+    "objectiveIds": [
+      "3.2",
+      "4.5"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-proxy"
+  },
+  {
+    "id": "load-balancer",
+    "service": "Load balancer",
+    "purpose": "Distributes requests or connections across healthy backends to improve capacity and availability. TLS termination and trusted forwarding need deliberate configuration.",
+    "transport": "Listens on the application ports it serves; health and management channels may differ.",
+    "objectiveIds": [
+      "3.2",
+      "3.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-load-balancer"
+  },
+  {
+    "id": "jump-server",
+    "service": "Jump server / bastion",
+    "purpose": "Provides a controlled intermediate host for administrative access. Restrict who can reach it, enforce strong authentication, and audit onward access.",
+    "transport": "Often uses SSH or RDP, but the architecture is not tied to one protocol.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-jump-server"
+  },
+  {
+    "id": "web-filter",
+    "service": "Web filtering / SWG",
+    "purpose": "A web filter or secure web gateway applies policy to requested sites and content using categories, reputation, and inspection. Encrypted traffic changes what is visible without TLS interception.",
+    "transport": "Often integrated with a proxy or endpoint agent; listener/API ports vary.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "SWG"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-swg"
+  },
+  {
+    "id": "sase",
+    "service": "Secure access service edge (SASE)",
+    "purpose": "Combines wide-area connectivity and cloud-delivered security functions near users and resources. Identity and policy guide access across locations.",
+    "transport": "An architecture using multiple services/protocols, not one fixed port.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "SASE"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-sase"
+  },
+  {
+    "id": "sdwan",
+    "service": "SD-WAN",
+    "purpose": "Software-defined wide-area networking centrally steers traffic across available links according to policy and application needs. Encryption depends on the selected overlay and settings.",
+    "transport": "Tunnel and controller transports are implementation-specific.",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "appendixTerms": [
+      "SD-WAN"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-sd-wan"
+  },
+  {
+    "id": "sdn",
+    "service": "Software-defined networking (SDN)",
+    "purpose": "Separates network-control decisions from data forwarding so policy can be managed programmatically. Protect controllers, APIs, and management-plane access.",
+    "transport": "Controller/switch protocols and management ports depend on the design.",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "appendixTerms": [
+      "SDN"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-sdn"
+  },
+  {
+    "id": "casb",
+    "service": "Cloud access security broker (CASB)",
+    "purpose": "Applies policy to cloud-service use, including visibility, access control, and data protection. Proxy and API modes provide different coverage.",
+    "transport": "Cloud APIs and proxy transports vary; no dedicated CASB port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "CASB"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-casb"
+  },
+  {
+    "id": "iaas",
+    "service": "Infrastructure as a service (IaaS)",
+    "purpose": "A cloud provider supplies infrastructure such as compute, storage, and networking while the customer retains responsibility for its guest systems and configuration according to the service agreement.",
+    "transport": "A service model, not one application protocol or port.",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "appendixTerms": [
+      "IaaS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-iaas"
+  },
+  {
+    "id": "paas",
+    "service": "Platform as a service (PaaS)",
+    "purpose": "A provider manages infrastructure and a runtime/platform so customers can deploy applications. Customers still manage their application logic, access, and data responsibilities.",
+    "transport": "A cloud service model with application/API-specific ports.",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "appendixTerms": [
+      "PaaS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-paas"
+  },
+  {
+    "id": "saas",
+    "service": "Software as a service (SaaS)",
+    "purpose": "A provider operates an application for customers. The customer still manages appropriate users, access settings, data handling, and contractual responsibilities.",
+    "transport": "Commonly accessed through HTTPS or client applications; no universal SaaS port.",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "appendixTerms": [
+      "SaaS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-saas"
+  },
+  {
+    "id": "mdm",
+    "service": "Mobile device management (MDM)",
+    "purpose": "Manages device enrollment, configuration, applications, and security controls such as remote lock or wipe. Device ownership affects which controls are appropriate.",
+    "transport": "Management and push-notification channels are platform-specific.",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "appendixTerms": [
+      "MDM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-mdm"
+  },
+  {
+    "id": "uem",
+    "service": "Unified endpoint management (UEM)",
+    "purpose": "Coordinates management across endpoint classes such as laptops and mobile devices. Identity, enrollment, policy, and update controls support consistent posture.",
+    "transport": "Uses platform/product-specific agents and APIs.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "UEM"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-uem"
+  },
+  {
+    "id": "group-policy",
+    "service": "Group Policy / GPO",
+    "purpose": "Centrally applies configuration and security settings to Windows users and computers. Policy scope, inheritance, precedence, and refresh affect the effective settings.",
+    "transport": "Uses domain infrastructure; there is no single exclusive Group Policy port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "GPO"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-gpo"
+  },
+  {
+    "id": "selinux",
+    "service": "SELinux",
+    "purpose": "Enforces mandatory access-control decisions through policy labels and domains on Linux. It can deny access even when ordinary discretionary permissions allow it.",
+    "transport": "An operating-system control, not a network service port.",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "appendixTerms": [
+      "SE Linux"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-se-linux"
+  },
+  {
+    "id": "antivirus",
+    "service": "Antivirus / antimalware",
+    "purpose": "Detects or blocks malicious software using signatures, behavior, or other analysis. Updates, telemetry, and layered controls matter because no detector sees every threat.",
+    "transport": "Endpoint and management communications are implementation-specific.",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "appendixTerms": [
+      "AV"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-av"
+  },
+  {
+    "id": "vulnerability-scanner",
+    "service": "Vulnerability scanning service",
+    "purpose": "Checks assets for known weaknesses or insecure settings. Credentialed checks can see different issues than unauthenticated scans; validate findings and rescan after remediation.",
+    "transport": "Targets the services within authorized scope and uses product-specific management channels.",
+    "objectiveIds": [
+      "4.3",
+      "4.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-vulnerability-scanner"
+  },
+  {
+    "id": "api",
+    "service": "Application programming interface (API)",
+    "purpose": "Defines how software requests another component's functions or data. Authenticate callers, authorize each operation, validate inputs, and handle secrets and rate limits appropriately.",
+    "transport": "APIs may use HTTPS or other transports; API is not a port number.",
+    "objectiveIds": [
+      "4.7"
+    ],
+    "appendixTerms": [
+      "API"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-api"
+  },
+  {
+    "id": "bluetooth",
+    "service": "Bluetooth",
+    "purpose": "Provides short-range wireless connectivity with pairing and link-security choices. Device mode, pairing method, and authorization affect exposure.",
+    "transport": "A radio/link technology; it is not assigned a universal TCP/UDP port.",
+    "objectiveIds": [
+      "2.2",
+      "4.1"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-bluetooth"
+  },
+  {
+    "id": "wifi",
+    "service": "Wi-Fi",
+    "purpose": "Provides wireless LAN connectivity. Use appropriate authentication, encryption, segmentation, and rogue-device monitoring for the environment.",
+    "transport": "Link-layer/radio access; applications still use their own transport ports.",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-wifi"
+  },
+  {
+    "id": "wpa3",
+    "service": "WPA3 / SAE",
+    "purpose": "WPA3 is a Wi-Fi security generation. WPA3-Personal uses Simultaneous Authentication of Equals; enterprise deployments use different authentication arrangements. Avoid treating SAE as every WPA3 deployment.",
+    "transport": "Wireless link protection and authentication; no separate WPA3 or SAE TCP/UDP port.",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "appendixTerms": [
+      "SAE"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-wpa3"
+  },
+  {
+    "id": "wpa",
+    "service": "WPA (legacy generation)",
+    "purpose": "Early Wi-Fi Protected Access commonly used TKIP to improve on WEP while supporting older hardware. Distinguish it from later WPA2 and WPA3 capabilities.",
+    "transport": "A wireless security generation, not a port-based service.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WPA"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wpa"
+  },
+  {
+    "id": "wep",
+    "service": "WEP (legacy)",
+    "purpose": "Wired Equivalent Privacy is obsolete wireless security with serious cryptographic weaknesses. Recognize it in scenarios and choose modern protection instead.",
+    "transport": "Wireless link protection; no separate TCP/UDP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WEP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wep"
+  },
+  {
+    "id": "tkip",
+    "service": "TKIP (legacy)",
+    "purpose": "Temporal Key Integrity Protocol was a transitional Wi-Fi protection mechanism associated with early WPA. It is obsolete for modern secure wireless deployments.",
+    "transport": "A wireless security mechanism, not an application listener.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "TKIP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-tkip"
+  },
+  {
+    "id": "ccmp",
+    "service": "CCMP",
+    "purpose": "Uses AES-based counter-mode encryption with CBC-MAC authentication for Wi-Fi data protection. Distinguish the cipher/protection suite from the user-authentication method.",
+    "transport": "A wireless data-protection mechanism; no dedicated TCP/UDP port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "CCMP"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-ccmp"
+  },
+  {
+    "id": "wps",
+    "service": "Wi-Fi Protected Setup (WPS)",
+    "purpose": "A convenience enrollment mechanism for joining a wireless network. PIN-based enrollment has known weaknesses; do not confuse enrollment convenience with stronger encryption.",
+    "transport": "A wireless enrollment feature, not a separate application port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "WPS"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-wps"
+  },
+  {
+    "id": "sms",
+    "service": "SMS / MMS",
+    "purpose": "Short Message Service carries mobile text messages; Multimedia Messaging Service carries multimedia content. Messages can be used for social engineering; SMS-based MFA is weaker than phishing-resistant methods.",
+    "transport": "Carrier/application infrastructure varies; no one universal user-facing TCP/UDP port.",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "appendixTerms": [
+      "SMS",
+      "MMS"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-sms"
+  },
+  {
+    "id": "im",
+    "service": "Instant messaging (IM)",
+    "purpose": "Supports conversational message exchange, often with files and links. Verify identities and inspect access/sharing policy; transport encryption alone does not prevent impersonation.",
+    "transport": "Transport and encryption depend on the platform.",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "appendixTerms": [
+      "IM"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-im"
+  },
+  {
+    "id": "backup",
+    "service": "Backup and recovery service",
+    "purpose": "Creates recoverable copies of data or systems. Protect access and encryption keys, keep appropriate offline/isolated copies, and test restoration against RPO/RTO needs.",
+    "transport": "Agent, storage, and replication protocols vary; no universal backup port.",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-backup"
+  },
+  {
+    "id": "aaa",
+    "service": "AAA services",
+    "purpose": "Authentication checks identity, authorization determines permitted actions, and accounting records activity. A successful login alone does not grant every permission.",
+    "transport": "AAA is a set of functions; RADIUS and TACACS+ are examples of protocols that support it.",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "appendixTerms": [
+      "AAA"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-aaa"
+  },
+  {
+    "id": "hotp",
+    "service": "HOTP",
+    "purpose": "HMAC-based One-Time Password derives a code from a secret and a counter. The verifier must manage counter synchronization and replay handling.",
+    "transport": "An OTP algorithm carried by an authentication workflow, not a dedicated network listener.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "HOTP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4226"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-hotp"
+  },
+  {
+    "id": "totp",
+    "service": "TOTP",
+    "purpose": "Time-based One-Time Password derives short-lived codes from a shared secret and a time step. Clock tolerance and replay handling matter; a valid code can still be phished.",
+    "transport": "An authentication mechanism, not a separate TCP/UDP service port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "TOTP"
+    ],
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6238"
+    ],
+    "scope": "appendix",
+    "cardId": "acronym-totp"
+  },
+  {
+    "id": "ics-scada",
+    "service": "ICS / SCADA services",
+    "purpose": "Industrial control systems operate physical processes; supervisory control and data acquisition gathers operational data and issues supervisory commands. Availability, safety, segmentation, and change control are central concerns.",
+    "transport": "Industrial protocol and vendor choices determine ports; there is no universal ICS or SCADA port.",
+    "objectiveIds": [
+      "3.1",
+      "4.1"
+    ],
+    "appendixTerms": [
+      "ICS",
+      "SCADA"
+    ],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "acronym-scada"
+  },
+  {
+    "id": "serverless",
+    "service": "Serverless service",
+    "purpose": "A cloud provider runs application code/functions without the customer managing the underlying server fleet. Customers still manage code, identity, data, configuration, and service dependencies.",
+    "transport": "Trigger, API, and provider configuration determine transport; no universal serverless port.",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-serverless"
+  },
+  {
+    "id": "key-escrow",
+    "service": "Key escrow service",
+    "purpose": "Holds a recoverable copy of cryptographic key material under defined authorization and recovery procedures. Protect escrow access and consider the consequences of recovery-key compromise.",
+    "transport": "A key-management arrangement with implementation-specific storage and interfaces.",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "appendixTerms": [],
+    "references": [],
+    "scope": "objectives",
+    "cardId": "service-key-escrow"
+  },
+  {
+    "id": "rtbh",
+    "service": "Remotely triggered black hole (RTBH)",
+    "purpose": "Uses routing policy to discard selected traffic during an attack. Discarding traffic may protect upstream resources but also makes the targeted destination unavailable to legitimate users.",
+    "transport": "A routing mitigation, often distributed through BGP policy; no separate RTBH port.",
+    "objectiveIds": [],
+    "appendixTerms": [
+      "RTBH"
+    ],
+    "references": [],
+    "scope": "appendix",
+    "cardId": "acronym-rtbh"
+  }
+]

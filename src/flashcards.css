@@ -5,6 +5,8 @@
 .flashcard-decks button { display: flex; align-items: center; gap: 8px; border: 1px solid var(--p-line); border-radius: 9px; padding: 9px 12px; background: var(--p-surface); color: var(--p-muted); font-size: 14px; font-weight: 800; }
 .flashcard-decks button span { font-size: 12px; font-weight: 600; }
 .flashcard-decks button[aria-pressed=true] { background: var(--p-soft); border-color: var(--p-accent); color: var(--p-accent); }
+.flashcard-search { display: grid; gap: 7px; margin-top: 20px; font-size: 13px; font-weight: 800; color: var(--p-muted); }
+.flashcard-search input[type=search] { width: 100%; min-width: 0; height: 42px; padding: 9px 12px; border: 1px solid var(--p-line); border-radius: 8px; color: var(--p-ink); background: var(--p-surface); font-weight: 500; }
 .flashcard-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 24px; color: var(--p-muted); font-size: 13px; }
 .flashcard-toolbar label { display: flex; align-items: center; gap: 7px; font-weight: 700; min-height: 32px; }
 .flashcard-layout input { accent-color: #0b828a; width: 17px; height: 17px; flex-shrink: 0; }
@@ -40,6 +42,7 @@
 .flashcard-notes h2 { font-size: 16px; margin: 0; }
 .flashcard-notes p { font-size: 13px; color: var(--p-muted); }
 .flashcard-notes a { font-size: 13px; font-weight: 800; color: var(--p-accent); }
+.flashcard-notes a { display: block; margin-top: 12px; }
 .flashcard-error > button { width: auto; font-size: 13px; text-decoration: underline; }
 @media (max-width: 1180px) { .flashcard-layout { grid-template-columns: minmax(0,1fr); } .flashcard-side { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } }
 @media (max-width: 600px) {

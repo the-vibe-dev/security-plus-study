@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { FLASHCARDS } from './src/flashcardData.js';
+import { FLASHCARDS, resolveFlashcardId } from './src/flashcardData.js';
 
 const cardIds = new Set(FLASHCARDS.map(({ id }) => id));
 
@@ -29,7 +29,8 @@ export async function handleFlashcardReview(req, res, { dataDir, owner, send, bo
   if (req.method === 'PUT') {
     try {
       input = JSON.parse((await bodyBytes(req, 4096)).toString('utf8'));
-      if (!cardIds.has(input?.cardId) || typeof input.tagged !== 'boolean') throw new Error('Invalid tag.');
+      if (!cardIds.has(resolveFlashcardId(input?.cardId)) || typeof input.tagged !== 'boolean') throw new Error('Invalid tag.');
+      input.cardId = resolveFlashcardId(input.cardId);
     } catch (error) {
       return send(res, error.status === 413 ? 413 : 400, { error: error.status === 413 ? error.message : 'Choose a valid flashcard and review tag.' });
     }
@@ -37,7 +38,9 @@ export async function handleFlashcardReview(req, res, { dataDir, owner, send, bo
   try {
     // Read after the body arrives, then replace synchronously. Updating one card
     // preserves other cards tagged by a different tab or browser.
-    const tags = new Set(readTags(file));
+    // Older releases used separate acronym/service IDs for the same concept.
+    // Resolve those aliases in memory; a GET never rewrites saved learner data.
+    const tags = new Set(readTags(file).map(resolveFlashcardId));
     if (req.method === 'PUT') {
       if (input.tagged) tags.add(input.cardId);
       else tags.delete(input.cardId);

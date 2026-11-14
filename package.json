@@ -9,6 +9,7 @@
     "start": "node server.mjs",
     "check": "node --test",
     "practical:validate": "python3 scripts/validate_practical_package.py",
+    "flashcards:validate": "node scripts/validate-flashcards.mjs",
     "practical:dry-run": "node practical-import.mjs security_plus_sy0_701_practical_site_upgrade.zip ./data --dry-run",
     "seed": "node scripts/setup-content.mjs",
     "start:local": "bash start-local.sh"
