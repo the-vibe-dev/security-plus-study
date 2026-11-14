@@ -18,6 +18,8 @@ Practice includes matching, ordering, ports and protocols, acronyms, architectur
 
 CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only.
 
+**Flashcards** adds 200 recall cards: 34 ports, 34 services, and 132 acronyms. Click a card (or press Enter/Space) to spin it to the answer, move Back/Next, and tag difficult cards for focused review.
+
 ## Install and start
 
 Requirements: **Node.js 22.12+** (Node.js 24 LTS recommended), npm, Git, and Bash. Use Linux, macOS, or Windows through WSL/Git Bash. Installation downloads dependencies from npm; no API keys or cloud account are required.
@@ -64,8 +66,19 @@ For password-free manual use, leave `NODE_ENV`, `STUDY_USERNAME`, and `STUDY_PAS
 3. Read the feedback and use **Review Mistakes** to revisit weak areas.
 4. Resume saved sessions and review completed work through **History** and **Progress**.
 5. Use **Flag content** or **Flag explanation / answer key** when something needs a closer look.
+6. Open **Flashcards** from navigation or Overview for quick recall and printable CSV downloads.
 
 Timed assessments reveal feedback after submission. Learning practice allows feedback as you work. Ordering and timeline tasks include **Use this order** to confirm a sequence without moving a card. Interrupted saves keep a browser draft; conflicting work from another tab requires an explicit choice before saving over it.
+
+## Flashcards and printing
+
+Choose **All cards**, **Ports**, **Services**, or **Acronyms**. Click the card to reveal the answer, then use **Back** and **Next**. **Tag for review** saves difficult cards; **Tagged cards only** narrows the study deck. Each new card starts with its front showing. The rotation respects reduced-motion preferences and the controls support keyboard use.
+
+The download panel offers **All cards**, **Choose sections**, and **Tagged cards**. Section checkboxes also let you download only tagged cards from particular sections. Downloads are independent of the current study filter and include Section, Front, Back, and Tagged for review columns. Open the UTF-8 CSV in a spreadsheet, enable text wrapping, and print the columns you need. This is a printable table, not an automatically aligned duplex card template.
+
+Flashcard review tags save in `STUDY_DATA_DIR/flashcard-review/`, including during password-free local use, and survive restarts. Visitors sharing a local instance or a site login share its tags. Tags remain separate from question bookmarks, attempt markers, and Human Review concerns. Back up the data directory to retain them.
+
+Ports describe common defaults and typical transports; they are not proof of what a configured service actually does. Acronyms reuse the bundled study material, with contextual wording where needed. The collection supplements the question bank and is not an exhaustive exam checklist. Port references include the [IANA registry](https://www.iana.org/assignments/service-names-port-numbers/), [FTP](https://www.rfc-editor.org/rfc/rfc959), [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114), and [mail submission over TLS](https://www.rfc-editor.org/rfc/rfc8314).
 
 ## Review questionable material
 
@@ -129,7 +142,7 @@ Each question needs at least two options and an answer. `domain`, `objective`, a
 
 ## Data and privacy
 
-Imported libraries, server progress, and authenticated Human Review flags live in `data/` by default. Set `STUDY_DATA_DIR` to choose another location and use that same value whenever you restart the app. Back up this directory to preserve server data. Browser sessions and browser-only flags require a separate browser backup or export.
+Imported libraries, server progress, flashcard review tags, and authenticated Human Review flags live in `data/` by default. Set `STUDY_DATA_DIR` to choose another location and use that same value whenever you restart the app. Back up this directory to preserve server data. Browser sessions and browser-only flags require a separate browser backup or export.
 
 Re-running the installer preserves existing content and progress for the same study-bank version. Use separate data directories for different versions so saved attempts retain their original material. An administrator upgrading a shared installation can preserve the previous `practical-content.json` under `content-archive/<SHA-256 of its version string>.json` in the same data directory before replacing the current bank. Saved attempts use their original bank; new practice uses the current bank. Keep these archives with your data backups. If an original bank is missing, the app refuses to regrade that attempt with a different bank.
 
@@ -146,7 +159,7 @@ npm run build
 npm run check
 ```
 
-Checks cover pack structure, imports, item grading, renderers, assessment save/resume, browser drafts, API origin checks, and local Human Review storage. Passing tests demonstrate the tested behavior and internal consistency; they do not establish factual accuracy or instructor approval.
+Checks cover pack structure, imports, item grading, renderers, assessment save/resume, browser drafts, API origin checks, local Human Review storage, flashcard tag persistence, and CSV exports. Passing tests demonstrate the tested behavior and internal consistency; they do not establish factual accuracy or instructor approval.
 
 Rebuild source packs from their authored CSV/JSON/JSONL files with Python 3:
 

@@ -45,3 +45,5 @@
 .evidence-table th{white-space:nowrap}
 .evidence-table input[type="checkbox"]{width:18px;height:18px;accent-color:var(--p-accent);cursor:pointer;vertical-align:middle}
 .evidence-table .selected-evidence>*{background:var(--p-soft)}
+
+@media(max-width:900px){.practical-mobile-nav[aria-label="Mobile navigation"]{grid-template-columns:repeat(7,minmax(0,1fr))}.practical-mobile-nav button{min-width:0;min-height:46px}.practical-mobile-nav button span{font-size:11px;max-width:100%}}

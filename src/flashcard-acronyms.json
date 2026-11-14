@@ -1,0 +1,530 @@
+[
+  {
+    "term": "AAA",
+    "expansion": "Authentication, Authorization, and Accounting"
+  },
+  {
+    "term": "ABAC",
+    "expansion": "Attribute-Based Access Control"
+  },
+  {
+    "term": "AES",
+    "expansion": "Advanced Encryption Standard"
+  },
+  {
+    "term": "ALE",
+    "expansion": "Annualized Loss Expectancy"
+  },
+  {
+    "term": "APT",
+    "expansion": "Advanced Persistent Threat"
+  },
+  {
+    "term": "ARO",
+    "expansion": "Annualized Rate of Occurrence"
+  },
+  {
+    "term": "ARP",
+    "expansion": "Address Resolution Protocol"
+  },
+  {
+    "term": "AUP",
+    "expansion": "Acceptable Use Policy"
+  },
+  {
+    "term": "BCP",
+    "expansion": "Business Continuity Plan"
+  },
+  {
+    "term": "BEC",
+    "expansion": "Business Email Compromise"
+  },
+  {
+    "term": "BGP",
+    "expansion": "Border Gateway Protocol"
+  },
+  {
+    "term": "BIA",
+    "expansion": "Business Impact Analysis"
+  },
+  {
+    "term": "BYOD",
+    "expansion": "Bring Your Own Device"
+  },
+  {
+    "term": "C2",
+    "expansion": "Command and Control"
+  },
+  {
+    "term": "CA",
+    "expansion": "Certificate Authority (also called Certification Authority)"
+  },
+  {
+    "term": "CASB",
+    "expansion": "Cloud Access Security Broker"
+  },
+  {
+    "term": "CI/CD",
+    "expansion": "Continuous Integration / Continuous Delivery; CD can also mean Continuous Deployment, depending on the workflow."
+  },
+  {
+    "term": "CIA",
+    "expansion": "Confidentiality, Integrity, and Availability"
+  },
+  {
+    "term": "CIDR",
+    "expansion": "Classless Inter-Domain Routing"
+  },
+  {
+    "term": "CISO",
+    "expansion": "Chief Information Security Officer"
+  },
+  {
+    "term": "CRL",
+    "expansion": "Certificate Revocation List"
+  },
+  {
+    "term": "CSPM",
+    "expansion": "Cloud Security Posture Management"
+  },
+  {
+    "term": "CSR",
+    "expansion": "Certificate Signing Request"
+  },
+  {
+    "term": "CSRF",
+    "expansion": "Cross-Site Request Forgery"
+  },
+  {
+    "term": "CVE",
+    "expansion": "Common Vulnerabilities and Exposures"
+  },
+  {
+    "term": "CVSS",
+    "expansion": "Common Vulnerability Scoring System"
+  },
+  {
+    "term": "CWE",
+    "expansion": "Common Weakness Enumeration"
+  },
+  {
+    "term": "DAST",
+    "expansion": "Dynamic Application Security Testing"
+  },
+  {
+    "term": "DDoS",
+    "expansion": "Distributed Denial of Service"
+  },
+  {
+    "term": "DHCP",
+    "expansion": "Dynamic Host Configuration Protocol"
+  },
+  {
+    "term": "DLP",
+    "expansion": "Data Loss Prevention"
+  },
+  {
+    "term": "DMZ",
+    "expansion": "Demilitarized Zone"
+  },
+  {
+    "term": "DNS",
+    "expansion": "Domain Name System"
+  },
+  {
+    "term": "DNSSEC",
+    "expansion": "Domain Name System Security Extensions"
+  },
+  {
+    "term": "DoS",
+    "expansion": "Denial of Service"
+  },
+  {
+    "term": "DPIA",
+    "expansion": "Data Protection Impact Assessment"
+  },
+  {
+    "term": "DRP",
+    "expansion": "Disaster Recovery Plan"
+  },
+  {
+    "term": "EAP",
+    "expansion": "Extensible Authentication Protocol"
+  },
+  {
+    "term": "EDR",
+    "expansion": "Endpoint Detection and Response"
+  },
+  {
+    "term": "EF",
+    "expansion": "Exposure Factor"
+  },
+  {
+    "term": "FDE",
+    "expansion": "Full Disk Encryption"
+  },
+  {
+    "term": "FIDO",
+    "expansion": "Fast IDentity Online"
+  },
+  {
+    "term": "GDPR",
+    "expansion": "General Data Protection Regulation"
+  },
+  {
+    "term": "GRC",
+    "expansion": "Governance, Risk, and Compliance"
+  },
+  {
+    "term": "HIDS",
+    "expansion": "Host Intrusion Detection System"
+  },
+  {
+    "term": "HMAC",
+    "expansion": "Keyed-Hash Message Authentication Code (also called Hash-based Message Authentication Code)"
+  },
+  {
+    "term": "HOTP",
+    "expansion": "HMAC-based One-Time Password"
+  },
+  {
+    "term": "HSM",
+    "expansion": "Hardware Security Module"
+  },
+  {
+    "term": "HTTPS",
+    "expansion": "Hypertext Transfer Protocol Secure"
+  },
+  {
+    "term": "IaaS",
+    "expansion": "Infrastructure as a Service"
+  },
+  {
+    "term": "IAM",
+    "expansion": "Identity and Access Management"
+  },
+  {
+    "term": "IDS",
+    "expansion": "Intrusion Detection System"
+  },
+  {
+    "term": "IoA",
+    "expansion": "Indicator of Attack"
+  },
+  {
+    "term": "IoC",
+    "expansion": "Indicator of Compromise"
+  },
+  {
+    "term": "IPS",
+    "expansion": "Intrusion Prevention System"
+  },
+  {
+    "term": "IPsec",
+    "expansion": "Internet Protocol Security"
+  },
+  {
+    "term": "ISA",
+    "expansion": "Interconnection Security Agreement"
+  },
+  {
+    "term": "KPI",
+    "expansion": "Key Performance Indicator"
+  },
+  {
+    "term": "KRI",
+    "expansion": "Key Risk Indicator"
+  },
+  {
+    "term": "LDAP",
+    "expansion": "Lightweight Directory Access Protocol"
+  },
+  {
+    "term": "LDAPS",
+    "expansion": "Lightweight Directory Access Protocol Secure (LDAP over TLS)"
+  },
+  {
+    "term": "MDM",
+    "expansion": "Mobile Device Management"
+  },
+  {
+    "term": "MDR",
+    "expansion": "Managed Detection and Response"
+  },
+  {
+    "term": "MFA",
+    "expansion": "Multifactor Authentication"
+  },
+  {
+    "term": "MOA",
+    "expansion": "Memorandum of Agreement"
+  },
+  {
+    "term": "MOU",
+    "expansion": "Memorandum of Understanding"
+  },
+  {
+    "term": "MTBF",
+    "expansion": "Mean Time Between Failures"
+  },
+  {
+    "term": "MTU",
+    "expansion": "Maximum Transmission Unit"
+  },
+  {
+    "term": "NAC",
+    "expansion": "Network Access Control"
+  },
+  {
+    "term": "NAT",
+    "expansion": "Network Address Translation"
+  },
+  {
+    "term": "NDA",
+    "expansion": "Non-Disclosure Agreement"
+  },
+  {
+    "term": "NIDS",
+    "expansion": "Network Intrusion Detection System"
+  },
+  {
+    "term": "NTP",
+    "expansion": "Network Time Protocol"
+  },
+  {
+    "term": "OCSP",
+    "expansion": "Online Certificate Status Protocol"
+  },
+  {
+    "term": "OIDC",
+    "expansion": "OpenID Connect"
+  },
+  {
+    "term": "OSINT",
+    "expansion": "Open-Source Intelligence"
+  },
+  {
+    "term": "PaaS",
+    "expansion": "Platform as a Service"
+  },
+  {
+    "term": "PAT",
+    "expansion": "Port Address Translation"
+  },
+  {
+    "term": "PDP",
+    "expansion": "Policy Decision Point"
+  },
+  {
+    "term": "PEP",
+    "expansion": "Policy Enforcement Point"
+  },
+  {
+    "term": "PFS",
+    "expansion": "Perfect Forward Secrecy"
+  },
+  {
+    "term": "PHI",
+    "expansion": "Protected Health Information"
+  },
+  {
+    "term": "PII",
+    "expansion": "Personally Identifiable Information"
+  },
+  {
+    "term": "PKI",
+    "expansion": "Public Key Infrastructure"
+  },
+  {
+    "term": "QoS",
+    "expansion": "Quality of Service"
+  },
+  {
+    "term": "RACI",
+    "expansion": "Responsible, Accountable, Consulted, and Informed"
+  },
+  {
+    "term": "RADIUS",
+    "expansion": "Remote Authentication Dial-In User Service"
+  },
+  {
+    "term": "RBAC",
+    "expansion": "Role-Based Access Control"
+  },
+  {
+    "term": "RDP",
+    "expansion": "Remote Desktop Protocol"
+  },
+  {
+    "term": "RMM",
+    "expansion": "Remote Monitoring and Management"
+  },
+  {
+    "term": "ROI",
+    "expansion": "Return on Investment"
+  },
+  {
+    "term": "RPO",
+    "expansion": "Recovery Point Objective"
+  },
+  {
+    "term": "RSA",
+    "expansion": "Rivest-Shamir-Adleman"
+  },
+  {
+    "term": "RTO",
+    "expansion": "Recovery Time Objective"
+  },
+  {
+    "term": "SaaS",
+    "expansion": "Software as a Service"
+  },
+  {
+    "term": "SAE",
+    "expansion": "Simultaneous Authentication of Equals"
+  },
+  {
+    "term": "SAML",
+    "expansion": "Security Assertion Markup Language"
+  },
+  {
+    "term": "SASE",
+    "expansion": "Secure Access Service Edge"
+  },
+  {
+    "term": "SAST",
+    "expansion": "Static Application Security Testing"
+  },
+  {
+    "term": "SBOM",
+    "expansion": "Software Bill of Materials"
+  },
+  {
+    "term": "SDN",
+    "expansion": "Software-Defined Networking"
+  },
+  {
+    "term": "SED",
+    "expansion": "Self-Encrypting Drive"
+  },
+  {
+    "term": "SFTP",
+    "expansion": "SSH File Transfer Protocol"
+  },
+  {
+    "term": "SHA",
+    "expansion": "Secure Hash Algorithm"
+  },
+  {
+    "term": "SIEM",
+    "expansion": "Security Information and Event Management"
+  },
+  {
+    "term": "SLA",
+    "expansion": "Service-Level Agreement"
+  },
+  {
+    "term": "SLE",
+    "expansion": "Single Loss Expectancy"
+  },
+  {
+    "term": "SMB",
+    "expansion": "Server Message Block"
+  },
+  {
+    "term": "SNMP",
+    "expansion": "Simple Network Management Protocol"
+  },
+  {
+    "term": "SOAR",
+    "expansion": "Security Orchestration, Automation, and Response"
+  },
+  {
+    "term": "SOC",
+    "expansion": "Security Operations Center"
+  },
+  {
+    "term": "SOW",
+    "expansion": "Statement of Work"
+  },
+  {
+    "term": "SQLi",
+    "expansion": "SQL Injection"
+  },
+  {
+    "term": "SSH",
+    "expansion": "Secure Shell"
+  },
+  {
+    "term": "SSO",
+    "expansion": "Single Sign-On"
+  },
+  {
+    "term": "SSRF",
+    "expansion": "Server-Side Request Forgery"
+  },
+  {
+    "term": "TCP",
+    "expansion": "Transmission Control Protocol"
+  },
+  {
+    "term": "TLS",
+    "expansion": "Transport Layer Security"
+  },
+  {
+    "term": "TOTP",
+    "expansion": "Time-based One-Time Password"
+  },
+  {
+    "term": "TPM",
+    "expansion": "Trusted Platform Module"
+  },
+  {
+    "term": "TTP",
+    "expansion": "Tactics, Techniques, and Procedures"
+  },
+  {
+    "term": "UDP",
+    "expansion": "User Datagram Protocol"
+  },
+  {
+    "term": "UEBA",
+    "expansion": "User and Entity Behavior Analytics"
+  },
+  {
+    "term": "UEM",
+    "expansion": "Unified Endpoint Management"
+  },
+  {
+    "term": "VLAN",
+    "expansion": "Virtual Local Area Network"
+  },
+  {
+    "term": "VPC",
+    "expansion": "Virtual Private Cloud"
+  },
+  {
+    "term": "VPN",
+    "expansion": "Virtual Private Network"
+  },
+  {
+    "term": "WAF",
+    "expansion": "Web Application Firewall"
+  },
+  {
+    "term": "WPA3",
+    "expansion": "Wi-Fi Protected Access 3"
+  },
+  {
+    "term": "XDR",
+    "expansion": "Extended Detection and Response"
+  },
+  {
+    "term": "XSS",
+    "expansion": "Cross-Site Scripting"
+  },
+  {
+    "term": "ZTNA",
+    "expansion": "Zero Trust Network Access"
+  }
+]
