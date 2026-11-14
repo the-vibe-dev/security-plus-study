@@ -188,6 +188,18 @@ Do not submit exam dumps, proprietary course text, credentials, personal progres
 
 ## Review status
 
+Public review status checked November 14, 2026:
+
+| Review activity | Recorded progress and boundary |
+| --- | --- |
+| Automated grading, import, renderer and consistency checks | Present in the repository; passing checks verify tested behavior, not the truth of every answer. |
+| Model-assisted editorial review | Reported for this release; it is not independent factual or instructor approval. |
+| Item-by-item human factual review | No completed item-level factual-review ledger is published; no completion percentage is claimed. |
+| Hardware execution of study exercises | The website uses simulated commands and canned results. A command being tested separately on hardware would not mean the website runs it there. |
+
+See [content review and shared data](docs/content-review-status.md). The project is not currently sold by TideCore as a paid course or software subscription; existing MIT permissions remain unchanged.
+
+
 This first release has received model-assisted editorial review and automated grading, import, and interface checks. It has not been validated by a human instructor or by CompTIA. Review remains open: verify uncertain answers and report specific concerns through the content-review issue template.
 
 Terminology is checked against the [published SY0-701 objectives](https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-701-exam-objectives-(6-0).pdf), with technical references included in the source packs. Acronyms can vary by context; some exercises explicitly accept both exam-list and technical wording.
