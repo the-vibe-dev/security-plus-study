@@ -1,5 +1,6 @@
 .study-figure { margin: 1rem 0; border: 1px solid #8399ad66; border-radius: 12px; padding: 12px; min-width: 0; }
 .study-figure header { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.88rem; }
+.study-figure header button { white-space:nowrap; }
 .study-figure button { color:inherit; background:transparent; border:1px solid #8399ad88; padding:6px 10px; border-radius:7px; cursor:pointer; }
 .study-figure dialog { width:min(96vw,1200px); max-height:90vh; background:Canvas; color:CanvasText; border:0; border-radius:16px; padding:18px; }
 .study-figure dialog::backdrop { background:#031426b8; }
@@ -26,3 +27,23 @@
 .event-track .ordering-card small { display:block; margin-top:6px; font:600 .88rem monospace; }
 .topology-canvas-wrap.expanded-map { overflow:auto; }
 .topology-canvas-wrap.expanded-map svg { min-width:1100px; max-height:none; }
+
+.evidence-diagram { container-type:inline-size; margin:12px 0 0; font-size:.88rem; line-height:1.4; overflow-wrap:anywhere; }
+dialog .evidence-diagram { font-size:1.15rem; }
+.evidence-diagram > div { display:grid; grid-template-columns:22% 1fr; align-items:center; gap:12px; padding:8px 0; }
+.evidence-diagram > div + div { border-top:1px solid #8399ad44; }
+.evidence-diagram dt { font-weight:800; border-inline-start:3px solid #159397; padding-left:8px; }
+.evidence-diagram dd { min-width:0; margin:0; }
+.evidence-diagram ol { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:22px; list-style:none; padding:0; margin:0; }
+.evidence-diagram li { position:relative; display:grid; align-content:center; text-align:center; padding:9px 6px; border:1px solid #15939766; border-radius:8px; background:#15939710; font-weight:600; }
+.evidence-diagram .flow li + li::before { content:"→"; position:absolute; inset-inline-start:-23px; width:22px; top:50%; transform:translateY(-50%); }
+.evidence-diagram .measures span { margin-top:6px; background:#8399ad40; border-radius:4px; overflow:hidden; }
+.evidence-diagram i { display:block; height:8px; background:#159397; }
+@container (max-width: 580px) {
+  .evidence-diagram > div { grid-template-columns:1fr; gap:8px; }
+}
+@container (max-width: 410px) {
+  .evidence-diagram .flow { grid-auto-flow:row; gap:18px; }
+  .evidence-diagram .flow li + li::before { content:"↓"; inset-inline-start:50%; top:-10px; transform:translate(-50%,-50%); }
+  .evidence-diagram .measures { gap:6px; }
+}

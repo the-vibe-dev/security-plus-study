@@ -1,4 +1,6 @@
 import { isIP } from 'node:net';
+import { createHash } from 'node:crypto';
+import exhibits from './question-exhibits.json' with { type: 'json' };
 import { matchesCommand } from './command-match.mjs';
 import { gradePbq } from './scoring.mjs';
 
@@ -219,6 +221,12 @@ export function simulateCli(item, key, command) {
 
 export function publicPracticalItem(item) {
   const copy = { ...item, interaction: { ...item.interaction } };
+  // An archived attempt or custom import can reuse an ID with different evidence.
+  if (Object.hasOwn(exhibits, item.id)) {
+    const { fingerprint, ...diagram } = exhibits[item.id];
+    const source = JSON.stringify([item.prompt, item.stimulus, item.interaction]);
+    if (createHash('sha256').update(source).digest('hex') === fingerprint) copy.diagram = diagram;
+  }
   delete copy.recognition;
   if (copy.interaction.type === 'simulated_cli') delete copy.interaction.output_preview_after_submission;
   return copy;

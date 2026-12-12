@@ -1,0 +1,1808 @@
+{
+  "SEC-Q015": {
+    "fingerprint": "f171e6b7c3dbafa2224a02c3e7b2656102d41bd411a31af3411bce0428be8dea",
+    "title": "Access decision",
+    "rows": [
+      ["Signals","Identity + device health","Policy evaluation","Grant or deny"],
+      ["Session","Decision received","Path established","Access enforced"]
+    ]
+  },
+  "SEC-Q016": {
+    "fingerprint": "9353d236f8e1d32d560d9d4828e4210c7deaff3efa26b1332ec05aca17ca36f3",
+    "title": "Session observations",
+    "rows": [
+      ["At sign-in","Managed office network","Login succeeds","Sensitive app opens"],
+      ["Later","Device telemetry","Compromise reported"]
+    ]
+  },
+  "SEC-Q023": {
+    "fingerprint": "29539bad04ef9d7efd1dc78a4c678a6c8fc8cb519abf9e2891b2f3db044f4efa",
+    "title": "Collector migration",
+    "rows": [
+      ["Current allowlist","Agent","TCP 443","198.51.100.20"],
+      ["New destination","Upgraded agent","TCP 443","198.51.100.30"]
+    ]
+  },
+  "SEC-Q053": {
+    "fingerprint": "1e88c78b5787143dbf5cfc68e06b813a975154d6d98967c08a67210ae69733dc",
+    "title": "Administrative channels",
+    "rows": [
+      ["Company A","Provider platform","Company A systems"],
+      ["Company B","Provider platform","Company B systems"]
+    ]
+  },
+  "SEC-Q084": {
+    "fingerprint": "80e8f4ff6fe38dff51cea0e40490006a8d988d5c19684e64f4d2d33e625de154",
+    "title": "portal.example · resolver responses",
+    "rows": [
+      ["Local","Recursive resolver","192.0.2.70"],
+      ["Independent","Trusted resolvers","198.51.100.21"],
+      ["Zone","Authoritative server","198.51.100.21"]
+    ]
+  },
+  "SEC-Q085": {
+    "fingerprint": "b05f9a9cabbf79c01a1cc0ec338462e7e22de4ba107b3e03540cf79b2bdd96a3",
+    "title": "Wireless observations",
+    "rows": [
+      ["Office","Corporate network name"],
+      ["Lobby","Same broadcast name","Separate sign-in page"]
+    ]
+  },
+  "SEC-Q086": {
+    "fingerprint": "04d6f8859ac88d689a7ebb711cd208ab7253b12ee9fcf08ba751c514435ef345",
+    "title": "Observed forwarding path",
+    "rows": [
+      ["Traffic","Workstation","Unknown laptop","Gateway"],
+      ["Cache entry","Gateway IP","Laptop MAC"]
+    ]
+  },
+  "SEC-Q093": {
+    "fingerprint": "c81c3042aec3fe7625c3ace492b2f880b05a2788d689627be8d48f6284eeff79",
+    "title": "Camera network",
+    "rows": [
+      ["Current","Camera VLAN","Unrestricted access to POS VLAN"],
+      ["Required","Cameras","Recording server"]
+    ]
+  },
+  "SEC-Q103": {
+    "fingerprint": "228590d4ff41bafa29e0f2c08def02250e3a0be83d93bcb0e81e83ac5cc29c9d",
+    "title": "Contract boundaries",
+    "rows": [
+      ["Provider","Physical facilities + hypervisor"],
+      ["Retailer","Guest OS + applications"]
+    ]
+  },
+  "SEC-Q107": {
+    "fingerprint": "ed72d421294ad2aa31f6f42a00b8db60085ac68be19e5118fa73010dc422a61a",
+    "title": "Order processing",
+    "rows": [
+      ["Calls","Public API","Inventory","Pricing"],
+      ["Database access","All three services","One administrator credential"]
+    ]
+  },
+  "SEC-Q109": {
+    "fingerprint": "fd170e949d79dc8172195904b4d23976981dad80d5cc1ad50d58df2034da03ca",
+    "title": "Instrument updates",
+    "rows": [
+      ["Transfer","Approved update","Removable drive","Lab network"],
+      ["External links","Wired and wireless","Disconnected"]
+    ]
+  },
+  "SEC-Q110": {
+    "fingerprint": "4462bfae96cd281538377566f2be4e2737a8c88540f81de47913457365b8b82d",
+    "title": "Policy distribution",
+    "rows": [
+      ["Link A","Central controller","Switch A"],
+      ["Link B","Central controller","Switch B"]
+    ]
+  },
+  "SEC-Q113": {
+    "fingerprint": "3bc74cc01f06c04ac323c83d27560c81b5a8f8bab11576bff63f61287db8a550",
+    "title": "Current sign-in paths",
+    "rows": [
+      ["Local","Local identity","Design database"],
+      ["Cloud","Cloud identity","Customer portal"]
+    ]
+  },
+  "SEC-Q114": {
+    "fingerprint": "4c9aa2b221629f96c0028e5f7cfe3074f987177a3b632119d425c00e5e1170eb",
+    "title": "Remote operations",
+    "rows": [
+      ["Local requirement","Sensor","Site evaluation","Local alarm"],
+      ["WAN status","Remote link","Intermittent outages"]
+    ]
+  },
+  "SEC-Q115": {
+    "fingerprint": "588d2635da6bb8ecc6dc02a24498b33623ebec27898747c739de160a441111fb",
+    "title": "Required service flows",
+    "rows": [
+      ["Client","Internet","HTTPS","Web tier"],
+      ["Web","Web tier","Application port","Application tier"],
+      ["Application","Application tier","Database"]
+    ]
+  },
+  "SEC-Q116": {
+    "fingerprint": "dcbad7b41df2f24ae64647dd94f2de9bf3bf36fb4936c4a2b7ee2561a5a19285",
+    "title": "Connection under review",
+    "rows": [
+      ["Initial","192.0.2.10","TCP 5432","198.51.100.20"],
+      ["Reply","198.51.100.20","Same firewall","192.0.2.10"]
+    ]
+  },
+  "SEC-Q117": {
+    "fingerprint": "9e6c19b8b3ca5f2cae27da6c3da88dd3c267b7c0b0c7b65734f64fa049240bec",
+    "title": "Switch forwarding",
+    "rows": [
+      ["Original","Source","Switch","Destination"],
+      ["Copy","Mirror port","Sensor","Alerts"]
+    ]
+  },
+  "SEC-Q118": {
+    "fingerprint": "15c2420b3b74f36b8047bb269b895e764b9e9ed1c803f7722472e7fd8c4511cc",
+    "title": "Administrative access",
+    "rows": [
+      ["Required path","Remote administrator","Inspection device","Sensitive database"]
+    ]
+  },
+  "SEC-Q119": {
+    "fingerprint": "96411febc3f8d81a19a72bca7045589805542f5f328f0db51a62ec6101fedb54",
+    "title": "Admission setting",
+    "rows": [
+      ["Access","Managed laptop","Wired switch","Production network"],
+      ["Available services","Certificate infrastructure + authentication server"]
+    ]
+  },
+  "SEC-Q120": {
+    "fingerprint": "6be55ca7b553556827bef5c746d5c78f588a0da7127a072f367cdf7474868d02",
+    "title": "Restricted network",
+    "rows": [
+      ["Session requirement","User workstation","Recording point","Restricted servers"]
+    ]
+  },
+  "SEC-Q121": {
+    "fingerprint": "3cc96f449d8f1b83b44c04b32f0125f194af41b3fa5a23bcdda8457ee5e5aa17",
+    "title": "Outbound web requests",
+    "rows": [
+      ["Required path","Employee","Policy and logging","External website"]
+    ]
+  },
+  "SEC-Q122": {
+    "fingerprint": "47c6f91463885d9199b00382cdcbd46d8bc98b06b01ca13be3b2c34baf9afe96",
+    "title": "Application ingress",
+    "rows": [
+      ["Request","Public client","HTTP inspection","Application"]
+    ]
+  },
+  "SEC-Q124": {
+    "fingerprint": "808916d11b7c6bd9bdf0dd2dcee7ad6132043a9176ca20a0fff17237522e7711",
+    "title": "Interoffice traffic",
+    "rows": [
+      ["Transit","Branch gateway","Public internet","Branch gateway"],
+      ["Required service","Branch A","Database traffic","Branch B"]
+    ]
+  },
+  "SEC-Q125": {
+    "fingerprint": "e3c10dd29fa024b95385578b880c58cdba0f2028b4d6b7f0e2780dffd83d0ffc",
+    "title": "Protection by hop",
+    "rows": [
+      ["First leg","Browser","TLS","Load balancer"],
+      ["Second leg","Load balancer","HTTP","Application"]
+    ]
+  },
+  "SEC-Q127": {
+    "fingerprint": "12f4dd72d02a125caa9f41018ddbabe4b9ce1f8c1475e1e15dd9980e08721bc7",
+    "title": "Available paths",
+    "rows": [
+      ["Circuit 1","Branch","Carrier A","Internet"],
+      ["Circuit 2","Branch","Carrier B","Internet"]
+    ]
+  },
+  "SEC-Q128": {
+    "fingerprint": "50bf019bc27f32475dabef520eec1cebda5e16a913c60b40b5553cf31e8abd84",
+    "title": "Observed health",
+    "rows": [
+      ["Pool","Three application servers"],
+      ["One node","TCP accepted","Login returns errors"]
+    ]
+  },
+  "SEC-Q129": {
+    "fingerprint": "03a4596c7a5594444faaeca6251399fd476d19c35cd56c52d710da6dccb524fb",
+    "title": "Branch dependencies",
+    "rows": [
+      ["Outbound","Branch users","Unified appliance","Internet"],
+      ["Remote","Remote users","Unified appliance","Branch"]
+    ]
+  },
+  "SEC-Q130": {
+    "fingerprint": "13f55eea33a0c01cf8f301bdb8c9461bf7e85d570684c969e53d6ade232decc4",
+    "title": "Interface reachability",
+    "rows": [
+      ["Public","Internet","Application interface"],
+      ["Guest","Guest Wi-Fi","Admin interface"]
+    ]
+  },
+  "SEC-Q138": {
+    "fingerprint": "6d38b48484a48477f73834b0f197824824ea241eaf02708319ac4642b683702e",
+    "title": "Current reachability",
+    "rows": [
+      ["Employee networks","Payroll and catalog servers"],
+      ["Guest networks","Payroll and catalog servers"]
+    ]
+  },
+  "SEC-Q146": {
+    "fingerprint": "71a3ff4101053e34ab7230d6bb99269d2e9388c935de44f71109c6aed600b866",
+    "title": "Directory state",
+    "rows": [
+      ["Primary","Directory deleted","Deletion replicated"],
+      ["Secondary","Replica updated","Directory absent"]
+    ]
+  },
+  "SEC-Q149": {
+    "fingerprint": "0723bc9d9e0ed827550e66f7896bbbc14c01324e3b0400cb78db19e456c85060",
+    "title": "Site dependencies",
+    "rows": [
+      ["Primary","Vendor A","Regional power + floodplain"],
+      ["Recovery","Vendor B","Regional power + floodplain"]
+    ]
+  },
+  "SEC-Q150": {
+    "fingerprint": "c0e952dba15eee4a2f4145fe47ff2c87a26cd8106a90455a0f703ff6a1ab2820",
+    "title": "Storage layout",
+    "rows": [
+      ["Production","Virtual disks","Shared array"],
+      ["Recovery","Hourly snapshots","Shared array"]
+    ]
+  },
+  "SEC-Q151": {
+    "fingerprint": "108883a28f9000fe77638e1f491e0001edf9b0eeeacf1b06e1a6ffc1c4cdaecb",
+    "title": "Recovery exercise",
+    "rows": [
+      ["Application","Alternate site","Healthy"],
+      ["Staff","Remote team","No authorized operator"],
+      ["Sign-in","Administrators","Primary identity service unavailable"]
+    ]
+  },
+  "SEC-Q153": {
+    "fingerprint": "8f880be7dc0732d92273bbdd0e4ff3b2314f360fdac55acfe1d2eadbb752c3a3",
+    "title": "Power transition",
+    "rows": [
+      ["Supply","Utility outage","45 seconds","Generator stable"],
+      ["Load","Servers","Shutdown during gap"]
+    ]
+  },
+  "SEC-Q154": {
+    "fingerprint": "371cbb61c859bd9b7e1365d2ca10cd4eb9fe793886e8fd2b5e670919c7a5bc50",
+    "title": "Sign-in dependencies",
+    "rows": [
+      ["Cloud A","Healthy application","External identity provider"],
+      ["Cloud B","Healthy application","Same identity provider"]
+    ]
+  },
+  "SEC-Q155": {
+    "fingerprint": "4ec079345e5a7f3023db279226de7590258b02a3c5954a5e37f8e74c4930f024",
+    "title": "Database journal",
+    "rows": [
+      ["Time","00:00 full copy","10:07 destructive change","10:10 log end"]
+    ]
+  },
+  "SEC-Q160": {
+    "fingerprint": "dd56bb1305510508af195278e2dec07b2668450f2d41cb1f76965ae4ab5b9de9",
+    "title": "Wireless authentication material",
+    "rows": [
+      ["Device","Managed laptop","Device certificate"],
+      ["Server","RADIUS server","Trusted certificate"]
+    ]
+  },
+  "SEC-Q186": {
+    "fingerprint": "3a93e9255869671b2fed3d11c5952deaf8c3ddd15887ef2d36e03c147071f861",
+    "title": "Events for one account",
+    "rows": [
+      ["VPN","Login event"],
+      ["Endpoint","Process event"],
+      ["Directory","Privileged change"]
+    ]
+  },
+  "SEC-Q193": {
+    "fingerprint": "9241ddb76f9c273087e24eab43a53efaa51bdcdf6546f775cb80051576850164",
+    "title": "Telemetry observations",
+    "rows": [
+      ["Sources","500 servers","Agent delivery errors"],
+      ["Collector","Input count 0","Dashboard shows 0 failures"]
+    ]
+  },
+  "SEC-Q195": {
+    "fingerprint": "5ec54e7126d3dc84f2417c1659eea84aeb963db0c1f9263aa1bccb28849e9e28",
+    "title": "Rules in evaluation order",
+    "rows": [
+      ["First match","Allow any source · TCP 22","Deny any source · TCP 22","Deny all"],
+      ["Target","192.0.2.20"],
+      ["Required source","198.51.100.10"]
+    ]
+  },
+  "SEC-Q198": {
+    "fingerprint": "f8bc34d03ba6d7800beb28e7ce6b65351f0b25bd9ee9c87a69180abe6032554a",
+    "title": "Browsing paths",
+    "rows": [
+      ["Headquarters","Users","Web proxy","Internet"],
+      ["Remote","Laptop","Home network","Internet"]
+    ]
+  },
+  "SEC-Q200": {
+    "fingerprint": "41f20c72dc6a6ba5aa0bf53dd72a957d3c5c80ecd887664548a92fb6c4d9a36a",
+    "title": "Message identities",
+    "rows": [
+      ["Visible From","billing@retail.example"],
+      ["DKIM pass","attacker.example"],
+      ["SPF pass","attacker.example"]
+    ]
+  },
+  "SEC-Q204": {
+    "fingerprint": "f872e8ffd279b8fead4e52d9dc550fe7edd943fbcc44aae74368fba0ca75f830",
+    "title": "Required reachability",
+    "rows": [
+      ["Updates","Unpatched laptop","Patch services permitted"],
+      ["Business apps","Unpatched laptop","Production access prohibited"]
+    ]
+  },
+  "SEC-Q207": {
+    "fingerprint": "0f8456e3795390c3ff4d274cafcd2a96c37012f689ac6d7eb703cd27fa9c74dc",
+    "title": "Employee transfer",
+    "rows": [
+      ["Role history","Payroll","Inventory"],
+      ["Current grants","Payroll + inventory"]
+    ]
+  },
+  "SEC-Q213": {
+    "fingerprint": "3dade744b8474d0d7250b92efc285ef0d44e84d3434ce70a6f22424d71495e56",
+    "title": "Application trust",
+    "rows": [
+      ["Sign-in","Employee","Identity provider"],
+      ["Assertion","Identity provider","Signed assertion","SaaS application"]
+    ]
+  },
+  "SEC-Q214": {
+    "fingerprint": "1df7582794c783b1ca78e5b92a154c4d2ee15bdd83b6bbc7df3e0d28a14816bd",
+    "title": "Requested permission",
+    "rows": [
+      ["Access request","Calendar app","Read contacts","External service"],
+      ["Consent","Account owner","Limited permission"]
+    ]
+  },
+  "SEC-Q215": {
+    "fingerprint": "faf1fee529aac53c48fcfecfc5a2344f93f4de9d42bc91e9ec41fb36bbffe7ac",
+    "title": "Offboarding state",
+    "rows": [
+      ["Directory","Contractor account","Disabled"],
+      ["Application","Existing token","Session accepted"]
+    ]
+  },
+  "SEC-Q219": {
+    "fingerprint": "05e493b600459ced4778e0c885e2d30e430eda1217f0f568cfb46d74b57d7fd7",
+    "title": "Response workflow",
+    "rows": [
+      ["Event","Alert","Threat context","Asset ownership"],
+      ["Routing","Ticket created","Assigned queue"]
+    ]
+  },
+  "SEC-Q223": {
+    "fingerprint": "aa4ba0e602ca66086baed89e8b6cf817b314f89d3400547f3c3ab1aaf7a3f901",
+    "title": "Ticketing outage",
+    "rows": [
+      ["Normal","Alert","Ticket API","Ticket created"],
+      ["Outage","Alert","API failure","Request discarded"]
+    ]
+  },
+  "SEC-Q235": {
+    "fingerprint": "fd0e5be0573639665b8534608f7ffd63b311766a1c3501ba3d4ffa68dc5e496c",
+    "title": "Recorded flow",
+    "rows": [
+      ["Outbound","192.0.2.44","198.51.100.80"],
+      ["Log","Allow","Destination port 443","8,400,000 bytes out"]
+    ]
+  },
+  "SEC-Q237": {
+    "fingerprint": "bd3eda46bdaefd3aae78ac3bfe08b812b273bf52a060be95d4e161eeef5e2a9e",
+    "title": "Endpoint activity",
+    "rows": [
+      ["Parent to child","wordprocessor.exe","scriptengine.exe"],
+      ["Connection","scriptengine.exe","198.51.100.66"]
+    ]
+  },
+  "SEC-Q240": {
+    "fingerprint": "01487e9e0a9c3e7e67bde34b3e32fa9eefb8c1baa7e12c6f7b5b028e239cbf89",
+    "title": "Source clocks · original order",
+    "rows": [
+      ["VPN","20:10 UTC"],
+      ["Application","16:12 UTC−04:00"],
+      ["Endpoint","20:11 UTC"]
+    ]
+  },
+  "SEC-Q263": {
+    "fingerprint": "a14ab7bea97eb1e2e69b1c5d488724bf48cdf2ce47123d8d9e2de69e137ae465",
+    "title": "Reliability report",
+    "rows": [
+      ["Operation","10,000 operating hours"],
+      ["Failures","5 events"],
+      ["Repairs","10 total hours"]
+    ]
+  },
+  "SEC-Q270": {
+    "fingerprint": "51ece75fed7e0a8d328e644aa97af17c312da46afb343c708db1f7fe9e836506",
+    "title": "Vendor dependency",
+    "rows": [
+      ["Customer data","Organization","SaaS provider","Identity subcontractor"]
+    ]
+  },
+  "SEC-Q275": {
+    "fingerprint": "623248b3d6e7ef0a589bf461616a0887b3bb10b279159d5fee5d2d149a64b853",
+    "title": "Processing arrangement",
+    "rows": [
+      ["Instructions","Booking company","Hosting company"],
+      ["Storage","Hosting company","Customer records"]
+    ]
+  },
+  "SEC2-Q001": {
+    "fingerprint": "35aaae144cddb95ddbce3a97ae979ee3c250289c9cfada90f4493d7c4b1195bc",
+    "title": "Gateway test",
+    "rows": [
+      ["Delivery","Restricted attachment","Gateway","External mailbox"],
+      ["Notification","Gateway","Analyst"]
+    ]
+  },
+  "SEC2-Q011": {
+    "fingerprint": "dddd36c818d1b500254cf5a2160689f4e17a49b97baf7b4f30792e14d83c8081",
+    "title": "Authorization trace",
+    "rows": [
+      ["Decision","Policy engine","Grant for one app"],
+      ["Delivery","Command not received","Healthy enforcement point"]
+    ]
+  },
+  "SEC2-Q012": {
+    "fingerprint": "da48631c029e343a05ab06a6dd5c5128b48f6a1e11473ae945e8df333554080e",
+    "title": "Gateway channels",
+    "rows": [
+      ["Application","User","Encrypted traffic","Resource gateway"],
+      ["Policy","Shared network","Unauthenticated update","Resource gateway"]
+    ]
+  },
+  "SEC2-Q017": {
+    "fingerprint": "a1468a69d9c2b38c33c5bcad8930adbdfa882564b9680dd8a5c586cc83395833",
+    "title": "Current reachability",
+    "rows": [
+      ["Approved","Contractor","Project portal"],
+      ["Additional","Portal subnet","Other internal apps"]
+    ]
+  },
+  "SEC2-Q028": {
+    "fingerprint": "d2087aad184ca25674f4331c574f34c74e01e85c83fc114a024221acbaab8582",
+    "title": "File key versions",
+    "rows": [
+      ["Retained files","Existing records","Key version 7"],
+      ["New files","New records","Key version 8"]
+    ]
+  },
+  "SEC2-Q030": {
+    "fingerprint": "f66760cc99d86c3f4c160a545e0c537aab5e20e40fbcc9041fce9ea38c5c735f",
+    "title": "Certificate path",
+    "rows": [
+      ["Server sends","Leaf","Issuing intermediate"],
+      ["Trust","New internal root","Not in client trust store"]
+    ]
+  },
+  "SEC2-Q031": {
+    "fingerprint": "fc6882491edd567ac71812cbbf5386b5c0298bf81b1a0855eb801bbfd901c73c",
+    "title": "Revocation check · UTC",
+    "rows": [
+      ["Clock","12:00 thisUpdate","13:00 nextUpdate","14:00 evaluation"]
+    ]
+  },
+  "SEC2-Q060": {
+    "fingerprint": "d3532007259be7b1918843a1adecd3eae5ce0a6c26a4352fdb502985040a52b9",
+    "title": "Concurrent voucher processing",
+    "rows": [
+      ["Request A","Unused check passes","Credit granted"],
+      ["Request B","Unused check passes","Credit granted"],
+      ["Normal order","Check","Grant","Mark used"]
+    ]
+  },
+  "SEC2-Q065": {
+    "fingerprint": "888550a34df43e5cee35bb7bf11f5219d002f628f98833c50e07fc8f55b1df93",
+    "title": "Administrative service",
+    "rows": [
+      ["Approved","192.0.2.0/24","Admin service"],
+      ["Deployed","0.0.0.0/0","Admin service"]
+    ]
+  },
+  "SEC2-Q087": {
+    "fingerprint": "a52140bc62fc403c143d82d7781040ae8565e4243d96abd1384dca02678cbd4e",
+    "title": "After credential rotation",
+    "rows": [
+      ["Backup server","Unchanged job","Failures every 60 s"],
+      ["Other clients","Sign-in succeeds"]
+    ]
+  },
+  "SEC2-Q088": {
+    "fingerprint": "472e279678cc9993d7af6bc9088eda2b96a2b0e2d76d1dc17c6caf5b91c0ae29",
+    "title": "Observed sign-in sources",
+    "rows": [
+      ["Exit A","Office laptop","Proxy A","Country A"],
+      ["Exit B","Same laptop","Proxy B","Country B"]
+    ]
+  },
+  "SEC2-Q094": {
+    "fingerprint": "c767895d8c02d6ba5db85fb65883120d81d79a5c33c25b02bb01360f5d2a8b0a",
+    "title": "Group grants",
+    "rows": [
+      ["Current","Employee","Auditors","Read"],
+      ["Legacy","Employee","ProjectWriters","Write"]
+    ]
+  },
+  "SEC2-Q095": {
+    "fingerprint": "17f525fe09a598fb3319f433018f9809c21c29c5255f9cc7bd49b207b40f3782",
+    "title": "Quarantine policy",
+    "rows": [
+      ["Internal","Contained host","Production blocked"],
+      ["External","Contained host","Internet unrestricted"]
+    ]
+  },
+  "SEC2-Q102": {
+    "fingerprint": "2e64995094caf1e73b6cde33f55b8ea78a3877721c225ad53800092223540978",
+    "title": "Zone connections",
+    "rows": [
+      ["Gateway","Test zone","Forwarding denied","Production zone"],
+      ["Management","Test zone","Dual-connected host","Production zone"]
+    ]
+  },
+  "SEC2-Q106": {
+    "fingerprint": "1d35c9af1ca7ff929946366dff889d45eafbe3497549cba1668eaf4f0a3c2f8b",
+    "title": "Request tracing",
+    "rows": [
+      ["One order","Six services","Queues and retries"],
+      ["Evidence","Separate local logs","No shared event link"]
+    ]
+  },
+  "SEC2-Q109": {
+    "fingerprint": "b71a8c38b3ec9c25c89a0d4f4ee903d92713ff3cb30d6d78171bbe986e92aca4",
+    "title": "Maintenance connection",
+    "rows": [
+      ["Update path","Corporate network","Maintenance computer","Lab network"]
+    ]
+  },
+  "SEC2-Q112": {
+    "fingerprint": "cf65b830c93eedf8397a5a95421552e52110420a0d96dbdb7d6a8cc066d404d4",
+    "title": "Transfer requirements",
+    "rows": [
+      ["Telemetry","Industrial network","Business reporting"],
+      ["Reverse direction","No inbound commands or acknowledgments"]
+    ]
+  },
+  "SEC2-Q113": {
+    "fingerprint": "bca3b455789092008dd0c407e70ccfb4a5400eff7c6cab089ac28dd8cfad44ee",
+    "title": "Address assignments",
+    "rows": [
+      ["On premises","192.0.2.0/24","Server 192.0.2.40"],
+      ["Cloud","192.0.2.0/24","Server 192.0.2.40"]
+    ]
+  },
+  "SEC2-Q114": {
+    "fingerprint": "a7134683cc4927fc05588b274d32e7f714a67e835631a2b55e8d6c57160ddb62",
+    "title": "API demand",
+    "rows": [
+      ["Requests","API","Concurrent functions","Database"],
+      ["Limits","Thousands of executions","Bounded connections"]
+    ]
+  },
+  "SEC2-Q116": {
+    "fingerprint": "57e1bb25d5f1402102a2277f467e3aa2ea27799ad096439ce10933529c629b19",
+    "title": "Observed routes",
+    "rows": [
+      ["Initial","Client","FW-A","Server"],
+      ["Reply","Server","FW-B","Dropped"]
+    ]
+  },
+  "SEC2-Q118": {
+    "fingerprint": "c74f4082b032fce8384d19209354fefa44607bc1eff3293a2e1cc2cfed2dfd2c",
+    "title": "Observed application paths",
+    "rows": [
+      ["Hostname","portal.example","Web filter","Blocked"],
+      ["Origin address","Public client","Origin","Application reached"]
+    ]
+  },
+  "SEC2-Q120": {
+    "fingerprint": "b7c009d041560d90d78597a5c2cd780a63359fcb86f66bbbe1716644bd39c2b6",
+    "title": "Current origin access",
+    "rows": [
+      ["Proxied","Client header","Reverse proxy","Origin"],
+      ["Direct","Internet client","Origin"]
+    ]
+  },
+  "SEC2-Q121": {
+    "fingerprint": "5d8417c133801768bf162acc5758a63fad02cf11c328dc0c3622dc0811fbb656",
+    "title": "Routing requirements",
+    "rows": [
+      ["Today","Encrypted request","TCP balancer","Server pool"],
+      ["Required","/billing","Billing pool"],
+      ["Required","/catalog","Catalog pool"]
+    ]
+  },
+  "SEC2-Q122": {
+    "fingerprint": "b10ec42191285de85a2f222a47dddcd2b05d5eda9e17bdcfc8b05c28448d2b26",
+    "title": "Current remote routes",
+    "rows": [
+      ["Private destinations","Work device","VPN tunnel","Company network"],
+      ["Browsing and DNS","Work device","Home connection","Internet"]
+    ]
+  },
+  "SEC2-Q123": {
+    "fingerprint": "04a1f43bcaa1c1736f7188ceb71606f822c3e1a14ca4afdb7a4067482a7068bb",
+    "title": "Access scope",
+    "rows": [
+      ["Existing","Contractor","VPN","Internal subnet"],
+      ["Required","Contractor","Scheduling app"]
+    ]
+  },
+  "SEC2-Q124": {
+    "fingerprint": "b7e7882fc5624d726c64bd18505cffcfb821990cb94e31c13eea4a2a00ac9348",
+    "title": "Packet requirements",
+    "rows": [
+      ["Outer routing","Local gateway","Untrusted link","Remote gateway"],
+      ["Inside","Original addresses + payload","Confidential"]
+    ]
+  },
+  "SEC2-Q125": {
+    "fingerprint": "ba2c3ea8173b89f4ef2ce956e61ff8de4d598ad7c54ff9ee215daa26d1d5a4c7",
+    "title": "Desk wiring",
+    "rows": [
+      ["Physical path","Workstation","IP phone","Switch port"],
+      ["Policy","One source address allowed"]
+    ]
+  },
+  "SEC2-Q126": {
+    "fingerprint": "2368b9d126c91c06996c8f0af0ea3dde3708e3eba9af7ffc2bf9790d53a84bb8",
+    "title": "Authentication exchange",
+    "rows": [
+      ["Messages","Laptop","EAP","Switch"],
+      ["Relay","Switch","RADIUS server"]
+    ]
+  },
+  "SEC2-Q127": {
+    "fingerprint": "260a49237a55e31a3547a3ce5c4c1fb214b4873d7758cc5b42199ac49c356654",
+    "title": "Traffic within one host",
+    "rows": [
+      ["Guest traffic","VM A","Virtual switch","VM B"],
+      ["Upstream","Physical uplink","Switch sensor","No observed packets"]
+    ]
+  },
+  "SEC2-Q128": {
+    "fingerprint": "3ed9a57976565cc76775e691b4f0f67578dbfe1d57b20e620044a54601516b03",
+    "title": "Appliance throughput · Mbps",
+    "scale": 4000,
+    "rows": [
+      ["A · $900","1,000 raw","400 inspected"],
+      ["B · $1,200","2,000 raw","650 inspected"],
+      ["C · $1,100","4,000 raw","500 inspected"],
+      ["D · $1,600","2,000 raw","800 inspected"]
+    ]
+  },
+  "SEC2-Q129": {
+    "fingerprint": "0ed2859cb87e825c97cc9ad2ef2f04ceed00f535fdb44b9e436ad38a762ee6b6",
+    "title": "UDP exchange",
+    "rows": [
+      ["Elapsed","0 s request","10 s state expiry","18 s reply"]
+    ]
+  },
+  "SEC2-Q130": {
+    "fingerprint": "d658784f1bce261b4643849fff62afa4eb827d0b672c36ec0e702c9f4fc458f2",
+    "title": "Failure test",
+    "rows": [
+      ["Appliance","Policy engine unavailable","Hardware bypass"],
+      ["Request","Previously blocked","Destination reached"]
+    ]
+  },
+  "SEC2-Q134": {
+    "fingerprint": "9834864231278628acc6a8a63973adf73878338ba7955d512db2465e8ffe4f59",
+    "title": "Account data delivery",
+    "rows": [
+      ["Response","Server","Complete JSON","Browser"],
+      ["Display","Browser script","Last four digits"]
+    ]
+  },
+  "SEC2-Q139": {
+    "fingerprint": "6e3b855eb14a297befa2e682e64f8ed4ee60937a17d3f958e0820c2626c615ab",
+    "title": "Folder grants",
+    "rows": [
+      ["Direct","Employee","Grant removed"],
+      ["Parent","Employee","AllStaff","Read"]
+    ]
+  },
+  "SEC2-Q146": {
+    "fingerprint": "13ad8c8cbbc8d4bf5e8c725cd793d22ae3a4146c0f3f604b1b93c32d98f32681",
+    "title": "Cluster state",
+    "rows": [
+      ["Node A","Promoted","Shared storage"],
+      ["Node B","Promoted","Shared storage"],
+      ["Node link","Communication lost"]
+    ]
+  },
+  "SEC2-Q147": {
+    "fingerprint": "254a23e0d079d427c6e834eb9e1c646a4523b5c5bf88ef57308204fd8c912ed8",
+    "title": "Site state",
+    "rows": [
+      ["Recovery site","Active for two days","New transactions"],
+      ["Original site","Repaired","Pre-failure data"]
+    ]
+  },
+  "SEC2-Q151": {
+    "fingerprint": "3dda1ec4f7e40c226c940cfe08726bb73389fa5592103eb9fd7c9e7d893f9b98",
+    "title": "Write completion",
+    "rows": [
+      ["Local","Write","Local persistence","Confirmation"],
+      ["Remote","Write","Remote replica","Confirmation"]
+    ]
+  },
+  "SEC2-Q152": {
+    "fingerprint": "43f8b7d9f09d42e052c8332dadf400dcd292560cdd90bf33c6de26cf59cf6c1f",
+    "title": "Restoration test",
+    "rows": [
+      ["Records","Database","Recovered"],
+      ["Uploads","Object repository","Missing files"]
+    ]
+  },
+  "SEC2-Q153": {
+    "fingerprint": "613db956b7a1d9cb1bc1720434f3714b0bcb16a9bc7f24797d522cedb05b452d",
+    "title": "Current electrical feeds",
+    "rows": [
+      ["Supply 1","UPS A","Server"],
+      ["Supply 2","UPS A","Server"],
+      ["Available","UPS B","Independent feed"]
+    ]
+  },
+  "SEC2-Q155": {
+    "fingerprint": "3c1eca2ddadd93971d388f7751ed417b5a98cf35fce39cc85661836e2d896f1f",
+    "title": "After DNS cutover",
+    "rows": [
+      ["Cached","Earlier TTL","Previous address"],
+      ["Fresh","Authoritative lookup","New address"]
+    ]
+  },
+  "SEC2-Q160": {
+    "fingerprint": "b9514b3b4d420a5ac1d2dd6e9530e693bc55224901ce7aa830c72369b4334dd1",
+    "title": "Wireless populations",
+    "rows": [
+      ["Managed laptops","Required WPA3 mode"],
+      ["Inventory","4 temporary devices","One inventory service"]
+    ]
+  },
+  "SEC2-Q164": {
+    "fingerprint": "8ce8d0012176801b460e7e078bed0bd988c23a360e736eb927c94736a0b0d08e",
+    "title": "Shared cellular path",
+    "rows": [
+      ["Managed","Tablet","Cellular link","Sales app"],
+      ["Personal","Laptop","Tablet hotspot","Internal services"]
+    ]
+  },
+  "SEC2-Q165": {
+    "fingerprint": "6241aa5c24b3b92234bca4e5674bf1d92a3dde6a9c817fe3c0fc782487886591",
+    "title": "Measured channel utilization",
+    "scale": 100,
+    "rows": [
+      ["A","81%"],
+      ["B","17%"],
+      ["C","74%"]
+    ]
+  },
+  "SEC2-Q188": {
+    "fingerprint": "9e706758050c77911da6be2a2cdb5e9c6cb1874b4af49e0e014112942296b63a",
+    "title": "Request totals",
+    "rows": [
+      ["Last hour","2,000 requests","20 failed"],
+      ["This hour","20,000 requests","200 failed"]
+    ]
+  },
+  "SEC2-Q191": {
+    "fingerprint": "79b5f8f3644ed48323b31c121494d051eb63dff27b999ddc12f01c2bcb75e890",
+    "title": "Reported clocks",
+    "rows": [
+      ["Switch","UTC label","11 minutes fast"],
+      ["Other devices","UTC label"]
+    ]
+  },
+  "SEC2-Q192": {
+    "fingerprint": "ba4d726333c47ecc8afa4eb6cfbd2bf08b84a87f4449a7fe88097cd18cd1c6e6",
+    "title": "Peak monitoring load",
+    "rows": [
+      ["Inputs","Mirrored links","Sensor"],
+      ["Observation","35% capture drops","Fewer alerts"]
+    ]
+  },
+  "SEC2-Q193": {
+    "fingerprint": "d1f08e3671f405837c4e718605cc87a94921327f7aebb1a1ed2edf851cd9f945",
+    "title": "One source event",
+    "rows": [
+      ["Path A","Original event","Forwarder A","SIEM"],
+      ["Path B","Same event","Forwarder B","SIEM"]
+    ]
+  },
+  "SEC2-Q197": {
+    "fingerprint": "a806d5231da7624dd69bec7ae70205af6f5d4b7b0a1eb4c7bd448fc06446a91c",
+    "title": "Name resolution",
+    "rows": [
+      ["Approved","Browser","Company resolver","Domain blocked"],
+      ["Alternate","Browser","Encrypted resolver","Name resolves"]
+    ]
+  },
+  "SEC2-Q198": {
+    "fingerprint": "9d39629556a3be318e0abd5860bed8af4c9c867c7fd8c7a0c382b48668b80d4f",
+    "title": "Outgoing message",
+    "rows": [
+      ["Delivery","DKIM signing","Footer added","Hash check fails"]
+    ]
+  },
+  "SEC2-Q205": {
+    "fingerprint": "1c0083a899e70684ae40edc74294b9b3c5a546c0817c9e805d69cfe840467027",
+    "title": "Service comparison",
+    "rows": [
+      ["Observed","TCP","192.0.2.60:443"],
+      ["Rule","UDP","192.0.2.60:443"]
+    ]
+  },
+  "SEC2-Q206": {
+    "fingerprint": "31b5ff590f103e299975b88cffda11219d75427f5981d5cf9f85ed71d80bb816",
+    "title": "Document handoff",
+    "rows": [
+      ["Transfer","Employee endpoint","Encrypted archive","Mail gateway"],
+      ["Gateway visibility","Cannot decrypt archive"]
+    ]
+  },
+  "SEC2-Q213": {
+    "fingerprint": "08a185c9140589bffc3c051ae32904a7c6c0f6d81510ad95a9f06f9e0807eddc",
+    "title": "Assertion details",
+    "rows": [
+      ["Issuer","Trusted provider","Signed assertion"],
+      ["Audience","Payroll application"],
+      ["Recipient","Expense application"]
+    ]
+  },
+  "SEC2-Q214": {
+    "fingerprint": "4af4d2ae06ab4e77fa8dbc7e26944736a53e226956d3a183521a2e866e9a4867",
+    "title": "Directory namespace",
+    "rows": [
+      ["Provider A","Subject ID unique within A"],
+      ["Provider B","Subject ID unique within B"],
+      ["Across providers","Subject strings may overlap"]
+    ]
+  },
+  "SEC2-Q217": {
+    "fingerprint": "9171ebd1fecac97716e2b094e565b38c0d37da935fa54e53e55a9b5d29c6a4e4",
+    "title": "Access window",
+    "rows": [
+      ["Clock","16:55 login","17:00 cutoff","17:10 request"],
+      ["Session duration","8 hours"]
+    ]
+  },
+  "SEC2-Q220": {
+    "fingerprint": "bdf8a46dd74b9f9d43499ddc5c5948eff3282613a1df0f1a0ee309bf0011c0f2",
+    "title": "Identity events",
+    "rows": [
+      ["Issued","40 · Activate","41 · Terminate"],
+      ["Received","41 · Terminate","40 · Activate"]
+    ]
+  },
+  "SEC2-Q223": {
+    "fingerprint": "b93d06758e25c1f370ec745627b9547b9eaab260404acf83f9aafefa475904e0",
+    "title": "Event delivery",
+    "rows": [
+      ["Trigger","Event bus","Rule","Incident created"],
+      ["Notification","Incident created","Case event","Same event bus"]
+    ]
+  },
+  "SEC2-Q224": {
+    "fingerprint": "ca7ed16380c96729d4f15840b35b1093a368924d7cfb3f8809a1514f91d40870",
+    "title": "Batch results",
+    "rows": [
+      ["Systems 1–3","Change applied"],
+      ["System 4","Permanent failure"],
+      ["Policy","All applied or original state"]
+    ]
+  },
+  "SEC2-Q226": {
+    "fingerprint": "a6008382ef8e90aa113f5a24e8c164889f2897dedb5d5c1be061460efcb5172c",
+    "title": "Controller dependencies",
+    "rows": [
+      ["Engineering","Jump server","Controller"],
+      ["Operations","Control server","Controller"]
+    ]
+  },
+  "SEC2-Q228": {
+    "fingerprint": "5d57d90e95b56b3affd29de2ffeb8b621596db118419da03d980d0087564d55d",
+    "title": "Audit sequence",
+    "rows": [
+      ["Time","08:30 K17 public","09:00 failed logins","09:04 K17 used"],
+      ["K17","Read reports approved","Admin account created"]
+    ]
+  },
+  "SEC2-Q235": {
+    "fingerprint": "48699a73742f66eb251751bce3501487c7549c658cb7c9343812dea0ae80b100",
+    "title": "Address translation records",
+    "rows": [
+      ["Record A","192.0.2.44:62002","203.0.113.7:51044"],
+      ["Record B","192.0.2.88:51044","203.0.113.7:61310"],
+      ["14:04 external log","203.0.113.7:51044"]
+    ]
+  },
+  "SEC2-Q237": {
+    "fingerprint": "d889ff7d7773e378cb2af1f8af5d7cfb21b3bf48e6cc776182f75064b5e415b0",
+    "title": "Client capture",
+    "rows": [
+      ["Sent","Repeated SYN packets"],
+      ["Received","No matching packets in interval"]
+    ]
+  },
+  "SEC2-Q238": {
+    "fingerprint": "44605344fac0a99f37e7485fbe70df8d734f8cb0d744238ada39ad9b57b86db8",
+    "title": "Concurrent log records",
+    "rows": [
+      ["Gateway","r71","mina","200"],
+      ["Application","r72","Document 941","Deny"],
+      ["Application","r71","Document 319","Allow"]
+    ]
+  },
+  "SEC2-Q239": {
+    "fingerprint": "81af4a76f55303a372fb46ded8fac7c5b7a0f6e4a25a44ce4803abf1883bb0f1",
+    "title": "Sign-in records · deploy",
+    "rows": [
+      ["203.0.113.22","Password failed","Public key accepted"]
+    ]
+  },
+  "SEC2-Q240": {
+    "fingerprint": "1be478cf44abfda38547652ae92251651a450a32bda42c26eef1879b9aa2545a",
+    "title": "Cloud audit trail",
+    "rows": [
+      ["Identity","Multiple eligible callers","DeployRole"],
+      ["Recorded action","Session s-884","Policy change"]
+    ]
+  },
+  "SEC2-Q257": {
+    "fingerprint": "074842b83f64afe83b1552a208c2bf76360c876d53d7a7fcb8339550e97a5e8e",
+    "title": "Recovery dependencies",
+    "rows": [
+      ["Order entry","2-hour target","Requires identity"],
+      ["Identity","6-hour target"]
+    ]
+  },
+  "SEC2-Q259": {
+    "fingerprint": "5857fad1b5168c14422d6cc02ebad98f85d3ac3032cec75e58a9afffe611a09d",
+    "title": "Loss profiles",
+    "rows": [
+      ["Model A","$1,000,000 loss","0.02 events/year"],
+      ["Model B","$20,000 loss","1 event/year"],
+      ["Annual estimate","$20,000 each"]
+    ]
+  },
+  "SEC2-Q267": {
+    "fingerprint": "4454215a6fdc27d82610bc1fe2081d10ccea49452383acc922381ca79fe02620",
+    "title": "Ticket and outage",
+    "rows": [
+      ["Actual","Outage","8 min acknowledgment","6 h restoration"],
+      ["Agreement","15 min acknowledgment"],
+      ["Customer expectation","1 h restoration"]
+    ]
+  },
+  "SEC2-Q272": {
+    "fingerprint": "b2d94b25da2caafd824c53808371ea130f9aa80223068494caf01374ae187817",
+    "title": "Messaging providers",
+    "rows": [
+      ["Provider A","Login","Regional identity service"],
+      ["Provider B","Login","Same identity service"]
+    ]
+  },
+  "SEC2-Q278": {
+    "fingerprint": "2832efb80f117445ecb24959146f4e27f89021d57ddc2fd5963b331af358cdde",
+    "title": "Address records",
+    "rows": [
+      ["Main system","Corrected address"],
+      ["Dispatch","Previous copy","Incorrect labels"]
+    ]
+  },
+  "SEC2-Q292": {
+    "fingerprint": "eaea24089bb58d9fbd6305ee2af628bf2bff8931709024655bd2b73a904a142d",
+    "title": "Exercise observations",
+    "rows": [
+      ["Endpoint","Simulator","Execution blocked"],
+      ["Child process","No creation observed","No child event alert"]
+    ]
+  },
+  "SPX-Q0023": {
+    "fingerprint": "0511cdf0fc2434df52dda1d1233c9c8a7c63b82ce86ef29a7b9ad09541908b04",
+    "title": "Session behavior",
+    "rows": [
+      ["Start","Employee","One sign-in"],
+      ["Access","Same session","Several applications"]
+    ]
+  },
+  "SPX-Q0025": {
+    "fingerprint": "332bc7f1b4a4f69a659dd20c45e8b57355bd6e80f01f4c39b49b517869cfa6e5",
+    "title": "Decision handoff",
+    "rows": [
+      ["Control","Risk evaluation","Grant or deny","Gateway"]
+    ]
+  },
+  "SPX-Q0026": {
+    "fingerprint": "47d3baae934bf4a434fc21f1707a859c09bcd4522a2e6959bd65f7d6f25fb8e3",
+    "title": "Active connection",
+    "rows": [
+      ["Session","Revocation received","Gateway closes session"]
+    ]
+  },
+  "SPX-Q0056": {
+    "fingerprint": "117021e7564e88103e253fdbe9b9b9f2f5cc7f17e5d75f3de2009837c7a7228d",
+    "title": "Required placement",
+    "rows": [
+      ["Inbound","External boundary","Public mail relay","Private systems"]
+    ]
+  },
+  "SPX-Q0057": {
+    "fingerprint": "88f210a0319a528370a4c8b467714c7124667406995bb1bf0557c883eea38e14",
+    "title": "Forwarding policy",
+    "rows": [
+      ["Path A","Controller","Switch A"],
+      ["Path B","Controller","Switch B"]
+    ]
+  },
+  "SPX-Q0064": {
+    "fingerprint": "41f9580db051f06890da64de19e4220bb6c153f069965f649442920e538a962b",
+    "title": "Shared switching",
+    "rows": [
+      ["Department A","Shared switches","Broadcast domain A"],
+      ["Department B","Shared switches","Broadcast domain B"]
+    ]
+  },
+  "SPX-Q0072": {
+    "fingerprint": "671472b89232baa308b38d3bd1f631218e50142a3849eedc637c6e726e918e98",
+    "title": "Simultaneous sessions",
+    "rows": [
+      ["Session A","Internal client A","Shared address","Remote service"],
+      ["Session B","Internal client B","Shared address","Remote service"]
+    ]
+  },
+  "SPX-Q0079": {
+    "fingerprint": "fd26125e6c48da3b37faaff899205befed199ff4fba19203c95d08874616fd59",
+    "title": "Before authentication",
+    "rows": [
+      ["Sign-in","Workstation","Switch permits authentication"],
+      ["Ordinary data","Workstation","Switch blocks LAN traffic"]
+    ]
+  },
+  "SPX-Q0083": {
+    "fingerprint": "e9325ad55168eb0c5a91e6b4af3813660df90be3b5f4aa229aba15b6072b6fb6",
+    "title": "Requested workflow",
+    "rows": [
+      ["Alert","Open ticket","Request approval","Coordinate tools"]
+    ]
+  },
+  "SPX-Q0099": {
+    "fingerprint": "5a5d37eca732f15ce7c0e7ef1d8bfdfab73753f5aa4e9ae0d2b5fddb6ef92b4f",
+    "title": "Storage ownership",
+    "rows": [
+      ["Provider","Storage infrastructure"],
+      ["Tenant","Object read permissions"]
+    ]
+  },
+  "SPX-Q0105": {
+    "fingerprint": "6bc7e8d0ed688372b1ac001f17c4bc008bdab9f39bf4f90adffe216f22f41a5e",
+    "title": "Browser sign-in",
+    "rows": [
+      ["Exchange","Partner provider","Signed XML","Enterprise application"]
+    ]
+  },
+  "SPX-Q0106": {
+    "fingerprint": "26cbedb1f9833637cf4d1b61ff5a85be1965a7fad8db3b8415af62ebbad582c6",
+    "title": "Separate directories",
+    "rows": [
+      ["Company A","Local directory A","Trusted by B"],
+      ["Company B","Local directory B","Trusted by A"]
+    ]
+  },
+  "SPX-Q0107": {
+    "fingerprint": "b5712f81a38f31a3727a4d9052736f04f7503c33f3979363c606f2a9802c42e8",
+    "title": "Calendar integration",
+    "rows": [
+      ["Approval","Calendar owner","Scoped token","Scheduler"],
+      ["Requested data","Availability only"]
+    ]
+  },
+  "SPX-Q0187": {
+    "fingerprint": "c1e5d9ed219b7d5609ba05143265c31d461337a4fc5d060980b420662906708c",
+    "title": "Exposure requirements",
+    "rows": [
+      ["Web tier","Internet","HTTPS required"],
+      ["Database tier","Direct internet access prohibited"]
+    ]
+  },
+  "SPX-Q0191": {
+    "fingerprint": "b90aae01c2380763e5ff7a6350d8667650bd92463fbc5041a3aec6e64c0b6882",
+    "title": "Recovery material",
+    "rows": [
+      ["Custodian A","Component A","Reconstruction"],
+      ["Custodian B","Component B","Reconstruction"]
+    ]
+  },
+  "SPX-Q0230": {
+    "fingerprint": "7d47d1663cf598fbba054ffde0efb795c6111296fa1f519e094ed4ed3c804b8d",
+    "title": "Session instructions",
+    "rows": [
+      ["Decision 1","Administrator","Gateway","Allow"],
+      ["Decision 2","Administrator","Gateway","Block"]
+    ]
+  },
+  "SPX-Q0232": {
+    "fingerprint": "5705c5fcb556edc5e97ae1d58c68e304a36e656058c3e28f986a8a7053c1c4f0",
+    "title": "Interoffice link",
+    "rows": [
+      ["Transit","Office A gateway","IP traffic","Office B gateway"]
+    ]
+  },
+  "SPX-Q0241": {
+    "fingerprint": "9d94cfe4a4e8f165bad3d80ad00e2e8c1e260a3f72ed0de9b7209d142138aae3",
+    "title": "Medical record conditions",
+    "rows": [
+      ["Endpoint","Compliant device required"],
+      ["Schedule","Assigned shift required"]
+    ]
+  },
+  "SPX-MATCHING-008": {
+    "fingerprint": "eee72463579c7a764133bbd22e6bb1a36507535b7a0356180cca941dbfef97ac",
+    "title": "Decision handling",
+    "rows": [
+      ["Session","Engine denies","Gateway stops connection"]
+    ]
+  },
+  "SPX-MATCHING-022": {
+    "fingerprint": "fa51685d76be2202c049bebf01caa1999f3c24d8af4474b4506fb32e3befd840",
+    "title": "Parallel connections",
+    "rows": [
+      ["Flow A","Client A","Shared public IP","Remote service"],
+      ["Flow B","Client B","Shared public IP","Remote service"]
+    ]
+  },
+  "SPX-MATCHING-036": {
+    "fingerprint": "7e28dc53c8f4f56136f7d6c7594b1bc3abc378a323872596486a9376536ae7ba",
+    "title": "Recovery tolerances",
+    "rows": [
+      ["Service","Several hours"],
+      ["Recent writes","15 minutes maximum"]
+    ]
+  },
+  "SPX-SIEM_LOGS-004": {
+    "fingerprint": "7bf63f8dc3d16881d3499a77f561282e851d0fb5e9a1bbc284e88e05c1fe74e2",
+    "title": "Process records · WS-12",
+    "rows": [
+      ["10:42:11","WINWORD.EXE","powershell.exe"],
+      ["10:42:12","services.exe","spoolsv.exe"]
+    ]
+  },
+  "SPX-SIEM_LOGS-006": {
+    "fingerprint": "95e97188c2d33a7901d45bd28db302270b7c701889d848d98f259d27ca5cc3b1",
+    "title": "Events for deploy",
+    "rows": [
+      ["09:11:02","10.20.0.6","Public key accepted"],
+      ["09:11:08","Service restart","nginx"]
+    ]
+  },
+  "SPX-SIEM_LOGS-007": {
+    "fingerprint": "ae7ca51c9ab8313e3085b6f254aeb69a366ef60f452527f083ad841f66a414b1",
+    "title": "Console events · alice",
+    "rows": [
+      ["203.0.113.8","08:41:00 Failure","08:41:23 Success"]
+    ]
+  },
+  "SPX-SIEM_LOGS-011": {
+    "fingerprint": "d699c3d410f7056d04af4a24faf7e7f653172000df7fe0991f529f0fbf1797cf",
+    "title": "VPN source records",
+    "rows": [
+      ["13:00 UTC","jordan","198.51.100.30"],
+      ["13:02 UTC","jordan","203.0.113.54"]
+    ]
+  },
+  "SPX-SIEM_LOGS-017": {
+    "fingerprint": "85dbe07a864647e4d058e44ecd232282d5fe6e81884ebdca39187de9fca9e4e0",
+    "title": "Backup job events",
+    "rows": [
+      ["Recovery point","02:00 job succeeds","02:05 validation fails"]
+    ]
+  },
+  "SPX-SIEM_LOGS-018": {
+    "fingerprint": "176b091c8d3c020a1e44d5cca07e6cabb21c57642eb68a027d1a4e1f641f6c32",
+    "title": "Collector timing · UTC",
+    "rows": [
+      ["firewall03","10:00 last event","14:00 now"],
+      ["firewall04","13:59 last event","14:00 now"]
+    ]
+  },
+  "SPX-SIEM_LOGS-019": {
+    "fingerprint": "3a167fa03d9320d3f04c0043469b428fbf20f88453e6d9ba86273bf953c29eee",
+    "title": "APP-07 · ops events",
+    "rows": [
+      ["192.0.2.26","12:59:20 · 4625"],
+      ["198.51.100.4","13:00:00–06 · 4625 × 3","13:00:15 · 4624"]
+    ]
+  },
+  "SPX-IDENTITY_-005": {
+    "fingerprint": "2469fc56a912836770699f1e69a4aae2cc8041c4c35575033c099e78b035f865",
+    "title": "Token and request",
+    "rows": [
+      ["Granted","Order records","Read"],
+      ["Requested","Order record","Delete"]
+    ]
+  },
+  "SPX-IDENTITY_-007": {
+    "fingerprint": "5d083d0af23af1a76127db6677918c2a5d73e6b3512788755e0cd001bd0e8e65",
+    "title": "Service account",
+    "rows": [
+      ["Required","Write one log stream"],
+      ["Current","Permanent tenant-wide access"]
+    ]
+  },
+  "SPX-IDENTITY_-014": {
+    "fingerprint": "4bba2ae7b4f5f19300f0b210c3d4d969afc484892f471e188238398590492158",
+    "title": "Report permissions",
+    "rows": [
+      ["Workload","Read reports"],
+      ["Granted","Role includes deletion"]
+    ]
+  },
+  "SPX-WIRELESS_-001": {
+    "fingerprint": "0b8035184ee19fd31d72406551bcaea63b307737e1f658aca8d27a98a0f5749e",
+    "title": "Shared access point",
+    "rows": [
+      ["Guest devices","Guest network","Shared AP"],
+      ["Staff laptops","Employee network","Shared AP"]
+    ]
+  },
+  "SPX-WIRELESS_-004": {
+    "fingerprint": "6fb9b1149438589078d911658f72ac820734339388794b37bd35fd36bf969cb6",
+    "title": "Wireless compatibility",
+    "rows": [
+      ["AP","Compatibility SSID","WPA2 without PMF"],
+      ["Device inventory","All approved clients","WPA3 and PMF capable"]
+    ]
+  },
+  "SPX-WIRELESS_-007": {
+    "fingerprint": "cf47f9330606c8ef373eb1f7e6a6ceaa51b27d98e6b3532dd8b164e0be5ede0a",
+    "title": "Wireless reachability",
+    "rows": [
+      ["Current","Wi-Fi users","IoT network"],
+      ["Constraint","Sensors","HR database prohibited"]
+    ]
+  },
+  "SPX-WIRELESS_-009": {
+    "fingerprint": "f30f387e043f54d703667800b502e21cc9f79f20b9e4abb993bedb162097e97a",
+    "title": "Device authentication",
+    "rows": [
+      ["Client","No approved certificate","RADIUS rejection"]
+    ]
+  },
+  "SPX-WIRELESS_-011": {
+    "fingerprint": "4730da02c2c241c5e602a19409eb2ce57d4878f58c5277e847611c6954fed62a",
+    "title": "Network paths",
+    "rows": [
+      ["Employees","Employee SSID","Shared gateway","Broad rule"],
+      ["Guests","Guest SSID","Same gateway","Same rule"]
+    ]
+  },
+  "SPX-PKI_CRYPT-001": {
+    "fingerprint": "520611f9cccdefc18c45461cd37a1aaa066dbfba74e613f2f3fee60b32e7e102",
+    "title": "Listener identity",
+    "rows": [
+      ["Connection","portal.example.test","Intended listener"],
+      ["Certificate","DNS SAN","api.example.test"]
+    ]
+  },
+  "SPX-PKI_CRYPT-002": {
+    "fingerprint": "096c12c9fe2c2305bef3946cebdead61efc619fca4e4947e9fe2a6424d5ba1c1",
+    "title": "Certificate inventory",
+    "rows": [
+      ["Server sends","One certificate","portal.example.test"],
+      ["Issuer field","Example Issuing CA 02"],
+      ["Client trusts","Example Root CA"]
+    ]
+  },
+  "SPX-PKI_CRYPT-003": {
+    "fingerprint": "19f675f975d8d660c5ac69c54d8aa023f664406d50764d279c04b9ca89c1d6a1",
+    "title": "Certificate dates · UTC",
+    "rows": [
+      ["Validity","11 Aug 2026 00:00","10 Nov 2026 00:00"],
+      ["Client clock","10 Nov 2026 00:14"]
+    ]
+  },
+  "SPX-PKI_CRYPT-004": {
+    "fingerprint": "817e6a509001f00f489579e29437432dcb0e58c6e78ee4e3e8ba3d0ad8478076",
+    "title": "Enrollment trust",
+    "rows": [
+      ["Server chain","Enrollment leaf","Example Issuing CA"],
+      ["Tablet profile","Public roots only"],
+      ["Corporate root","Fingerprint verified by PKI team"]
+    ]
+  },
+  "SPX-PKI_CRYPT-005": {
+    "fingerprint": "28cc3aab6b045b5252c273680d53a944e21cd0dc5b725c969ef7512f84a3d6a5",
+    "title": "Status records",
+    "rows": [
+      ["Peer certificate","Serial 0x491C"],
+      ["Signed response","Serial 0x491C","Revoked"],
+      ["Response checks","Signature and freshness valid"]
+    ]
+  },
+  "SPX-PKI_CRYPT-006": {
+    "fingerprint": "86df527d6bcad23e2d91f0672af377dd388c830b7e8a802d9f3add0c648b658a",
+    "title": "Revocation sources",
+    "rows": [
+      ["Live responder","Request","Timeout"],
+      ["Local cache","Past nextUpdate"],
+      ["Fallback","Unavailable"]
+    ]
+  },
+  "SPX-PKI_CRYPT-008": {
+    "fingerprint": "10510aff4537f6dcc0d437521f41cabe11de8595ae11ee00bb2aeea3193d0286",
+    "title": "Repository history",
+    "rows": [
+      ["Publication","Signing key included","Repository cloned","File removed"]
+    ]
+  },
+  "SPX-PKI_CRYPT-009": {
+    "fingerprint": "6d92a28015f52dc18a52113bce97212cb160843cf8a455c38f8e76e2ac7e994d",
+    "title": "Backup key storage",
+    "rows": [
+      ["Worker configuration","Readable wrapping key","Protects backup keys"]
+    ]
+  },
+  "SPX-PKI_CRYPT-010": {
+    "fingerprint": "e4ac6a07749576ce4ed433255522de14ee36c3f8f5357b255b3a9b9b5f637f16",
+    "title": "VPN identity inputs",
+    "rows": [
+      ["Certificate","Organizational issuer","Valid client certificate"],
+      ["Account","Typed username","Access granted"]
+    ]
+  },
+  "SPX-PKI_CRYPT-012": {
+    "fingerprint": "f62d6e269c1d8bd55fd817b7c5e419945b3dd9565f55e72b7e8f740719132faa",
+    "title": "Service identities",
+    "rows": [
+      ["Expected","Client","Intended service"],
+      ["Received","Routing error","Other service certificate"],
+      ["Issuer","Same CA for both services"]
+    ]
+  },
+  "SPX-PKI_CRYPT-014": {
+    "fingerprint": "5f0a513f5293c04283c399eff378aada73cf64bc5d2cfc53f3dee03d81fd9a77",
+    "title": "Certificate usage",
+    "rows": [
+      ["Device presents","TLS Web Server Authentication"],
+      ["Gateway requires","TLS Web Client Authentication"]
+    ]
+  },
+  "SPX-VULN_TRIA-001": {
+    "fingerprint": "289c2454280be3dc198349f5c49b0b998473e85da5d8737ccf651a9f19e65d64",
+    "title": "Asset comparison",
+    "rows": [
+      ["Lab host","Score 9.8","Switch powered off"],
+      ["SSO","Score 8.1","Internet-facing"]
+    ]
+  },
+  "SPX-VULN_TRIA-007": {
+    "fingerprint": "aecc68bbaef68a1b68226a4e37de452a1b3e8ac89121b7cb58ee67d626596c69",
+    "title": "Service comparison",
+    "rows": [
+      ["Life-safety service","Score 7.5","Public access"],
+      ["Demo VM","Score 9.0","Offline"]
+    ]
+  },
+  "SPX-CLOUD_SEC-004": {
+    "fingerprint": "8dd81fc12cb12490d690999c29d08eff59e566a95b0c4bea5048b5b9c1117a2c",
+    "title": "Management boundary",
+    "rows": [
+      ["Required","Admin VPN","SSH","Cloud VM"],
+      ["Configured","0.0.0.0/0","SSH","Cloud VM"]
+    ]
+  },
+  "SPX-CLOUD_SEC-005": {
+    "fingerprint": "e5d969d9cac6e401c02d2039d982b776d458b094654d439293ea1c8122777436",
+    "title": "Configuration access",
+    "rows": [
+      ["Function reads","One configuration value"],
+      ["Function can access","All account secrets"]
+    ]
+  },
+  "SPX-CLOUD_SEC-006": {
+    "fingerprint": "b210c346df6b228341d671c109480f8f230194fd840d90a2a49a7b7475099c98",
+    "title": "Audit delivery",
+    "rows": [
+      ["Source","Application events","Forwarding disabled"],
+      ["Destination","SIEM","No application events"]
+    ]
+  },
+  "SPX-CLOUD_SEC-007": {
+    "fingerprint": "7ec2f2dd99236c715276b156c0740af8f50f92e1aa7787f68e0e60a122aed03d",
+    "title": "CDN cache entries",
+    "rows": [
+      ["Customer A","Authenticated request","Shared cache key"],
+      ["Customer B","Authenticated request","Same cache key"]
+    ]
+  },
+  "SPX-CLOUD_SEC-008": {
+    "fingerprint": "d896e0a30d69b5e1df6d5e830f87245e64befab8391730fcc79cab66242f2a85",
+    "title": "Cloud layers",
+    "rows": [
+      ["Provider","Hypervisor"],
+      ["Tenant","Workload","Default credentials"]
+    ]
+  },
+  "SPX-CLOUD_SEC-010": {
+    "fingerprint": "14fbf28dea8574b957fced336ce5631569160c18251368f16b3a318e9663f53f",
+    "title": "Regional deployment",
+    "rows": [
+      ["Primary","Primary database","One availability zone"],
+      ["Replica","Database replica","Same availability zone"],
+      ["Footprint","Two regions in use"]
+    ]
+  },
+  "SPX-CLOUD_SEC-011": {
+    "fingerprint": "7aa8888e82a7e6f3b1c0a7acc6f123c552dc65abb67ee582fe5e8133594d5b07",
+    "title": "Build output",
+    "rows": [
+      ["Deployment","Pipeline","Logged token","Build output"]
+    ]
+  },
+  "SPX-CLOUD_SEC-013": {
+    "fingerprint": "68779e0dda516567093228c8728aa42412fbf408e277adb445a72728044e1d24",
+    "title": "Consent request",
+    "rows": [
+      ["Business need","Read a report"],
+      ["Requested","All mailboxes","Read and write"]
+    ]
+  },
+  "SPX-IDENTITY_-015": {
+    "fingerprint": "f9235d9e9d2d51321d852f6d1ab72c46b8764a8e4b2bb95e2350953fd83e7685",
+    "title": "Vendor account status",
+    "rows": [
+      ["Directory","Account disabled"],
+      ["Authorization service","Refresh grant","Still accepted"]
+    ]
+  },
+  "SPX-IDENTITY_-016": {
+    "fingerprint": "4ef7705efa340e053bf0cf69a3d14d6d5101fd2b7c2ee2abb1a532747f396b04",
+    "title": "Nested membership",
+    "rows": [
+      ["Membership","Users","Read-only group","Write-privileged group"]
+    ]
+  },
+  "SPX-IDENTITY_-017": {
+    "fingerprint": "75f4fbd4423cc43d5b5521a7ab59f167f807f7b61169d23e951f4d3d40757461",
+    "title": "Federation keys",
+    "rows": [
+      ["Provider","New signing key","Assertion"],
+      ["Application","Cached metadata","Previous key"]
+    ]
+  },
+  "SPX-IDENTITY_-018": {
+    "fingerprint": "c30d67c052e6651ca256ab41311ceffc2fe9cb8d41b29e76d9ad0f702b6f72bc",
+    "title": "Assertion checks",
+    "rows": [
+      ["Replay","Previous assertion","Different audience"],
+      ["Time","Outside permitted window"]
+    ]
+  },
+  "SPX-IDENTITY_-021": {
+    "fingerprint": "9412226b9349fd6734a018ec29eb4e256b0ba0faa838b81129cdd30da8048e2b",
+    "title": "Federated access",
+    "rows": [
+      ["Assignment","Employee","Unrelated group","Cloud role"]
+    ]
+  },
+  "SPX-WIRELESS_-013": {
+    "fingerprint": "4f4a28309b3ce5d54a3c9132b183df74ed1b45ace615779641721996cf328794",
+    "title": "Server authentication",
+    "rows": [
+      ["Presented","RADIUS server","Server certificate"],
+      ["Client","Unknown certificate"]
+    ]
+  },
+  "SPX-WIRELESS_-014": {
+    "fingerprint": "f7910007d860fd87a1e5ed8c53a62150e4361de1aff2c65c95a8322846cca7be",
+    "title": "Guest connectivity",
+    "rows": [
+      ["Actual","Guest device","Access point","Internal printer VLAN"]
+    ]
+  },
+  "SPX-WIRELESS_-015": {
+    "fingerprint": "164d360a6cfde170a5b8c76aae6d3e518f5e4e0931a7d6012efd8a5529f857e6",
+    "title": "Controller observations",
+    "rows": [
+      ["Office","Corporate SSID"],
+      ["Adjacent building","Same SSID","Unknown AP"]
+    ]
+  },
+  "SPX-PKI_CRYPT-015": {
+    "fingerprint": "ba6c61f5aa3640d0a3a993597a5e37f080558e6046ceb33c5fe87087f534a5f0",
+    "title": "Environment boundaries",
+    "rows": [
+      ["Staging","Staging administrators","HTTPS testing"],
+      ["Production","Production endpoint","Separate identity required"]
+    ]
+  },
+  "SPX-PKI_CRYPT-016": {
+    "fingerprint": "d038c400de80ca341bc8eba3ef9794fc168997001848c0115b5d9a7445bbbbe1",
+    "title": "Enrollment record",
+    "rows": [
+      ["Applicant","Key possession verified","Certificate issued"],
+      ["DNS name","Owned by another team"]
+    ]
+  },
+  "SPX-PKI_CRYPT-018": {
+    "fingerprint": "d512a76fc80f1107af7e247a421de79217addc46f87a5d70cef7f3857db4cf0e",
+    "title": "Listener negotiation",
+    "rows": [
+      ["Managed client","Approved suite","Accepted"],
+      ["Older client","Deprecated suite","Accepted"]
+    ]
+  },
+  "SPX-PKI_CRYPT-020": {
+    "fingerprint": "5be1d4b55587854904558984cef02a8657b9c261b3aaa960be3df7f63f6391aa",
+    "title": "Status policy",
+    "rows": [
+      ["Online","OCSP endpoint unavailable","No fresh response"],
+      ["Offline","Current issuer CRL","Approved source"]
+    ]
+  },
+  "SPX-PKI_CRYPT-021": {
+    "fingerprint": "8e784e1b55f3627bc78363e5ec3c8a68e949e089e76aac5e48a85fb969803ceb",
+    "title": "Retained backups",
+    "rows": [
+      ["Previous quarter","Older backup","Previous key"],
+      ["Current quarter","Current backup","Rotated key"]
+    ]
+  },
+  "SPX-CLOUD_SEC-015": {
+    "fingerprint": "9c645e5d2afed19eb6df1656a9e0c0c11e007c46e72ed48d17e4114480b06d10",
+    "title": "Worker lifecycle",
+    "rows": [
+      ["Compute","Build starts","Build ends"],
+      ["Credential","Issued","No expiration"]
+    ]
+  },
+  "SPX-CLOUD_SEC-016": {
+    "fingerprint": "a06f094deb22da35a3bd703d061499219b8e0f05f7c4a718800a74128632d992",
+    "title": "Invocation boundary",
+    "rows": [
+      ["Workload","Internal payroll data"],
+      ["Current callers","Unrestricted invocation"]
+    ]
+  },
+  "SPX-CLOUD_SEC-017": {
+    "fingerprint": "c3c11314d58e060b955894a0ec7cef0c71c41784d9333527901cab1cacfc2ef3",
+    "title": "Snapshot distribution",
+    "rows": [
+      ["Source","Customer secrets","Unencrypted snapshot"],
+      ["Sharing","Snapshot","Other organizations"]
+    ]
+  },
+  "SPX-CLOUD_SEC-018": {
+    "fingerprint": "a47e34266fae78505a4074a82256a185d795b2d8181c05baf83bf1660cfea7cb",
+    "title": "Applicable policies",
+    "rows": [
+      ["Identity policy","Bucket operations","Allow"],
+      ["Second policy","Object deletion","Deny"],
+      ["Request","Delete object"]
+    ]
+  },
+  "SPX-CLOUD_SEC-022": {
+    "fingerprint": "6f4b4789e33a1f0cd28bc79ea32c9f1d8240543a4955881a11afdeac2d07e92d",
+    "title": "Credential path",
+    "rows": [
+      ["Observed","Production workload","Unintended proxy","Metadata service"]
+    ]
+  },
+  "SEC-PBQ-002": {
+    "fingerprint": "d54ecdc78d7e866d2613e7a80dcae9d81f16f32cf2c3db6afc4a2a2faa163a8e",
+    "title": "TLS service inventory",
+    "rows": [
+      ["Inventory","inventory.branch.example","inventory-old.branch.example"],
+      ["Scheduling","Leaf only","Branch Issuing CA named"],
+      ["Admin gateway","Complete chain","OCSP revoked"]
+    ]
+  },
+  "SEC-PBQ-007": {
+    "fingerprint": "1dff768fcecf60e74d23923dd8189b0d7bd5106d59cde030f87e4aa97aa72ded",
+    "title": "Permitted service relationships",
+    "rows": [
+      ["Public","Clients","Reverse proxy"],
+      ["Backend","Reverse proxy","Application","Database"],
+      ["Administrators","Admin subnet","All three servers"]
+    ]
+  },
+  "SEC-PBQ-011": {
+    "fingerprint": "be1c9d0322d544ab41cef3758d354c4f1aaf153cafa15d308d923d1b6b28d29c",
+    "title": "Warehouse access requirements",
+    "rows": [
+      ["Office","Workstation","Controller access prohibited"],
+      ["Management","Approved jump host","Controller service"],
+      ["Monitoring","Observation only","No probes"]
+    ]
+  },
+  "SEC-PBQ-012": {
+    "fingerprint": "8c964b74f25c780e1eb21f5b8d9c6ded5ba1463f5aebf6ec5ce78c6477c3669e",
+    "title": "Wireless design brief",
+    "rows": [
+      ["staff-wifi","Managed devices","Issued certificates"],
+      ["guest-wifi","Visitors","Internet only"],
+      ["Management","Network devices","Separate management VLAN"]
+    ]
+  },
+  "SEC-PBQ-016": {
+    "fingerprint": "da502fa4ca9f478a87bd3b705866029302572846295bdbce4b3c085561d80a5f",
+    "title": "Source records · original clocks",
+    "rows": [
+      ["Proxy L1","09:00 −04:00","FIELD-17"],
+      ["Identity L2–L3","13:02–13:03 UTC","mlee"],
+      ["EDR L4","09:05 −04:00","FIELD-17"],
+      ["Proxy L5","13:06 UTC","FIELD-17"]
+    ]
+  },
+  "SEC-PBQ-018": {
+    "fingerprint": "bc04af759c277fe1d0c120cfa8a1adb82712a1a9f231c01816f2368d9af68f9c",
+    "title": "Evidence copies · SHA-256 prefixes",
+    "rows": [
+      ["Original","IMG-01","a1a1a1a1…"],
+      ["Analysis","COPY-A","a1a1a1a1…"],
+      ["Transfer","COPY-B","b1a1a1a1…"]
+    ]
+  },
+  "SEC-PBQ-025": {
+    "fingerprint": "ff0f25d614180ddd8451b21ccab08bd054b9a3f5a88020fda7355234283478f3",
+    "title": "Employee counts · 200 per exercise",
+    "scale": 70,
+    "rows": [
+      ["Clicked","40 baseline","20 current"],
+      ["Reported","50 baseline","70 current"],
+      ["Reported first","40 baseline","60 current"]
+    ]
+  },
+  "SEC2-PBQ-001": {
+    "fingerprint": "94d9b3bbcecae977359780129a6a8ce2a554170b93b8f578997a8f1c4a10beb0",
+    "title": "Canary window · UTC",
+    "rows": [
+      ["Clock","22:00 start","22:20 current","22:30 end"],
+      ["Tested backout","7 minutes"],
+      ["Canary scope","5% of users"]
+    ]
+  },
+  "SEC2-PBQ-002": {
+    "fingerprint": "90afed96738ba5da13874e0142e01847db45b07969d2c680266fa8d97816ecc1",
+    "title": "Separate delivery channels",
+    "rows": [
+      ["Software","Removable media","Isolated network"],
+      ["Verification key","Trusted process","Receiving team"]
+    ]
+  },
+  "SEC2-PBQ-003": {
+    "fingerprint": "993c14835c957ecac8592834fb0a21dbd08202bcfc972363139ae8cb12727a85",
+    "title": "Switch inventory",
+    "rows": [
+      ["Port 1","Gateway","192.0.2.1"],
+      ["Port 7","Larch","192.0.2.35"],
+      ["Port 12","Unapproved device","192.0.2.66"]
+    ]
+  },
+  "SEC2-PBQ-005": {
+    "fingerprint": "53ef22c514be8a80c6da2a4eced7d768f51a0bc1e3c1a8dd26ee75dc3659fc3c",
+    "title": "Observed process relationships",
+    "rows": [
+      ["J1","Scheduler","Signed interpreter","Inventory query"],
+      ["J2","Document viewer","Signed interpreter","In-memory script"],
+      ["UserUpdate","Sign-in","Same J2 script"]
+    ]
+  },
+  "SEC2-PBQ-006": {
+    "fingerprint": "19b92ad931fa02327b09a5d069466a29325bd51800f73f31d2afd4a1427dad9a",
+    "title": "Registry references",
+    "rows": [
+      ["Yesterday","converter:release","DIG-A","Report R-1"],
+      ["Today","converter:release","DIG-B","Report R-2"]
+    ]
+  },
+  "SEC2-PBQ-007": {
+    "fingerprint": "20b2f328a2bc9129b2a9373df398a55e2126ac7c1522e8ba4769b9a514805be1",
+    "title": "Application segments",
+    "rows": [
+      ["A","Client","TLS · S1","Edge broker"],
+      ["B","Edge broker","Plain HTTP","Application"],
+      ["C","Application","TLS","Database"],
+      ["S2","Inside broker","After decryption"]
+    ]
+  },
+  "SEC2-PBQ-009": {
+    "fingerprint": "7259c15aa954523aea8d58cb2a179d2cf187323d1dc2b6b1106fa023bdb1db91",
+    "title": "Backup key references",
+    "rows": [
+      ["B1–B90","Object keys","KEK-OLD"],
+      ["B91–B95","Object keys","KEK-NEW"]
+    ]
+  },
+  "SEC2-PBQ-010": {
+    "fingerprint": "59492349abd1c035c111daf26ae59f5baeb6634da7a0b3fe0ad073911755631d",
+    "title": "Site dependencies",
+    "rows": [
+      ["Site A","Internal DNS + identity provider"],
+      ["Site B","Two app nodes + database copy"],
+      ["Both sites","Regional utility + flood zone"]
+    ]
+  },
+  "SEC2-PBQ-013": {
+    "fingerprint": "4ca800d5c50fdd86e28871bea8847609c73c48dca55a0509d409646cb337a993",
+    "title": "Assertion requirements",
+    "rows": [
+      ["Issuer","id.example/idp"],
+      ["Audience","archive.example/sp"],
+      ["Clock","10:00:00 UTC"],
+      ["Replay cache","A-104"]
+    ]
+  },
+  "SEC2-PBQ-014": {
+    "fingerprint": "0420cdfad87b0a9d30b90436b767863f170f05962f2b1f73df762ce345fe0269",
+    "title": "Group inclusion · selected paths",
+    "rows": [
+      ["Maya","Analysts","ReportReaders"],
+      ["Maya","LegacyTools","ReportEditors","ReportReaders"],
+      ["Noah","ReportEditors","ReportReaders"],
+      ["Leah","ReleaseOps","KeyAdmins"]
+    ]
+  },
+  "SEC2-PBQ-016": {
+    "fingerprint": "973b1ab2d0337436481106593b9844fd58c7e91d194ce2be8d055f8a9f7de186",
+    "title": "Alert counts by threshold · 200 events",
+    "scale": 60,
+    "rows": [
+      ["60","18 malicious","60 benign"],
+      ["70","15 malicious","30 benign"],
+      ["80","12 malicious","12 benign"]
+    ]
+  },
+  "SEC2-PBQ-017": {
+    "fingerprint": "9eacf92ef3bc5dbf7310cbfdeb97afdb21c5d79df027a0ed43c26372abfbec51",
+    "title": "Credential lifetimes",
+    "rows": [
+      ["Current time","09:00"],
+      ["Workers","T90","Expires 09:15"],
+      ["Unauthorized client","T91","Expires 09:18"],
+      ["Deployment","Up to 2 minutes"]
+    ]
+  },
+  "SEC2-PBQ-018": {
+    "fingerprint": "dbe33d5c5b941650c9f73494a9f997047cb280cb404cffc55529098d41e2052f",
+    "title": "Clock measurements · uncorrected",
+    "rows": [
+      ["A","+90 seconds","±10 seconds"],
+      ["B","−30 seconds","±10 seconds"],
+      ["C","0 seconds","±1 second"]
+    ]
+  },
+  "SEC2-PBQ-019": {
+    "fingerprint": "59183697873bfe5680682a9ac88961e49025666bd2948e3c6cf0ac0a977407b1",
+    "title": "Requested transfers",
+    "rows": [
+      ["F1","Work notes","Work mail"],
+      ["F2","Work record","Personal messenger"],
+      ["F3","Personal browser","Work notes"],
+      ["F4","Work document","Personal cloud backup"]
+    ]
+  },
+  "SEC2-PBQ-020": {
+    "fingerprint": "f388b83fe4875d954e4350a9d75ff1192ec910bd819e8e1f1f6030bc66f6b790",
+    "title": "Inventory history",
+    "rows": [
+      ["14:00","A-91","192.0.2.91","Version 7"],
+      ["14:36","A-91","192.0.2.92","Version 8"],
+      ["14:36","B-42","192.0.2.91","Version 3"]
+    ]
+  }
+}

@@ -5,11 +5,7 @@ const paths = {
   'SEC-Q143': ['09:40 copy', '10:00 outage', '10:45 online'],
   'SEC-Q144': ['13:00 outage', '13:25 servers', '13:45 app', '14:10 sales'],
   'SEC-PBQ-010': ['13:56 copy', '14:00 outage', '14:22 online'],
-  'SEC-PBQ-007': ['Reverse proxy', 'Application', 'Database'],
-  'SEC2-PBQ-007': ['Client', 'Edge broker', 'Application', 'Database'],
   'SEC2-PBQ-011': ['Control site', 'One-way link', 'Enterprise'],
-  'SEC2-PBQ-014': ['LegacyTools', 'ReportEditors', 'ReportReaders'],
-  'SEC2-PBQ-009': ['Backup object', 'Data key', 'Wrapping key'],
   'SEC2-Q144': ['Sunday F', 'Monday D1', 'Tuesday D2', 'Wednesday D3'],
   'SEC2-Q236': ['08:00 alpha', '09:35 event', '10:00 beta', '12:00 end'],
   'SEC-Q022': ['02:00 offline', '02:10 payroll', '02:20 online', '02:30 close'],
@@ -35,7 +31,24 @@ function Symbol({ label, time }) {
   return <><rect x="-15" y="-12" width="30" height="24" rx="3"/><path d="M-15 0H15M-9-6H-6M-9 6H-6"/></>;
 }
 
+function EvidenceDiagram({ diagram: { title, rows, scale } }) {
+  return <Magnify title={title}>
+    <dl className="evidence-diagram">
+      {rows.map(([name, ...steps], row) => <div key={row}>
+        <dt>{name}</dt>
+        <dd><ol className={scale ? 'measures' : 'flow'}>
+          {steps.map((step, index) => <li key={index}>
+            {step}
+            {scale && <span aria-hidden="true"><i style={{ width: (100 * parseFloat(step.replaceAll(',', '')) / scale) + '%' }} /></span>}
+          </li>)}
+        </ol></dd>
+      </div>)}
+    </dl>
+  </Magnify>;
+}
+
 export function Exhibit({ item }) {
+  if (item.diagram) return <EvidenceDiagram diagram={item.diagram} />;
   const visual = item.stimulus?.visual;
   const labels = visual?.labels || paths[item.id];
   if (!labels) return null;
