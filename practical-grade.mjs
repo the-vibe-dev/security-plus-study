@@ -69,7 +69,7 @@ export function sanitizeResponse(item, response) {
     case 'numeric': {
       if (typeof response !== 'string' && typeof response !== 'number') fail('Enter a finite number.');
       const text = String(response).trim();
-      if (text.length > 40 || !/^\$?\s*-?(?:\d+(?:,\d{3})*|\d+)(?:\.\d+)?$/.test(text)) fail('Enter a finite number.');
+      if (text.length > 40 || !/^\$?\s*-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)$/.test(text)) fail('Enter a finite number.');
       const value = Number(text.replace(/[$,\s]/g, ''));
       if (!Number.isFinite(value) || (ui.min !== undefined && value < ui.min) || (ui.max !== undefined && value > ui.max)) fail('Number is outside the allowed range.');
       return value;
@@ -129,8 +129,35 @@ function orderScore(response, expected, points) {
   return Math.round(points * response.filter((id, index) => id === expected[index]).length / expected.length * 100) / 100;
 }
 function exactRule(rule, wanted) {
-  return rule.action === 'allow' && rule.protocol === wanted.proto && rule.destination_port === wanted.port && sameCidr(rule.source_cidr, wanted.src) && sameCidr(rule.destination_cidr, wanted.dst);
+  return rule.action === (wanted.action || 'allow') && rule.protocol === wanted.proto && rule.destination_port === wanted.port && sameCidr(rule.source_cidr, wanted.src) && sameCidr(rule.destination_cidr, wanted.dst);
 }
+// CIDRs partition the address space into intervals. Within each source/destination
+// pair the decision is constant, so checking one point proves policy equivalence.
+function minimalPolicy(response, desired) {
+  const compile = r => ({ src: parseCidr(r.source_cidr ?? r.src), dst: parseCidr(r.destination_cidr ?? r.dst),
+    service: [r.protocol ?? r.proto, r.destination_port ?? r.port].join('/'), action: r.action });
+  const rules = [...response].sort((a, b) => a.priority - b.priority).map(compile);
+  const target = desired.map(compile);
+  const all = [...rules, ...target];
+  const cuts = field => new Set(all.flatMap(r => {
+    const { network, prefix } = r[field];
+    return [network, network + 2 ** (32 - prefix)].filter(n => n < 2 ** 32);
+  }));
+  const sources = cuts('src'), destinations = cuts('dst');
+  const essential = new Set();
+  for (const service of new Set(all.map(rule => rule.service))) {
+    for (const src of sources) for (const dst of destinations) {
+      const matches = r => r.service === service && (src & r.src.mask) === r.src.network && (dst & r.dst.mask) === r.dst.network;
+      const [first, next] = rules.filter(matches);
+      const decision = first?.action ?? 'deny';
+      if (decision !== (target.find(matches)?.action ?? 'deny')) return false;
+      if (decision !== (next?.action ?? 'deny')) essential.add(first);
+    }
+  }
+  return essential.size === rules.length && rules.length <= desired.length;
+}
+
+
 export function gradePractical(item, key, rawResponse) {
   const response = rawResponse === null || rawResponse === undefined ? null : sanitizeResponse(item, rawResponse);
   const type = item.interaction.type;
@@ -161,7 +188,12 @@ export function gradePractical(item, key, rawResponse) {
       const total = allowed.length + denied.length;
       const passing = allowed.filter((flow) => firewallDecision(response, flow)).length + denied.filter((flow) => !firewallDecision(response, flow)).length;
       earned = total ? Math.round(points * passing / total * 100) / 100 : 0;
-      const exact = response.length === wanted.solution_rules.length && wanted.solution_rules.every((rule) => response.some((candidate) => exactRule(candidate, rule)));
+      if (item.interaction.policy_version === 2) {
+        const permits = allowed.filter(flow => firewallDecision(response, flow)).length;
+        earned = permits ? Math.round(points * 50 * (permits / allowed.length + (passing - permits) / denied.length)) / 100 : 0;
+      }
+      const exact = item.interaction.policy_version === 2 ? minimalPolicy(response, wanted.solution_rules)
+        : response.length === wanted.solution_rules.length && wanted.solution_rules.every((rule) => response.some((candidate) => exactRule(candidate, rule)));
       if (!exact) earned = Math.min(earned, Math.round(points * 0.8 * 100) / 100);
       detail = { allowedPassed: allowed.filter((flow) => firewallDecision(response, flow)).length, allowedTotal: allowed.length, deniedPassed: denied.filter((flow) => !firewallDecision(response, flow)).length, deniedTotal: denied.length, minimalScope: exact };
       break;
@@ -187,6 +219,7 @@ export function simulateCli(item, key, command) {
 
 export function publicPracticalItem(item) {
   const copy = { ...item, interaction: { ...item.interaction } };
+  delete copy.recognition;
   if (copy.interaction.type === 'simulated_cli') delete copy.interaction.output_preview_after_submission;
   return copy;
 }

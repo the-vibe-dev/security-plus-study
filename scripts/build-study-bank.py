@@ -54,10 +54,10 @@ for number in range(1,11):
 assert len(used)==900
 manifest=json.loads((ROOT/'PACKAGE_MANIFEST.json').read_text())
 manifest.update(
-    date='2026-11-10', release_version='1.2.0', content_revision='sy701-study-2026-11-10-r3',
+    date='2026-12-12', release_version='1.3.0', content_revision='sy701-study-2026-12-12-r4',
     new_by_domain={str(d):sum(q['domain_id']==d for q in items) for d in range(1,6)},
     new_by_ui=dict(collections.Counter(q['interaction']['type'] for q in items)),
     knowledge_by_ui=dict(collections.Counter(q['interaction']['type'] for q in public)),
 )
 write_json('PACKAGE_MANIFEST.json',manifest)
-print('Study bank v1.2.0: 857 knowledge questions, 639 interactive items, 50 PBQs; 10 fixed exam manifests.')
+print('Study bank v1.3.0: 857 knowledge questions, 639 interactive items, 50 PBQs; 10 fixed exam manifests.')

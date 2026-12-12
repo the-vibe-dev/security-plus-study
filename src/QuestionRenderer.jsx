@@ -1,3 +1,4 @@
+import { Exhibit, Capture } from './Exhibit.jsx';
 import { FlagContent } from './ContentReview.jsx';
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -20,7 +21,7 @@ export function expectedAnswerText(item, answer) {
       ? answer.solution_rules.map((rule) => `${rule.action.toUpperCase()} ${rule.proto.toUpperCase()}/${rule.port}  ${rule.src} → ${rule.dst}`).join('\n')
       : answer;
     case 'multi_select': {
-      const records = ui.options || [...(item.stimulus?.rows || []), ...(item.stimulus?.events || [])].map((row) => ({ id: row.id, text: `${row.id}: ${evidenceText(row)}` }));
+      const records = ui.options || [...(item.stimulus?.rows || []), ...(item.stimulus?.events || [])].map((row) => ({ id: row.id, text: row.info ? `Frame ${item.stimulus.rows.indexOf(row)+1} · ${row.info}` : `${row.id}: ${evidenceText(row)}` }));
       return Array.isArray(answer) ? answer.map((value) => choices(records, value)) : answer;
     }
     case 'ordering':
@@ -47,7 +48,7 @@ export function moveCard(cards, from, to) {
 
 const STIMULUS_LABELS = { prior_steps_complete: 'Already completed, in order', runbook: 'Runbook', safety_assumption: 'Safety assumption', assume_clocks_synchronized: 'Clocks synchronized', evidence_type: 'Evidence type', supported_syntax: 'Supported syntax', host: 'Lab scope', scenario: 'Scenario', capture_label: 'Capture', diagram_title: 'Diagram', instructions: 'Instructions', backup_age_minutes: 'Latest backup age (minutes)', rpo_minutes: 'RPO (minutes)', exam_style: 'Format', acronym: 'Acronym', example_domain: 'Example domain', source_segment: 'Source segment', context: 'Context', evidence: 'Evidence', application: 'Application', architecture: 'Architecture', server: 'Server', service: 'Service', boundary: 'Boundary', topology: 'Topology' };
 // Keys drawn elsewhere (tables, diagrams) or withheld during the attempt (formula hints are available in learning mode).
-const STIMULUS_HIDDEN = new Set(['rows', 'events', 'logs', 'packets', 'connections', 'scenario_md', 'exhibits', 'formula_reference', 'zones', 'anchors', 'legend']);
+const STIMULUS_HIDDEN = new Set(['visual', 'rows', 'events', 'logs', 'packets', 'connections', 'scenario_md', 'exhibits', 'formula_reference', 'zones', 'anchors', 'legend']);
 function stimulusLabel(key) { return STIMULUS_LABELS[key] || key.replaceAll('_', ' '); }
 function StimulusValue({ value }) {
   if (Array.isArray(value) && value.every((part) => typeof part === 'string')) return <ol className="evidence-list">{value.map((part, index) => <li key={index}>{part}</li>)}</ol>;
@@ -64,7 +65,7 @@ export function EvidencePanel({ stimulus, prompt = '', selection }) {
   return <section className="practical-evidence" aria-label="Scenario evidence">
     {stimulus.scenario_md && <div className="practical-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml>{stimulus.scenario_md}</ReactMarkdown></div>}
     {context.length > 0 && <div className="evidence-context">{context.map(([key, value]) => <div key={key} className={Array.isArray(value) || (typeof value === 'string' && value.length > 90) ? 'evidence-wide' : ''}><strong>{stimulusLabel(key)}</strong><StimulusValue value={value} /></div>)}</div>}
-    {Array.isArray(rows) && rows.length > 0 && <>
+    {stimulus.capture_label && rows?.[0]?.info ? <Capture rows={rows} selection={selection} /> : Array.isArray(rows) && rows.length > 0 && <>
       {selection && <p className="evidence-selection-instructions">{selection.instructions}</p>}
       <div className="evidence-scroll"><table className="evidence-table">
         <caption>Synthetic evidence records</caption>
@@ -110,7 +111,7 @@ function OrderedQuestion({ item, response, onChange, disabled }) {
   const order = Array.isArray(response) && response.length === records.length ? response : records.map((record) => record.id);
   const [dragged, setDragged] = useState(null);
   useEffect(() => setDragged(null), [item.id]);
-  return <div className="ordering-list" aria-label="Reorder the steps">{order.map((id, index) => { const record = byId.get(id); return <div className="ordering-card" key={id} draggable={!disabled} onDragStart={() => setDragged(index)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!disabled && dragged !== null) onChange(moveCard(order, dragged, index)); setDragged(null); }}><span className="order-number">{index + 1}</span><div><strong>{record.text || record.label || id}</strong>{record.local_time && <small>{record.local_time}</small>}</div><div className="order-controls"><button type="button" aria-label={`Move ${id} up`} disabled={disabled || index === 0} onClick={() => onChange(moveCard(order, index, index - 1))}>↑</button><button type="button" aria-label={`Move ${id} down`} disabled={disabled || index === order.length - 1} onClick={() => onChange(moveCard(order, index, index + 1))}>↓</button></div></div>; })}<button type="button" disabled={disabled} onClick={() => onChange([...order])}>Use this order</button><p className="practical-hint">Confirm the visible order or move cards with the arrow buttons. Timeline times may use different UTC offsets.</p></div>;
+  return <div className={ui.type === 'timeline' ? 'ordering-list event-track' : 'ordering-list'} aria-label="Reorder the steps">{order.map((id, index) => { const record = byId.get(id); return <div className="ordering-card" key={id} draggable={!disabled} onDragStart={() => setDragged(index)} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!disabled && dragged !== null) onChange(moveCard(order, dragged, index)); setDragged(null); }}><span className="order-number">{index + 1}</span><div><strong>{record.text || record.label || id}</strong>{record.local_time && <small>{record.local_time}</small>}</div><div className="order-controls"><button type="button" aria-label={`Move ${id} up`} disabled={disabled || index === 0} onClick={() => onChange(moveCard(order, index, index - 1))}>↑</button><button type="button" aria-label={`Move ${id} down`} disabled={disabled || index === order.length - 1} onClick={() => onChange(moveCard(order, index, index + 1))}>↓</button></div></div>; })}<button type="button" disabled={disabled} onClick={() => onChange([...order])}>Use this order</button><p className="practical-hint">Confirm the visible order or move cards with the arrow buttons. Timeline times may use different UTC offsets.</p></div>;
 }
 
 // Network diagram: trust zones, fixed anchors (Internet, user networks), device slots and typed links.
@@ -161,6 +162,7 @@ export function TopologyDiagram({ item, current, disabled, onAssign }) {
   const kinds = new Set(connections.map((edge) => edge.kind || 'traffic'));
   const letter = (slot) => slot.label.replace('Placement ', '');
   return <>
+    <button type="button" className="practical-inline-button" onClick={e => e.currentTarget.nextElementSibling.classList.toggle("expanded-map")}>Toggle diagram zoom</button>
     <div className="topology-canvas-wrap"><svg viewBox={`0 0 ${ui.canvas?.width || 100} ${ui.canvas?.height || 75}`} role="img" aria-label={`Network diagram: ${stimulus.diagram_title || 'place devices in network zones'}. ${ui.slots.length} placement slots.`}>
       <defs>
         <marker id={`arrow-${item.id}`} markerWidth="4" markerHeight="4" refX="3.2" refY="2" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L4 2 L0 4 Z" fill="currentColor" /></marker>
@@ -224,7 +226,7 @@ function CliQuestion({ item, response, onChange, disabled, onSimulate }) {
 }
 
 function FirewallQuestion({ item, response, onChange, disabled, onTestFlow }) {
-  const rules = Array.isArray(response) ? response : [];
+  const rules = Array.isArray(response) ? response : item.interaction.starter_rules || [];
   const [flow, setFlow] = useState({ src: '', dst: '', proto: 'tcp', port: 443 });
   const [flowResult, setFlowResult] = useState('');
   const max = item.interaction.max_user_rules || 5;
@@ -250,7 +252,7 @@ export function QuestionRenderer({ item, response, onChange, feedback, reviewCon
     instructions: min_selections === max_selections ? `Select ${min_selections} ${min_selections === 1 ? 'record' : 'records'}.` : `Select ${min_selections}–${max_selections} records.`,
     toggle: (id) => onChange(chosen.includes(id) ? chosen.filter((entry) => entry !== id) : [...chosen, id]),
   } : undefined;
-  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} /><EvidencePanel stimulus={item.stimulus} prompt={item.prompt} selection={selection} />
+  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} /><Exhibit item={item} /><EvidencePanel stimulus={item.stimulus} prompt={item.prompt} selection={selection} />
     {['single_select', 'multi_select'].includes(type) && !selection && <SelectQuestion item={item} response={response} onChange={onChange} disabled={disabled} />}
     {type === 'text_entry' && <label className="practical-entry"><span>Type the full expansion</span><input value={response || ''} disabled={disabled} maxLength={item.interaction.max_length || 200} placeholder={item.interaction.placeholder || 'Your answer'} onChange={(event) => onChange(event.target.value)} autoComplete="off" /></label>}
     {type === 'numeric' && <label className="practical-entry"><span>Calculate your answer {item.interaction.unit && `(${item.interaction.unit})`}</span><input value={response ?? ''} disabled={disabled} inputMode="decimal" placeholder="Enter a number" onChange={(event) => onChange(event.target.value)} /></label>}

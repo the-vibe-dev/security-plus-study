@@ -24,12 +24,12 @@ test('independent runbook steps are accepted in either order and no ordering ite
   assert.equal(gradePractical(onboarding, onboardingKey, ['s0', 's2', 's3', 's1', 's4', 's5']).correct, true);
   assert.equal(gradePractical(onboarding, onboardingKey, ['s4', 's0', 's1', 's2', 's3', 's5']).correct, false);
   assert.equal(gradePractical(item('SPX-IN_ORDER-001'), key('SPX-IN_ORDER-001'), ['s0', 's1', 's3', 's2', 's4', 's5', 's6']).correct, true);
-  for (const q of bundle.questions.filter((q) => q.interaction.type === 'ordering')) assert.notDeepEqual(q.interaction.cards.map((card) => card.id), key(q.id).answer, q.id);
+  for (const q of bundle.questions.filter((q) => q.interaction.type === 'ordering')) for (const order of key(q.id).valid_orders || [key(q.id).answer]) assert.notDeepEqual(q.interaction.cards.map(card => card.id), order, q.id);
   for (const q of bundle.questions.filter((q) => q.interaction.type === 'timeline')) assert.notDeepEqual(q.interaction.events.map((event) => event.id), key(q.id).answer, q.id);
 });
 
 test('acronym drills accept common SY0-701 expansion variants', () => {
-  for (const [id, answer] of [['SPX-ACRONYM_R-052', 'Mean time to recover'], ['SPX-ACRONYM_R-011', 'Key Management Service'], ['SPX-ACRONYM_R-013', 'Rivest, Shamir, and Adleman'], ['SPX-ACRONYM_R-030', 'Software-Defined Network']]) {
+  for (const [id, answer] of [['SPX-ACRONYM_R-052', 'Mean time to repair'], ['SPX-ACRONYM_R-011', 'Elliptic Curve Cryptography'], ['SPX-ACRONYM_R-013', 'Rivest, Shamir, and Adleman'], ['SPX-ACRONYM_R-030', 'Software-Defined Network']]) {
     assert.equal(gradePractical(item(id), key(id), answer).correct, true, id);
   }
   assert.equal(gradePractical(item('SPX-ACRONYM_R-011'), key('SPX-ACRONYM_R-011'), 'Key Management System').correct, false);
@@ -56,7 +56,7 @@ test('expansion questions use numeric port options and specific rationales', () 
 });
 
 test('reworded items match their keys', () => {
-  assert.match(item('SPX-WIRELESS_-004').stimulus.evidence, /WPA2 clients without protected management frames/);
+  assert.match(item('SPX-WIRELESS_-004').prompt, /WPA2 clients without protected management frames/);
   assert.match(item('SPX-SIEM_LOGS-022').prompt, /together confirm a successful SSH session/);
   assert.equal(key('SPX-CONTROLS_-014').answer, 'Memorandum of understanding');
   assert.ok(item('SPX-CONTROLS_-014').interaction.options.includes('Memorandum of understanding'));
@@ -108,5 +108,7 @@ test('SSH session evidence correlates host, process, account and timestamps', ()
   assert.notEqual(events[0].process, events[1].process);
   assert.ok(Date.parse(events[2].time) - Date.parse(events[1].time) <= 1000);
   assert.match(events[2].message, /sshd:session/);
-  assert.match(item('SPX-PACKET_AN-022').prompt, /ICMP destination-port-unreachable/);
+  const packet = item('SPX-PACKET_AN-022');
+  assert.doesNotMatch(packet.prompt, /ICMP|reset|unreachable/i);
+  assert.deepEqual(packet.stimulus.rows.filter(row => /RST|Type 3 Code 3/.test(row.info)).map(row => row.id), key(packet.id).answer);
 });

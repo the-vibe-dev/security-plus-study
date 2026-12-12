@@ -43,7 +43,7 @@ test('accepted acronym aliases and independent risk-estimation orders receive fu
   assert.equal(gradePractical(item('SPX-IN_ORDER-041'), key('SPX-IN_ORDER-041'), ['s4','s0','s3','s1','s2','s5']).correct, false);
 });
 test('scenarios distinguish permissions, EKU, issuer revocation and elapsed repair duration', () => {
-  assert.match(item('SPX-IDENTITY_-016').stimulus.evidence, /read-only.*member of a write-privileged/);
+  assert.match(item('SPX-IDENTITY_-016').prompt, /read-only.*member of a write-privileged/);
   assert.match(item('SPX-PKI_CRYPT-014').stimulus.evidence, /TLS Web Server Authentication[\s\S]*TLS Web Client Authentication/);
   assert.match(key('SPX-IDENTITY_-015').answer, /issuing authorization server/);
   for (const id of ['SPX-SIEM_LOGS-020','SPX-SIEM_LOGS-021']) {

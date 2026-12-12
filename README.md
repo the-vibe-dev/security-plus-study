@@ -2,7 +2,7 @@
 
 A free, local study workspace for Security+ SY0-701 practice. Work through questions, explore interactive scenarios, review explanations, and track progress. Built with React, Vite, and a small Node.js API as a community study resource and a working portfolio project.
 
-**First release — open for community review.** This is an unofficial, supplementary study aid. Questions, answer keys, explanations, and scores may contain errors or ambiguity. Check uncertain material against current exam objectives, official technical documentation, your licensed training, and your instructor. Practice results do not predict an exam pass. This project is not affiliated with or endorsed by CompTIA and contains no official exam questions or exam dumps.
+**Open for community review.** This is an unofficial, supplementary study aid. Questions, answer keys, explanations, and scores may contain errors or ambiguity. Check uncertain material against current exam objectives, official technical documentation, your licensed training, and your instructor. Practice results do not predict an exam pass. This project is not affiliated with or endorsed by CompTIA and contains no official exam questions or exam dumps.
 
 ## What's included
 
@@ -16,7 +16,9 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 
 Practice includes matching, ordering, ports and protocols, acronyms, architecture roles, firewall rules, log interpretation, and simulated CLI tasks. Every item appears once across the assessment catalog; retakes reuse those fixed items. Assessment domain counts describe the practice material and do not reproduce an official exam blueprint or scoring formula.
 
-CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only.
+CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only. Practice includes single-service policies, combined services, ordered exceptions and repairs to existing rules. A policy that permits none of the required traffic earns zero on these exercises.
+
+Network questions include illustrated service paths. Use **Enlarge** to inspect labels, or select a frame number in a simulated packet capture to inspect its details. Recovery timelines show the evidence used to evaluate downtime and data loss. The Acronyms trainer uses 52 typed prompts. Across the fixed assessments those same slots provide 26 recognition questions and 26 typed prompts. This mix is a study choice, not an official exam distribution.
 
 **Flashcards** offers 395 unique recall cards. Section filters include 43 port cards, 163 service-related cards, and 359 acronym-related cards; these sections overlap. Click a card (or press Enter/Space) to spin it to the answer, move Back/Next, and tag difficult cards for focused review.
 
@@ -200,7 +202,7 @@ Public review status checked November 14, 2026:
 See [content review and shared data](docs/content-review-status.md). The project is not currently sold by TideCore as a paid course or software subscription; existing MIT permissions remain unchanged.
 
 
-This first release has received model-assisted editorial review and automated grading, import, and interface checks. It has not been validated by a human instructor or by CompTIA. Review remains open: verify uncertain answers and report specific concerns through the content-review issue template.
+This study bank has received model-assisted editorial review and automated grading, import, and interface checks. It has not been validated by a human instructor or by CompTIA. Review remains open: verify uncertain answers and report specific concerns through the content-review issue template.
 
 Terminology is checked against the [published SY0-701 objectives](https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-701-exam-objectives-(6-0).pdf), with technical references included in the source packs. Acronyms can vary by context; some exercises explicitly accept both exam-list and technical wording.
 

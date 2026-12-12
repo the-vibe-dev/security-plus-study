@@ -33,7 +33,7 @@ test('all 1,546 public items match private keys and the server grader gives full
   assert.equal(counts.topology, 12);
   assert.equal(counts.timeline, 12);
   assert.equal(counts.numeric, 74);
-  assert.equal(counts.text_entry, 190);
+  assert.equal(counts.text_entry, 52);
   assert.equal(counts.legacy_pbq, 50);
 });
 
@@ -106,4 +106,38 @@ test('timeline answer order follows absolute UTC instants rather than visible lo
   }
   const utcOrder = [...item.interaction.events].sort((a, b) => instant(a.local_time) - instant(b.local_time)).map((event) => event.id);
   assert.deepEqual(key.answer, utcOrder);
+});
+
+test('decimal fractions survive validation and malformed entries fail', () => {
+  const q = byId.get('SPX-RISK_RECO-013');
+  for (const value of ['.25','0.25',' .250 ']) assert.ok(gradePractical(q, bundle.answerKeys[q.id], value).correct);
+  for (const value of ['.', '..25', '1,23', '1e2', '-.25']) assert.throws(() => sanitizeResponse(q, value));
+});
+
+test('firewall policies require positive access and honor ordered exceptions', () => {
+  const cases = bundle.questions.filter(q => q.interaction.type === 'firewall_rules');
+  assert.equal(cases.filter(q => q.interaction.starter_rules.length).length, 12);
+  for (const q of cases) {
+    const key = bundle.answerKeys[q.id];
+    const rules = fullResponse(q, key);
+    assert.equal(gradePractical(q, key, []).earned, 0);
+    assert.equal(gradePractical(q, key, rules.map(rule => ({ ...rule, action:'deny' }))).earned, 0);
+    if (rules[0].action === 'deny') {
+      const reversed = rules.map((rule, i) => ({ ...rule, priority: 10 - i }));
+      assert.equal(gradePractical(q, key, reversed).correct, false);
+      assert.equal(gradePractical(q, key, rules.slice(1)).correct, false);
+    }
+  }
+});
+
+test('every boundary and packet selection has visible, addressable evidence', () => {
+  const maps = bundle.questions.filter(q => q.topic === 'network_diagram' && q.interaction.type === 'single_select');
+  assert.equal(maps.length, 10);
+  for (const q of maps) assert.equal(q.stimulus.visual.labels.filter(x => x === '?').length, 1);
+  const packets = bundle.questions.filter(q => q.topic === 'packet_analysis');
+  assert.equal(packets.length, 40);
+  for (const q of packets) {
+    assert.ok(q.stimulus.rows.every(row => row.info && row.source && row.destination && row.bytes > 0));
+    for (const id of q.interaction.candidate_ids || []) assert.ok(q.stimulus.rows.some(row => row.id === id));
+  }
 });

@@ -63,7 +63,8 @@ test('all ten fixed exams and eight additional assessments save, resume and grad
         assert.equal(placed.has(id), false, `cross-assessment repeat ${id}`);
         placed.add(id);
         const item = itemById.get(id);
-        const response = canonicalResponse(item, bundle.answerKeys[id]);
+        const response = item.recognition ? bundle.answerKeys[id].answer[0] : canonicalResponse(item, bundle.answerKeys[id]);
+        if (item.recognition) assert.equal(started.items.find(q => q.id === id).interaction.type, 'single_select');
         await request(`/api/practical/attempts/${started.id}/answer`, 'PUT', { questionId: id, response });
       }
       const resumed = (await request(`/api/practical/attempts/${started.id}`)).attempt;

@@ -60,6 +60,18 @@ function rateLimit(key, max = 360) {
   if (count > max) error(429, 'Too many study submissions. Please try again shortly.');
   if (requestCounters.size > 1000) for (const [id, value] of requestCounters) if (value.minute < minute) requestCounters.delete(id);
 }
+// Resolve the same exam presentation for rendering, validation, resumption and grading.
+function assessmentContent(content, mode) {
+  if (mode !== 'exam') return content;
+  const answerKeys = { ...content.answerKeys };
+  const questions = content.questions.map(item => {
+    if (!item.recognition) return item;
+    const key = answerKeys[item.id];
+    answerKeys[item.id] = { ...key, grader: 'single_select', answer: key.answer[0] };
+    return { ...item, ...item.recognition, stimulus: {} };
+  });
+  return { ...content, questions, answerKeys };
+}
 function itemMap(content) { return new Map(content.questions.map((item) => [item.id, item])); }
 function examMap(content) { return new Map(content.exams.map((exam) => [exam.id, exam])); }
 function publicExam(exam, questionsById) {
@@ -222,7 +234,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       const old = readFileJson(path.join(dataDir, 'progress.json'), { answers: {}, pbqs: {} });
       const attempts = Object.values(state.attempts).filter((item) => item.owner === owner).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)));
       for (const attempt of attempts) {
-        if (attempt.status === 'in_progress' && attempt.deadlineAt && Date.now() >= Date.parse(attempt.deadlineAt)) maybeExpire(state, attempt, contentForAttempt(dataDir, content, attempt), dataDir);
+        if (attempt.status === 'in_progress' && attempt.deadlineAt && Date.now() >= Date.parse(attempt.deadlineAt)) maybeExpire(state, attempt, assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode), dataDir);
       }
       return send(res, 200, { version: content.version, counts: content.counts, exams: content.exams.map((exam) => publicExam(exam, itemMap(content))),
         categories: Object.fromEntries(Object.entries(content.drills.categories).map(([id, category]) => [id, { title: category.title, count: category.question_ids.length }])),
@@ -243,10 +255,11 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         if (!exam) error(404, 'Practice exam not found.');
         const existing = Object.values(state.attempts).find((attempt) => attempt.owner === owner && attempt.examId === exam.id && attempt.status === 'in_progress');
         if (existing && !input.newAttempt) {
-          const original = contentForAttempt(dataDir, content, existing);
+          const original = assessmentContent(contentForAttempt(dataDir, content, existing), existing.mode);
           maybeExpire(state, existing, original, dataDir);
           if (existing.status === 'in_progress') return send(res, 200, { attempt: safeAttempt(existing, original) });
         }
+        content = assessmentContent(content, mode);
         selected = exam.items.map((entry) => ({ item: itemMap(content).get(entry.id), role: entry.role }));
         title = exam.title; examId = exam.id; version = exam.version; limitMinutes = exam.duration_minutes;
       } else {
@@ -268,7 +281,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
     if (match) {
       const [, id, action] = match;
       const attempt = currentAttempt(state, id, owner);
-      content = contentForAttempt(dataDir, content, attempt);
+      content = assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode);
       maybeExpire(state, attempt, content, dataDir);
       if (!action && req.method === 'GET') return send(res, 200, { attempt: safeAttempt(attempt, content) });
       if (action === 'draft' && req.method === 'PUT') {
@@ -375,7 +388,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       rateLimit(`${owner}:simulate`, 90);
       const input = parseBody(await bodyBytes(req, 2048));
       const attempt = currentAttempt(state, input.attemptId, owner);
-      content = contentForAttempt(dataDir, content, attempt);
+      content = assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode);
       maybeExpire(state, attempt, content, dataDir);
       if (attempt.status !== 'in_progress' || !attempt.questionIds.includes(input.questionId)) error(403, 'Simulator is unavailable for this item.');
       const item = itemMap(content).get(input.questionId);
@@ -385,7 +398,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       rateLimit(`${owner}:firewall`, 120);
       const input = parseBody(await bodyBytes(req, 8192));
       const attempt = currentAttempt(state, input.attemptId, owner);
-      content = contentForAttempt(dataDir, content, attempt);
+      content = assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode);
       maybeExpire(state, attempt, content, dataDir);
       if (attempt.status !== 'in_progress' || !attempt.questionIds.includes(input.questionId)) error(403, 'Firewall test is unavailable for this item.');
       const item = itemMap(content).get(input.questionId);

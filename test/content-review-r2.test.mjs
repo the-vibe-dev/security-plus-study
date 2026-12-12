@@ -22,14 +22,15 @@ test('every selectable question and PBQ task offers at least four choices', () =
 
 test('concept scenarios use five choices and glossary recall has no choices', () => {
   const typed = bundle.questions.filter((q) => q.question_kind === 'multiple_choice' && q.interaction.type === 'text_entry');
-  assert.equal(typed.length, 138);
-  for (const q of typed) {
-    assert.equal(q.interaction.options, undefined, q.id);
-    assert.equal(gradePractical(q, key(q.id), key(q.id).correct_answer).correct, true, q.id);
+  assert.equal(typed.length, 0);
+  const drills = bundle.questions.filter(q => q.topic === 'acronym_recall');
+  assert.equal(drills.length, 52);
+  assert.equal(drills.filter(q => q.recognition).length, 26);
+  for (const q of drills) {
+    assert.equal(q.interaction.type, 'text_entry');
+    assert.equal(publicPracticalItem(q).recognition, undefined);
+    if (q.recognition) assert.ok(q.recognition.interaction.options.includes(key(q.id).answer[0]));
   }
-  const mttr = item('SPX-Q0119');
-  assert.equal(gradePractical(mttr, key(mttr.id), 'Mean Time to Repair').correct, true);
-  assert.equal(gradePractical(mttr, key(mttr.id), 'Mean Time to Recover').correct, false);
   for (let n = 1; n <= 43; n++) {
     const q = item(`SPX-MATCHING-${String(n).padStart(3, '0')}`);
     assert.equal(q.interaction.type, 'single_select', q.id);
@@ -104,6 +105,6 @@ test('RPO decisions offer four options and still grade the keyed answer', () => 
     const q = item(`SPX-RISK_RECO-${n.toString().padStart(3, '0')}`);
     assert.equal(q.interaction.options.length, 4);
     assert.equal(gradePractical(q, key(q.id), key(q.id).answer).correct, true);
-    assert.equal(gradePractical(q, key(q.id), 'Cannot be determined: RPO is measured by restoration time, not data age').correct, false);
+    assert.equal(gradePractical(q, key(q.id), q.interaction.options.find(option => option !== key(q.id).answer)).correct, false);
   }
 });

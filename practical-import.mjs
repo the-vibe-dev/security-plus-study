@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 
-export const PRACTICAL_VERSION = 'sy701-study-2026-11-10-r3';
+export const PRACTICAL_VERSION = 'sy701-study-2026-12-12-r4';
 // Keep extra-assessment allocations stable when the study content is revised.
 const COVERAGE_ORDER_SEED = 'sy701-study-2026-11-07-r2';
 const PREFIX = 'security_plus_practical_expansion/';
