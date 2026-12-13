@@ -14,6 +14,10 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 | Total practice items | 1,546 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
 
+Use **Pause exam** before stepping away from an exam or timed practice. Wait for **Timer paused** before closing the tab. Reopen the attempt in **History** and choose **Resume timer** to continue. Closing the tab alone leaves the timer running.
+
+Results separate unanswered questions from missed answers. Blanks still earn zero points. To remove a finished or expired timed attempt, open **History**, select its result, and confirm **Delete result**. This permanently removes that attempt and its contribution to scores and mistakes for everyone sharing the same login. Bookmarks, study days, other attempts, and Human Review reports stay saved.
+
 Practice includes matching, ordering, ports and protocols, acronyms, architecture roles, firewall rules, log interpretation, and simulated CLI tasks. Every item appears once across the assessment catalog; retakes reuse those fixed items. Assessment domain counts describe the practice material and do not reproduce an official exam blueprint or scoring formula.
 
 CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only. Practice includes single-service policies, combined services, ordered exceptions and repairs to existing rules. A policy that permits none of the required traffic earns zero on these exercises.

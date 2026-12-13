@@ -47,3 +47,9 @@
 .evidence-table .selected-evidence>*{background:var(--p-soft)}
 
 @media(max-width:900px){.practical-mobile-nav[aria-label="Mobile navigation"]{grid-template-columns:repeat(7,minmax(0,1fr))}.practical-mobile-nav button{min-width:0;min-height:46px}.practical-mobile-nav button span{font-size:11px;max-width:100%}}
+
+.pause-timer { color:var(--p-accent); background:var(--p-soft); padding:8px 12px; border:1px solid var(--p-line); border-radius:8px; font-weight:800; }
+.paused-attempt { max-width:640px; margin:5vh auto; text-align:center; }
+.paused-attempt strong { font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.paused-attempt .plain-back { display:block; margin:16px auto 0; }
+.result-review-actions button.delete-result { color:var(--p-danger); }

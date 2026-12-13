@@ -98,7 +98,7 @@ function answerCount(attempt) { return Object.values(attempt.responses || {}).fi
 function attemptSummary(attempt) {
   return { id: attempt.id, mode: attempt.mode, title: attempt.title, examId: attempt.examId, manifestVersion: attempt.manifestVersion,
     status: attempt.status, startedAt: attempt.startedAt, deadlineAt: attempt.deadlineAt, submittedAt: attempt.submittedAt,
-    elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
+    remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
     flaggedCount: Object.values(attempt.flags || {}).filter(Boolean).length, score: attempt.score || null };
 }
 function safeAttempt(attempt, content) {
@@ -106,8 +106,8 @@ function safeAttempt(attempt, content) {
   return { ...attemptSummary(attempt), questionIds: attempt.questionIds, cursor: attempt.cursor || 0,
     responses: attempt.responses, flags: attempt.flags, timeByItem: attempt.timeByItem || {}, revision: attempt.revision,
     items: attempt.questionIds.map((id) => itemForAttempt(byId.get(id), attempt)),
-    feedback: attempt.mode === 'learning' || attempt.status !== 'in_progress' ? attempt.feedback || {} : {},
-    results: attempt.status !== 'in_progress' ? attempt.results || {} : undefined };
+    feedback: attempt.mode === 'learning' || attempt.score ? attempt.feedback || {} : {},
+    results: attempt.score ? attempt.results : undefined };
 }
 function progressFor(state, id) { return state.learning[id] || { attemptCount: 0, incorrectCount: 0, mastery: 0, lastSeen: null, spacedReviewDue: null, bookmarked: false }; }
 function updateLearning(state, id, grade, timestamp) {
@@ -117,6 +117,37 @@ function updateLearning(state, id, grade, timestamp) {
   const dueDays = score >= 0.99 ? Math.max(2, Math.min(30, Math.round(mastery / 12))) : 1;
   state.learning[id] = { ...prior, attemptCount: prior.attemptCount + 1, incorrectCount: prior.incorrectCount + Number(score < 0.99), mastery,
     lastSeen: timestamp, lastEarned: grade.earned, lastPossible: grade.possible, spacedReviewDue: new Date(Date.parse(timestamp) + dueDays * 86400000).toISOString() };
+}
+// Replay only affected grades. Older learning sessions stored just the last check
+// per item, so preserve their aggregate counts if individual retries are missing.
+function deleteResult(state, attempt) {
+  delete state.attempts[attempt.id];
+  for (const id of Object.keys(attempt.responses)) {
+    const prior = state.learning[id];
+    const removed = attempt.results[id];
+    if (!prior?.attemptCount || !removed || attempt.responses[id] == null) continue;
+    const events = [];
+    for (const other of Object.values(state.attempts)) {
+      if (other.checkedIds?.[id]) {
+        const checks = other.checkHistory?.[id];
+        if (checks) events.push(...checks);
+        else if (other.feedback?.[id]) events.push({ ...other.feedback[id], at: other.updatedAt || other.startedAt });
+      } else if (other.results?.[id] && other.responses[id] != null) {
+        events.push({ ...other.results[id], at: other.submittedAt });
+      }
+    }
+    delete state.learning[id];
+    for (const event of events.sort((a, b) => a.at.localeCompare(b.at))) updateLearning(state, id, event, event.at);
+    const rebuilt = progressFor(state, id);
+    rebuilt.bookmarked = prior.bookmarked;
+    rebuilt.attemptCount = prior.attemptCount - 1;
+    rebuilt.incorrectCount = Math.max(0, prior.incorrectCount - Number(!removed.possible || removed.earned / removed.possible < 0.99));
+    if (prior.lastSeen !== attempt.submittedAt && rebuilt.attemptCount) {
+      rebuilt.lastSeen = prior.lastSeen;
+      rebuilt.spacedReviewDue = prior.spacedReviewDue;
+    }
+    if (rebuilt.attemptCount || rebuilt.bookmarked) state.learning[id] = rebuilt;
+  }
 }
 function addActivity(state, timestamp) {
   const day = timestamp.slice(0, 10);
@@ -160,7 +191,8 @@ function scoreAttempt(attempt, content, state, now) {
   const possible = Object.values(roleTotals).reduce((sum, bucket) => sum + bucket.possible, 0);
   attempt.status = now >= attempt.deadlineAt && attempt.deadlineAt ? 'timed_out' : 'completed';
   attempt.submittedAt = now;
-  attempt.elapsedSeconds = Math.max(0, Math.round((Date.parse(now) - Date.parse(attempt.startedAt)) / 1000));
+  const end = attempt.status === 'timed_out' ? attempt.deadlineAt : now;
+  attempt.elapsedSeconds = Math.max(0, Math.round((Date.parse(end) - Date.parse(attempt.startedAt) - (attempt.pausedMs || 0)) / 1000));
   attempt.results = results;
   attempt.score = { earned: Math.round(earned * 100) / 100, possible, percent: possible ? Math.round(earned / possible * 100) : 0, roles: roleTotals, domains, objectives, timeByType };
   addActivity(state, now);
@@ -224,7 +256,7 @@ function selectQuestions(content, state, input) {
 }
 function historyList(state) { return Object.values(state.archived || {}).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))); }
 function publicMeta(item) { return { id: item.id, origin: item.origin, domainId: item.domain_id, objectiveId: item.objective_id, topic: item.topic, difficulty: item.difficulty, questionKind: item.question_kind, interactionType: item.interaction.type, points: item.points, prompt: item.prompt }; }
-function routeId(pathname) { return /^\/api\/practical\/attempts\/([0-9a-f-]{36})(?:\/(answer|draft|check|submit))?$/.exec(pathname); }
+function routeId(pathname) { return /^\/api\/practical\/attempts\/([0-9a-f-]{36})(?:\/(answer|draft|check|submit|pause|resume|delete-result))?$/.exec(pathname); }
 
 async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, send, bodyBytes }) {
   try {
@@ -253,11 +285,11 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       if (mode === 'exam') {
         const exam = examMap(content).get(input.examId);
         if (!exam) error(404, 'Practice exam not found.');
-        const existing = Object.values(state.attempts).find((attempt) => attempt.owner === owner && attempt.examId === exam.id && attempt.status === 'in_progress');
+        const existing = Object.values(state.attempts).find((attempt) => attempt.owner === owner && attempt.examId === exam.id && !attempt.score);
         if (existing && !input.newAttempt) {
           const original = assessmentContent(contentForAttempt(dataDir, content, existing), existing.mode);
           maybeExpire(state, existing, original, dataDir);
-          if (existing.status === 'in_progress') return send(res, 200, { attempt: safeAttempt(existing, original) });
+          if (!existing.score) return send(res, 200, { attempt: safeAttempt(existing, original) });
         }
         content = assessmentContent(content, mode);
         selected = exam.items.map((entry) => ({ item: itemMap(content).get(entry.id), role: entry.role }));
@@ -281,9 +313,40 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
     if (match) {
       const [, id, action] = match;
       const attempt = currentAttempt(state, id, owner);
+      if (action === 'delete-result' && req.method === 'POST') {
+        const input = parseBody(await bodyBytes(req, 1024));
+        if (attempt.mode === 'learning' || !attempt.score || !attempt.submittedAt || input.submittedAt !== attempt.submittedAt) error(409, 'Select a finished timed result to delete.');
+        deleteResult(state, attempt);
+        saveState(dataDir, state);
+        return send(res, 200, { ok: true });
+      }
       content = assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode);
       maybeExpire(state, attempt, content, dataDir);
       if (!action && req.method === 'GET') return send(res, 200, { attempt: safeAttempt(attempt, content) });
+      if (['pause', 'resume'].includes(action) && req.method === 'POST') {
+        const input = parseBody(await bodyBytes(req, 1024));
+        const now = Date.now();
+        if (input.baseRevision !== attempt.revision || attempt.mode === 'learning' || attempt.score) error(409, 'Attempt changed. Reload to see its current status.');
+        if (action === 'pause') {
+          if (attempt.status !== 'in_progress' || !(Date.parse(attempt.deadlineAt) > now)) error(409, 'The timer is no longer running. Reload the attempt.');
+          attempt.remainingMs = Date.parse(attempt.deadlineAt) - now;
+          attempt.pausedAt = now;
+          attempt.deadlineAt = null;
+          attempt.status = 'paused';
+        } else {
+          if (attempt.status !== 'paused') error(409, 'This attempt is not paused.');
+          attempt.deadlineAt = new Date(now + attempt.remainingMs).toISOString();
+          attempt.pausedMs = (attempt.pausedMs || 0) + now - attempt.pausedAt;
+          delete attempt.remainingMs;
+          delete attempt.pausedAt;
+          attempt.status = 'in_progress';
+        }
+        attempt.revision++;
+        attempt.questionRevisions = Object.fromEntries(attempt.questionIds.map(key => [key, attempt.revision]));
+        saveState(dataDir, state);
+        return send(res, 200, { attempt: safeAttempt(attempt, content) });
+      }
+      if (attempt.status === 'paused') error(409, 'Attempt paused. Reload and resume before making changes.');
       if (action === 'draft' && req.method === 'PUT') {
         rateLimit(`${owner}:draft:${attempt.id}`);
         if (attempt.status !== 'in_progress') error(409, 'This attempt has already finished; the browser draft has been kept.');
@@ -366,7 +429,13 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         const grade = gradePractical(item, content.answerKeys[item.id], response);
         const now = new Date().toISOString();
         attempt.responses[item.id] = response;
+        attempt.checkHistory ||= {};
+        if (!attempt.checkHistory[item.id]) {
+          const previous = attempt.feedback[item.id];
+          attempt.checkHistory[item.id] = previous ? [{ at: attempt.updatedAt || attempt.startedAt, earned: previous.earned, possible: previous.possible }] : [];
+        }
         attempt.feedback[item.id] = grade;
+        attempt.checkHistory[item.id].push({ at: now, earned: grade.earned, possible: grade.possible });
         attempt.checkedIds[item.id] = true;
         attempt.lastChecks ||= {};
         attempt.lastChecks[item.id] = { requestId: token || null, response, grade };
