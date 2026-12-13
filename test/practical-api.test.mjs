@@ -142,6 +142,35 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const finished = (await request(timedRoute + '/submit', 'POST', {})).body.attempt;
     assert.equal((await request(timedRoute + '/delete-result', 'POST', { submittedAt: finished.submittedAt })).status, 200);
     assert.deepEqual((await request('/api/practical/overview')).body.learning[first.id], before);
+    const tenth = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: 'SY701-PRACTICE-10' })).body.attempt;
+    const examRoute = `/api/practical/attempts/${tenth.id}`;
+    const question = tenth.items.find(item => item.interaction.type === 'single_select');
+    const selected = question.interaction.options[0].id;
+    assert.equal((await request(examRoute + '/answer', 'PUT', { questionId: question.id, response: selected, flagged: true, cursor: 20 })).status, 200);
+    const file = path.join(dir, 'practical-state.json');
+    const saved = JSON.parse(fs.readFileSync(file));
+    saved.attempts[tenth.id].deadlineAt = new Date(Date.now() - 5000).toISOString();
+    fs.writeFileSync(file, JSON.stringify(saved));
+    const snapshot = (await request('/api/practical/overview')).body.attempts.find(a => a.id === tenth.id);
+    assert.equal(snapshot.status, 'timed_out');
+    for (const group of ['roles', 'domains']) {
+      assert.equal(Object.values(snapshot.progressScore[group]).reduce((n, v) => n + v.possible, 0), question.points);
+    }
+    const reopen = () => request(examRoute + '/continue', 'POST', { submittedAt: snapshot.submittedAt });
+    const continued = (await reopen()).body.attempt;
+    assert.equal(continued.status, 'in_progress');
+    assert.equal(continued.deadlineAt, null);
+    assert.equal(continued.cursor, tenth.questionIds.findIndex(key => key !== question.id));
+    assert.equal(continued.timedPercent, snapshot.score.percent);
+    assert.equal(continued.results, undefined);
+    assert.deepEqual(continued.questionIds, tenth.questionIds);
+    assert.equal(continued.flags[question.id], true);
+    assert.equal(continued.responses[question.id], selected);
+    assert.equal((await reopen()).status, 409);
+    assert.equal((await request(examRoute + '/submit', 'POST', { baseRevision: 1 })).status, 409);
+    assert.equal((await request(examRoute + '/submit', 'POST', { baseRevision: continued.revision })).body.attempt.status, 'completed');
+    assert.equal((await reopen()).status, 409);
+    assert.equal((await request('/api/practical/overview')).body.learning[question.id].attemptCount, 1);
     const raw = await fetch(`${base}/practical-content.json`, { headers: { authorization } });
     const html = await raw.text();
     assert.match(html, /<html lang="en">/);

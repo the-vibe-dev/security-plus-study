@@ -95,10 +95,27 @@ function itemForAttempt(item, attempt) {
   return publicItem;
 }
 function answerCount(attempt) { return Object.values(attempt.responses || {}).filter((response) => response !== null && response !== undefined && response !== '').length; }
+// Keep the original timed score on the result. Only answered items in an
+// interrupted exam contribute to the learner's accuracy and domain totals.
+function progressSummary(attempt, byId) {
+  const summary = attemptSummary(attempt);
+  if (attempt.status !== 'timed_out') return summary;
+  const { roles, domains } = structuredClone(attempt.score);
+  for (const id of attempt.questionIds) {
+    if (attempt.responses[id] != null && attempt.responses[id] !== '') continue;
+    const grade = attempt.results[id];
+    for (const bucket of [roles[attempt.roles[id]], domains[byId.get(id)?.domain_id]]) {
+      if (!bucket) continue;
+      bucket.earned -= grade.earned;
+      bucket.possible -= grade.possible;
+    }
+  }
+  return { ...summary, progressScore: { roles, domains } };
+}
 function attemptSummary(attempt) {
   return { id: attempt.id, mode: attempt.mode, title: attempt.title, examId: attempt.examId, manifestVersion: attempt.manifestVersion,
     status: attempt.status, startedAt: attempt.startedAt, deadlineAt: attempt.deadlineAt, submittedAt: attempt.submittedAt,
-    remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
+    timedPercent: attempt.timedPercent, remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
     flaggedCount: Object.values(attempt.flags || {}).filter(Boolean).length, score: attempt.score || null };
 }
 function safeAttempt(attempt, content) {
@@ -120,14 +137,14 @@ function updateLearning(state, id, grade, timestamp) {
 }
 // Replay only affected grades. Older learning sessions stored just the last check
 // per item, so preserve their aggregate counts if individual retries are missing.
-function deleteResult(state, attempt) {
-  delete state.attempts[attempt.id];
+function removeGrades(state, attempt) {
   for (const id of Object.keys(attempt.responses)) {
     const prior = state.learning[id];
     const removed = attempt.results[id];
     if (!prior?.attemptCount || !removed || attempt.responses[id] == null) continue;
     const events = [];
     for (const other of Object.values(state.attempts)) {
+      if (other.id === attempt.id) continue;
       if (other.checkedIds?.[id]) {
         const checks = other.checkHistory?.[id];
         if (checks) events.push(...checks);
@@ -256,13 +273,14 @@ function selectQuestions(content, state, input) {
 }
 function historyList(state) { return Object.values(state.archived || {}).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))); }
 function publicMeta(item) { return { id: item.id, origin: item.origin, domainId: item.domain_id, objectiveId: item.objective_id, topic: item.topic, difficulty: item.difficulty, questionKind: item.question_kind, interactionType: item.interaction.type, points: item.points, prompt: item.prompt }; }
-function routeId(pathname) { return /^\/api\/practical\/attempts\/([0-9a-f-]{36})(?:\/(answer|draft|check|submit|pause|resume|delete-result))?$/.exec(pathname); }
+function routeId(pathname) { return /^\/api\/practical\/attempts\/([0-9a-f-]{36})(?:\/(answer|draft|check|submit|pause|resume|continue|delete-result))?$/.exec(pathname); }
 
 async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, send, bodyBytes }) {
   try {
     let content = getContent(dataDir);
     const state = readState(dataDir);
     if (pathname === '/api/practical/overview' && req.method === 'GET') {
+      const byId = itemMap(content);
       const old = readFileJson(path.join(dataDir, 'progress.json'), { answers: {}, pbqs: {} });
       const attempts = Object.values(state.attempts).filter((item) => item.owner === owner).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)));
       for (const attempt of attempts) {
@@ -273,7 +291,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         topics: [...new Set(content.questions.map((item) => item.topic))].sort(),
         objectives: [...new Set(content.questions.map((item) => item.objective_id).filter(Boolean))].sort(),
         metadata: content.questions.map(publicMeta),
-        attempts: attempts.map(attemptSummary), archived: historyList(state), learning: state.learning,
+        attempts: attempts.map(attempt => progressSummary(attempt, byId)), archived: historyList(state), learning: state.learning,
         flaggedIds: [...new Set(attempts.flatMap((attempt) => Object.entries(attempt.flags || {}).filter(([, flagged]) => flagged).map(([id]) => id)))],
         streak: streak(state.activityDates), activityDates: state.activityDates,
         legacy: { answered: Object.keys(old.answers || {}).length, pbqsCompleted: Object.values(old.pbqs || {}).filter((item) => item.submitted).length } });
@@ -316,18 +334,28 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       if (action === 'delete-result' && req.method === 'POST') {
         const input = parseBody(await bodyBytes(req, 1024));
         if (attempt.mode === 'learning' || !attempt.score || !attempt.submittedAt || input.submittedAt !== attempt.submittedAt) error(409, 'Select a finished timed result to delete.');
-        deleteResult(state, attempt);
+        removeGrades(state, attempt);
+        delete state.attempts[id];
         saveState(dataDir, state);
         return send(res, 200, { ok: true });
       }
       content = assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode);
       maybeExpire(state, attempt, content, dataDir);
       if (!action && req.method === 'GET') return send(res, 200, { attempt: safeAttempt(attempt, content) });
-      if (['pause', 'resume'].includes(action) && req.method === 'POST') {
+      if (['pause', 'resume', 'continue'].includes(action) && req.method === 'POST') {
         const input = parseBody(await bodyBytes(req, 1024));
         const now = Date.now();
-        if (input.baseRevision !== attempt.revision || attempt.mode === 'learning' || attempt.score) error(409, 'Attempt changed. Reload to see its current status.');
-        if (action === 'pause') {
+        if (action === 'continue') {
+          if (attempt.status !== 'timed_out' || !attempt.score || !attempt.submittedAt || input.submittedAt !== attempt.submittedAt) error(409, 'Only an expired attempt can continue. Refresh to see its current status.');
+          removeGrades(state, attempt);
+          attempt.timedPercent = attempt.score.percent;
+          attempt.pausedMs = (attempt.pausedMs || 0) + now - Date.parse(attempt.deadlineAt);
+          const blank = attempt.questionIds.findIndex(key => attempt.responses[key] == null || attempt.responses[key] === '');
+          if (blank >= 0) attempt.cursor = blank;
+          Object.assign(attempt, { status: 'in_progress', deadlineAt: null, submittedAt: null, elapsedSeconds: null, results: null, score: null });
+        } else if (input.baseRevision !== attempt.revision || attempt.mode === 'learning' || attempt.score) {
+          error(409, 'Attempt changed. Reload to see its current status.');
+        } else if (action === 'pause') {
           if (attempt.status !== 'in_progress' || !(Date.parse(attempt.deadlineAt) > now)) error(409, 'The timer is no longer running. Reload the attempt.');
           attempt.remainingMs = Date.parse(attempt.deadlineAt) - now;
           attempt.pausedAt = now;
@@ -448,6 +476,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         rateLimit(`${owner}:submit:${attempt.id}`, 30);
         const bytes = await bodyBytes(req, 1024);
         const input = bytes.length ? parseBody(bytes) : {};
+        if (attempt.timedPercent != null && !attempt.score && input.baseRevision == null) error(409, 'Reload the continued attempt before submission.');
         if (attempt.status === 'in_progress' && input.baseRevision !== undefined && input.baseRevision !== attempt.revision) error(409, 'Another tab changed this attempt before submission. Your browser draft is kept.');
         scoreAttempt(attempt, content, state, new Date().toISOString()); saveState(dataDir, state);
         return send(res, 200, { attempt: safeAttempt(attempt, content) });

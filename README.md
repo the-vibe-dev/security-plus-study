@@ -16,6 +16,10 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 
 Use **Pause exam** before stepping away from an exam or timed practice. Wait for **Timer paused** before closing the tab. Reopen the attempt in **History** and choose **Resume timer** to continue. Closing the tab alone leaves the timer running.
 
+If time runs out, choose **Continue untimed** on the exam card or result page. This opens the same attempt at the first blank and keeps saved answers and flags. The original timed percentage stays visible for reference. The attempt leaves progress totals until you submit it again.
+
+The progress snapshot counts answered items from expired exams. **Missed on last try** tracks the latest graded answer for each question. **Scheduled review** includes correct and missed answers due for spaced practice.
+
 Results separate unanswered questions from missed answers. Blanks still earn zero points. To remove a finished or expired timed attempt, open **History**, select its result, and confirm **Delete result**. This permanently removes that attempt and its contribution to scores and mistakes for everyone sharing the same login. Bookmarks, study days, other attempts, and Human Review reports stay saved.
 
 Practice includes matching, ordering, ports and protocols, acronyms, architecture roles, firewall rules, log interpretation, and simulated CLI tasks. Every item appears once across the assessment catalog; retakes reuse those fixed items. Assessment domain counts describe the practice material and do not reproduce an official exam blueprint or scoring formula.

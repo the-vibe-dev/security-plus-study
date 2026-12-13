@@ -53,3 +53,4 @@
 .paused-attempt strong { font-size:1.6rem; font-variant-numeric:tabular-nums; }
 .paused-attempt .plain-back { display:block; margin:16px auto 0; }
 .result-review-actions button.delete-result { color:var(--p-danger); }
+.exam-card-actions { flex-wrap:wrap; }
