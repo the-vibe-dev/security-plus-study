@@ -115,6 +115,12 @@ export function ExamWorkspace({ attemptId, onBack, onDeleted, onComplete, onBook
     if (!attempt || attempt.status !== 'in_progress') return;
     const id = attempt.questionIds[cursor];
     const next = { ...latest.current.responses, [id]: value };
+    if (value == null) delete next[id];
+    if (attempt.feedback?.[id]) setAttempt(prior => {
+      const feedback = { ...prior.feedback };
+      delete feedback[id];
+      return { ...prior, feedback };
+    });
     setResponses(next); remember(next, latest.current.flags, cursor);
     setSaveStatus('Saving…');
     if (timer.current) clearTimeout(timer.current);

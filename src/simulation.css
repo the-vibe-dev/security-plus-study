@@ -1,0 +1,141 @@
+.sim {
+  scroll-margin-top: 130px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sim-bar,
+.sim nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.sim-bar {
+  justify-content: space-between;
+}
+.sim button,
+.sim select,
+.sim input:not([type='checkbox']) {
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid var(--p-line);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font: inherit;
+  padding: 10px;
+}
+.sim button {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sim nav button {
+  flex: 1 1 110px;
+}
+.sim button:is(:hover, [aria-pressed='true'], [aria-current], [aria-checked='true']) {
+  background: var(--p-soft);
+  border-color: var(--p-accent);
+}
+.sim button:is([aria-pressed='true'], [aria-current], [aria-checked='true']) {
+  box-shadow: inset 4px 0 var(--p-accent);
+}
+.sim button[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.sim button:disabled {
+  cursor: default;
+}
+.sim-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.sim-row small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 500;
+}
+.sim-note,
+.sim-record {
+  background: var(--p-soft);
+  border-radius: 9px;
+  padding: 13px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.sim-record,
+.sim-log .sim-row {
+  font: 500 14px/1.55 monospace;
+}
+.sim-log {
+  padding: 8px 12px;
+  background: #16324a;
+  border-radius: 10px;
+}
+.sim .sim-log .sim-row {
+  color: #f2f9ff;
+  background: #203f5b;
+  border-color: #507393;
+}
+.sim .sim-log [aria-pressed='true'] {
+  background: #05574e;
+  border-color: #50ddc7;
+}
+.sim fieldset {
+  min-width: 0;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  padding: 13px;
+  margin: 14px 0;
+}
+.sim legend {
+  font-weight: 750;
+  max-width: 100%;
+  padding: 0 6px;
+}
+.sim-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  margin: 14px 0;
+}
+.sim-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 0;
+}
+.sim .legacy-task select,
+.sim-fields :is(select, input) {
+  font-size: 16px;
+  width: 100%;
+  margin: 6px 0;
+}
+.sim .legacy-task summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sim-evidence {
+  max-height: 45vh;
+  overflow: auto;
+  max-width: 100%;
+}
+.sim .legacy-tasks {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sim .legacy-task {
+  overflow-wrap: anywhere;
+}
+.sim .legacy-task strong {
+  display: block;
+}
+.sim .sim-bar button.practical-primary {
+  background: var(--p-accent);
+  color: var(--p-surface);
+}

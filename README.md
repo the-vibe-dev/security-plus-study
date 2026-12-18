@@ -11,7 +11,8 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 | Knowledge questions, including multiple-select items | 857 |
 | Interactive exercises | 639 |
 | Multi-part performance-based scenarios (PBQs) | 50 |
-| Total practice items | 1,546 |
+| Fixed-bank items | 1,546 |
+| Supplemental multi-step simulations | 7 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
 
 Use **Pause exam** before stepping away from an exam or timed practice. Wait for **Timer paused** before closing the tab. Reopen the attempt in **History** and choose **Resume timer** to continue. Closing the tab alone leaves the timer running.
@@ -78,7 +79,9 @@ For password-free manual use, leave `NODE_ENV`, `STUDY_USERNAME`, and `STUDY_PAS
 5. Use **Flag content** or **Flag explanation / answer key** when something needs a closer look.
 6. Open **Flashcards** from navigation or Overview for quick recall and printable CSV downloads.
 
-Timed assessments reveal feedback after submission. Learning practice allows feedback as you work. Ordering and timeline tasks include **Use this order** to confirm a sequence without moving a card. Interrupted saves keep a browser draft; conflicting work from another tab requires an explicit choice before saving over it.
+In **PBQ Labs**, choose **Practice case** to check decisions and read explanations, or start the 45-minute simulation exam to take all seven cases together. Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History.
+
+Use **Situation brief** to reopen the case requirements. The original multi-part labs group related decisions into steps and include a final review screen. Evidence pins in those original labs are temporary notes. Graded responses save with the attempt. Ordering and timeline tasks include **Use this order** to confirm a sequence without moving a card.
 
 ## Flashcards and printing
 

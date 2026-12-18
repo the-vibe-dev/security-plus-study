@@ -1,3 +1,4 @@
+import { Steps, Simulation } from './Simulation.jsx';
 import { Exhibit, Capture } from './Exhibit.jsx';
 import { FlagContent } from './ContentReview.jsx';
 import React, { useEffect, useState } from 'react';
@@ -237,11 +238,102 @@ function FirewallQuestion({ item, response, onChange, disabled, onTestFlow }) {
   return <div className="firewall-builder"><div className="firewall-heading"><div><strong>Firewall rule editor</strong><small>Ordered, first-match evaluation · stateful return traffic assumed</small></div><span>Default: DENY</span></div><div className="firewall-scroll"><table className="firewall-table"><thead><tr><th>Order</th><th>Action</th><th>Protocol</th><th>Source CIDR</th><th>Destination CIDR</th><th>Port</th><th>Move / remove</th></tr></thead><tbody>{rules.map((rule, index) => <tr key={index}><td>{index + 1}</td><td><select aria-label={`Rule ${index + 1} action`} disabled={disabled} value={rule.action} onChange={(event) => patch(index, 'action', event.target.value)}><option value="allow">Allow</option><option value="deny">Deny</option></select></td><td><select aria-label={`Rule ${index + 1} protocol`} disabled={disabled} value={rule.protocol} onChange={(event) => patch(index, 'protocol', event.target.value)}><option value="tcp">TCP</option><option value="udp">UDP</option></select></td><td><input aria-label={`Rule ${index + 1} source CIDR`} disabled={disabled} value={rule.source_cidr} onChange={(event) => patch(index, 'source_cidr', event.target.value)} /></td><td><input aria-label={`Rule ${index + 1} destination CIDR`} disabled={disabled} value={rule.destination_cidr} onChange={(event) => patch(index, 'destination_cidr', event.target.value)} /></td><td><input aria-label={`Rule ${index + 1} destination port`} inputMode="numeric" disabled={disabled} value={rule.destination_port} onChange={(event) => patch(index, 'destination_port', event.target.value)} /></td><td className="rule-actions"><button type="button" aria-label={`Move rule ${index + 1} up`} disabled={disabled || index === 0} onClick={() => shift(index, -1)}>↑</button><button type="button" aria-label={`Move rule ${index + 1} down`} disabled={disabled || index === rules.length - 1} onClick={() => shift(index, 1)}>↓</button><button type="button" aria-label={`Remove rule ${index + 1}`} disabled={disabled} onClick={() => onChange(rules.filter((_, i) => i !== index).map((part, i) => ({ ...part, priority: (i + 1) * 10 })))}>×</button></td></tr>)}</tbody></table></div><button className="practical-inline-button" type="button" disabled={disabled || rules.length >= max} onClick={add}>+ Add rule</button><div className="traffic-test"><strong>Test traffic against your rules</strong><div><label>Source IP<input aria-label="Test source IP" value={flow.src} onChange={(event) => setFlow({ ...flow, src: event.target.value })} placeholder="192.0.2.10" /></label><label>Destination IP<input aria-label="Test destination IP" value={flow.dst} onChange={(event) => setFlow({ ...flow, dst: event.target.value })} placeholder="198.51.100.10" /></label><label>Protocol<select aria-label="Test protocol" value={flow.proto} onChange={(event) => setFlow({ ...flow, proto: event.target.value })}><option value="tcp">TCP</option><option value="udp">UDP</option></select></label><label>Port<input aria-label="Test port" inputMode="numeric" value={flow.port} onChange={(event) => setFlow({ ...flow, port: event.target.value })} /></label><button type="button" disabled={disabled} onClick={testFlow}>Test traffic</button></div>{flowResult && <p role="status">{flowResult}</p>}</div></div>;
 }
 
-function LegacyPbqQuestion({ item, response, onChange, disabled }) {
-  const current = response || {};
-  function update(id, value) { onChange({ ...current, [id]: value }); }
-  return <div className="legacy-tasks">{item.interaction.tasks.map((task) => <fieldset className="legacy-task" key={task.id}><legend><strong>{task.id}</strong> {task.prompt}</legend>{task.response_type === 'single_select' && task.options.map((option) => <label key={option.id}><input type="radio" name={`${item.id}-${task.id}`} checked={current[task.id] === option.id} disabled={disabled} onChange={() => update(task.id, option.id)} />{option.text}</label>)}{task.response_type === 'multi_select' && task.options.map((option) => { const selected = Array.isArray(current[task.id]) ? current[task.id] : []; return <label key={option.id}><input type="checkbox" checked={selected.includes(option.id)} disabled={disabled} onChange={() => update(task.id, selected.includes(option.id) ? selected.filter((id) => id !== option.id) : [...selected, option.id])} />{option.text}</label>; })}{task.response_type === 'ordering' && <OrderedQuestion item={{ id: `${item.id}-${task.id}`, interaction: { type: 'ordering', cards: task.options.map((option) => ({ id: option.id, text: option.text })) } }} response={current[task.id]} onChange={(value) => update(task.id, value)} disabled={disabled} />}{task.response_type === 'number' && <input aria-label={task.prompt} inputMode="decimal" disabled={disabled} value={current[task.id] || ''} onChange={(event) => update(task.id, event.target.value)} />}</fieldset>)}</div>;
+function CaseRecords({ item }) {
+  const exhibits = item.stimulus.exhibits || [];
+  const [active, setActive] = useState(0);
+  const [pins, setPins] = useState([]);
+  const exhibit = exhibits[active];
+  if (!exhibit) return null;
+  const records = (exhibit.content_md || "").split('\n').filter(row => row.trim() && !/^\s*(```|\|?[\s:|-]+$)/.test(row));
+  return <details className="sim-source">
+    <summary>Inspect and pin evidence · {pins.length} pinned</summary>
+    <div className="sim-bar">{exhibits.map((entry, i) =>
+      <button key={entry.id} aria-pressed={active===i} onClick={()=>setActive(i)}>{entry.title}</button>)}</div>
+    <small>Pin any records you want to compare across steps. Pins are temporary study notes and do not affect scoring.</small>
+    <div className="sim-evidence">{records.map((text,index)=>{
+      const key = active+'-'+index;
+      const pinned = pins.some(p=>p.key===key);
+      const label = text.replace(/^\||\|$/g,'').replaceAll('**','');
+      return <button className="sim-row" key={key} aria-pressed={pinned} onClick={()=>setPins(pinned?pins.filter(p=>p.key!==key):[...pins,{key,label,source:exhibit.title}])}>{label}</button>
+    })}</div>
+    {pins.map(p=><div key={p.key} className="sim-note"><b>{p.source}</b><p>{p.label}</p><button onClick={()=>setPins(pins.filter(q=>q.key!==p.key))}>Unpin</button></div>)}
+  </details>;
 }
+
+function LegacyPbqQuestion({ item, response, onChange, disabled, evidence }) {
+  const current = response || {};
+  const tasks = item.interaction.tasks;
+  // Keep the original order and avoid splitting related tasks where possible.
+  const pages = [];
+  for (const task of tasks) {
+    const last = pages.at(-1);
+    if (!last || last.length === 4 || (last.length >= 2 && last.at(-1).group !== task.group)) pages.push([]);
+    pages.at(-1).push(task);
+  }
+  function update(id, value) {
+    const next = { ...current, [id]: value };
+    if (value === '' || !value?.length) delete next[id];
+    onChange(Object.keys(next).length ? next : null);
+  }
+  return <Steps names={pages.map(page=>page[0].id+'–'+page.at(-1).id).concat('Review')} brief={evidence} disabled={disabled} onReset={()=>onChange(null)}>
+    {step=><div className="legacy-tasks">
+      <small>{Object.keys(current).length} of {tasks.length} decisions recorded</small>
+      <CaseRecords item={item}/>
+      {step===pages.length ? <ResponseSummary item={item} response={response}/> : <>
+      <div className="sim-evidence">{evidence}</div>
+      {pages[step].map(task=><fieldset className="legacy-task" key={task.id}>
+        <legend>{task.id} · {task.group}</legend>
+        <strong>{task.prompt}</strong>
+        {task.response_type==='single_select' && <>
+          <select aria-label={task.prompt} value={current[task.id]||''} disabled={disabled} onChange={e=>update(task.id,e.target.value)}>
+            <option value="">Choose a response</option>
+            {task.options.map(o=><option key={o.id} value={o.id}>{o.text}</option>)}
+          </select>
+          {current[task.id] && <p>{task.options.find(o=>o.id===current[task.id])?.text}</p>}
+          <details><summary>Read all options</summary>{task.options.map(o=><button key={o.id} className="sim-row" disabled={disabled} aria-pressed={current[task.id]===o.id} onClick={()=>update(task.id,o.id)}>{o.text}</button>)}</details>
+        </>}
+        {task.response_type==='multi_select' && task.options.map(o=>{
+          const chosen=current[task.id]||[];
+          return <label key={o.id}><input type="checkbox" checked={chosen.includes(o.id)} disabled={disabled} onChange={()=>update(task.id, chosen.includes(o.id)?chosen.filter(x=>x!==o.id):[...chosen,o.id])}/>{o.text}</label>
+        })}
+        {task.response_type==='ordering' && <OrderedQuestion item={{id:item.id+task.id,interaction:{type:'ordering',cards:task.options}}} response={current[task.id]} onChange={v=>update(task.id,v)} disabled={disabled}/>}
+        {task.response_type==='number'&& <input aria-label={task.prompt} inputMode="decimal" disabled={disabled} value={current[task.id]??''} onChange={e=>update(task.id,e.target.value)}/>}
+      </fieldset>)}</>}
+    </div>}
+  </Steps>;
+}
+
+function taskText(task,value) {
+  if(value==null||value==='') return 'Unanswered';
+  return [value].flat().map(v=>task.options?.find(o=>o.id===v)?.text??String(v)).join(task.response_type==='ordering'?' → ':' · ');
+}
+
+function ResponseSummary({item,response}){
+  if(item.interaction.tasks)return item.interaction.tasks.map(t=><div key={t.id} className="sim-note"><b>{t.id} · {t.prompt}</b><p>{taskText(t,response?.[t.id])}</p></div>);
+  if(!response||!Object.keys(response).length)return <p>No decisions recorded yet.</p>;
+  const value=item.interaction.type==='firewall_rules'
+    ? response.map(r=>[r.priority,r.action,r.source_cidr,'→',r.destination_cidr,r.protocol,r.destination_port].join(' '))
+    : expectedAnswerText(item,response);
+  return <div className="sim-note">{[value].flat().map((v,i)=><p key={i}>{asText(v)}</p>)}</div>
+}
+
+function Feedback({item,feedback,reviewContext}){
+  const f=feedback;
+  return <section className="question-feedback" aria-live="polite">
+    <h3>{f.earned} / {f.possible} practice points</h3>
+    {(f.explanation||f.detail||f.correctAnswer!=null)&&<FlagContent item={item} feedback={feedback} target="explanation" reviewContext={reviewContext}/>}
+    {f.explanation&&<p>{f.explanation}</p>}
+    {f.detail?.tasks?.map(t=>{
+      const task=item.interaction.tasks?.find(task=>task.id===t.taskId);
+      return <div className="sim-note" key={t.taskId}><b>{t.points}/{t.possible} · {t.label||task?.prompt||t.taskId}</b>
+      {task&&t.correctResponse!=null&&<p>Expected — {taskText(task,t.correctResponse)}</p>}
+      <p>{t.explanation}</p></div>
+    })}
+    {f.detail?.allowedTotal!=null&&<p>{f.detail.allowedPassed}/{f.detail.allowedTotal} required connections passed. {f.detail.deniedPassed}/{f.detail.deniedTotal} prohibited connections were blocked. {f.detail.minimalScope?'Rule scope matches the policy.':'Check rule order and remove broader or redundant permissions.'}</p>}
+    {f.correctAnswer!=null&&<details><summary>Show expected answer</summary><pre>{asText(expectedAnswerText(item,f.correctAnswer))}</pre></details>}
+  </section>
+}
+
 
 export function QuestionRenderer({ item, response, onChange, feedback, reviewContext, disabled = false, onSimulate = async () => ({ accepted: false }), onTestFlow = async () => ({ decision: 'deny' }) }) {
   const { type, candidate_ids, min_selections, max_selections } = item.interaction;
@@ -252,7 +344,8 @@ export function QuestionRenderer({ item, response, onChange, feedback, reviewCon
     instructions: min_selections === max_selections ? `Select ${min_selections} ${min_selections === 1 ? 'record' : 'records'}.` : `Select ${min_selections}–${max_selections} records.`,
     toggle: (id) => onChange(chosen.includes(id) ? chosen.filter((entry) => entry !== id) : [...chosen, id]),
   } : undefined;
-  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} /><Exhibit item={item} /><EvidencePanel stimulus={item.stimulus} prompt={item.prompt} selection={selection} />
+  const evidence=<><Exhibit item={item} /><EvidencePanel stimulus={item.stimulus} prompt={item.prompt} selection={selection} /></>;
+  const controls=<>
     {['single_select', 'multi_select'].includes(type) && !selection && <SelectQuestion item={item} response={response} onChange={onChange} disabled={disabled} />}
     {type === 'text_entry' && <label className="practical-entry"><span>Type the full expansion</span><input value={response || ''} disabled={disabled} maxLength={item.interaction.max_length || 200} placeholder={item.interaction.placeholder || 'Your answer'} onChange={(event) => onChange(event.target.value)} autoComplete="off" /></label>}
     {type === 'numeric' && <label className="practical-entry"><span>Calculate your answer {item.interaction.unit && `(${item.interaction.unit})`}</span><input value={response ?? ''} disabled={disabled} inputMode="decimal" placeholder="Enter a number" onChange={(event) => onChange(event.target.value)} /></label>}
@@ -261,7 +354,15 @@ export function QuestionRenderer({ item, response, onChange, feedback, reviewCon
     {type === 'topology' && <TopologyQuestion item={item} response={response} onChange={onChange} disabled={disabled} />}
     {type === 'simulated_cli' && <CliQuestion key={item.id} item={item} response={response} onChange={onChange} disabled={disabled} onSimulate={onSimulate} />}
     {type === 'firewall_rules' && <FirewallQuestion item={item} response={response} onChange={onChange} disabled={disabled} onTestFlow={onTestFlow} />}
-    {type === 'legacy_pbq' && <LegacyPbqQuestion item={item} response={response} onChange={onChange} disabled={disabled} />}
-    {feedback && <section className="question-feedback" aria-live="polite"><h3>{feedback.earned} / {feedback.possible} practice points</h3><FlagContent item={item} feedback={feedback} target="explanation" reviewContext={reviewContext} />{feedback.explanation && <p>{feedback.explanation}</p>}{feedback.detail?.tasks && <ul>{feedback.detail.tasks.map((task) => <li key={task.taskId}>{task.taskId}: {task.points}/{task.possible} points · {task.explanation}</li>)}</ul>}{feedback.correctAnswer !== null && feedback.correctAnswer !== undefined && <details><summary>Show expected answer</summary><pre>{asText(expectedAnswerText(item, feedback.correctAnswer))}</pre></details>}</section>}
+  </>;
+  const practical=item.question_kind==='pbq';
+  const screen=type==='case_lab'? <Simulation item={item} response={response} onChange={onChange} disabled={disabled} Ordered={OrderedQuestion}/>:
+    type==='legacy_pbq'? <LegacyPbqQuestion {...{item,response,onChange,disabled,evidence}}/>:
+    practical?<Steps names={['Work through case','Review entries']} brief={<><p>{item.prompt}</p>{evidence}</>} disabled={disabled} onReset={()=>onChange(null)}>
+      {step=>step===0?<>{evidence}{controls}</>:<ResponseSummary item={item} response={response}/>}
+    </Steps>:<>{evidence}{controls}</>;
+  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} />
+    {screen}
+    {feedback && <Feedback {...{item,feedback,reviewContext}}/>}
   </article>;
 }

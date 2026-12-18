@@ -92,6 +92,20 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal(submitted.status, 200);
     assert.equal(submitted.body.attempt.status, 'completed');
     assert.equal(Object.keys(submitted.body.attempt.results).length, 90);
+    assert.doesNotMatch(JSON.stringify(submitted.body.attempt.results), /explanation|correctAnswer|rationales|correctResponse/);
+    const caseId = 'LAB-V1-IDENTITY';
+    for (const mode of ['learning', 'timed']) {
+      const lab = (await request('/api/practical/attempts', 'POST', {mode, ids:[caseId]})).body.attempt;
+      const labRoute = '/api/practical/attempts/' + lab.id;
+      const entry = {questionId:caseId,response:{pins:['A2','A5']}};
+      assert.equal((await request(labRoute+'/answer','PUT',entry)).status,200);
+      const check = await request(labRoute+'/check','POST',entry);
+      assert.equal(check.status,mode==='learning'?200:403);
+      const result = (await request(labRoute+'/submit','POST',{})).body.attempt.results[caseId];
+      assert.equal(result.earned,1);
+      if(mode==='learning') assert.match(result.detail.tasks[0].explanation,/A3 was denied/);
+      else assert.deepEqual(Object.keys(result).sort(),['correct','earned','possible']);
+    }
     const repeat = await request(`/api/practical/attempts/${id}/submit`, 'POST', {});
     assert.deepEqual(repeat.body.attempt.score, submitted.body.attempt.score);
     assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response })).status, 409);

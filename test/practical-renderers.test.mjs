@@ -58,3 +58,24 @@ test('expected-answer feedback resolves identifiers to visible text after choice
     assert.deepEqual(expectedAnswerText(topology, { slot: 'device' }), ['Management → Jump host']);
   } finally { await vite.close(); }
 });
+
+test('all bank PBQs have a case workspace and sign-in evidence is visible on step one', {timeout:30000}, async()=>{
+  const { simulations }=await import('../case-data.mjs');
+  const vite=await createServer({configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
+  try {
+    const {QuestionRenderer}=await vite.ssrLoadModule('/src/QuestionRenderer.jsx');
+    const bank=content.questions.filter(q=>['pbq','legacy_pbq'].includes(q.question_kind));
+    assert.equal(bank.length,233);
+    for(const item of [...bank,...simulations]){
+      const html=renderToStaticMarkup(React.createElement(QuestionRenderer,{item,response:null,onChange:()=>{}}));
+      assert.match(html,/Case steps/,item.id);
+      assert.match(html,/Next step/,item.id);
+      assert.doesNotMatch(html,/correctResponse|solution_rules|answer_key|question-feedback/,item.id);
+      if(item.id==='LAB-V1-IDENTITY'){
+        assert.match(html,/Pin the pair of successful \(OK\) sign-ins/);
+        assert.match(html,/P1 · Proxy/);
+        assert.match(html,/P3 · Proxy/);
+      }
+    }
+  } finally {await vite.close()}
+});

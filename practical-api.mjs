@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { simulations } from './case-data.mjs';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { gradePractical, publicPracticalItem, sanitizeResponse, simulateCli, validateFirewallRules, firewallDecision, parseIpv4 } from './practical-grade.mjs';
@@ -72,7 +73,7 @@ function assessmentContent(content, mode) {
   });
   return { ...content, questions, answerKeys };
 }
-function itemMap(content) { return new Map(content.questions.map((item) => [item.id, item])); }
+function itemMap(content) { return new Map([...content.questions, ...simulations].map((item) => [item.id, item])); }
 function examMap(content) { return new Map(content.exams.map((exam) => [exam.id, exam])); }
 function publicExam(exam, questionsById) {
   const roles = { knowledge: 0, short_interactive: 0, pbq: 0 };
@@ -120,11 +121,15 @@ function attemptSummary(attempt) {
 }
 function safeAttempt(attempt, content) {
   const byId = itemMap(content);
+  const learning = attempt.mode === 'learning';
+  const results = !attempt.score ? undefined : learning ? attempt.results :
+    Object.fromEntries(Object.entries(attempt.results).map(([id, { earned, possible, correct }]) =>
+      [id, { earned, possible, correct }]));
   return { ...attemptSummary(attempt), questionIds: attempt.questionIds, cursor: attempt.cursor || 0,
     responses: attempt.responses, flags: attempt.flags, timeByItem: attempt.timeByItem || {}, revision: attempt.revision,
     items: attempt.questionIds.map((id) => itemForAttempt(byId.get(id), attempt)),
-    feedback: attempt.mode === 'learning' || attempt.score ? attempt.feedback || {} : {},
-    results: attempt.score ? attempt.results : undefined };
+    feedback: learning ? Object.fromEntries(Object.entries(attempt.feedback || {}).filter(([id]) =>
+      !attempt.lastChecks?.[id] || JSON.stringify(attempt.lastChecks[id].response) === JSON.stringify(attempt.responses[id]))) : {}, results };
 }
 function progressFor(state, id) { return state.learning[id] || { attemptCount: 0, incorrectCount: 0, mastery: 0, lastSeen: null, spacedReviewDue: null, bookmarked: false }; }
 function updateLearning(state, id, grade, timestamp) {
@@ -290,7 +295,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         categories: Object.fromEntries(Object.entries(content.drills.categories).map(([id, category]) => [id, { title: category.title, count: category.question_ids.length }])),
         topics: [...new Set(content.questions.map((item) => item.topic))].sort(),
         objectives: [...new Set(content.questions.map((item) => item.objective_id).filter(Boolean))].sort(),
-        metadata: content.questions.map(publicMeta),
+        metadata: content.questions.map(publicMeta), simulations: simulations.map(publicMeta),
         attempts: attempts.map(attempt => progressSummary(attempt, byId)), archived: historyList(state), learning: state.learning,
         flaggedIds: [...new Set(attempts.flatMap((attempt) => Object.entries(attempt.flags || {}).filter(([, flagged]) => flagged).map(([id]) => id)))],
         streak: streak(state.activityDates), activityDates: state.activityDates,
