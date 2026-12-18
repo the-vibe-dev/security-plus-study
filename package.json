@@ -24,7 +24,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "vite": "^7.3.7"
+    "vite": "^7.3.8"
   },
   "description": "Free local Security+ SY0-701 study app with 1,546 practice items, 18 assessments, interactive PBQs, simulated CLI labs, and progress tracking.",
   "engines": {
