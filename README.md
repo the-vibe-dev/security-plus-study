@@ -9,8 +9,8 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 | Study material | Count |
 | --- | --- |
 | Knowledge questions, including multiple-select items | 857 |
-| Interactive exercises | 639 |
-| Multi-part performance-based scenarios (PBQs) | 50 |
+| Short interactive exercises | 456 |
+| Multi-step performance-based questions (PBQs) | 233 |
 | Fixed-bank items | 1,546 |
 | Supplemental multi-step simulations | 7 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
@@ -25,7 +25,7 @@ Results separate unanswered questions from missed answers. Blanks still earn zer
 
 Practice includes matching, ordering, ports and protocols, acronyms, architecture roles, firewall rules, log interpretation, and simulated CLI tasks. Every item appears once across the assessment catalog; retakes reuse those fixed items. Assessment domain counts describe the practice material and do not reproduce an official exam blueprint or scoring formula.
 
-CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only. Practice includes single-service policies, combined services, ordered exceptions and repairs to existing rules. A policy that permits none of the required traffic earns zero on these exercises.
+CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only. Practice includes single-service policies, combined services, ordered exceptions and repairs to existing rules. A policy that permits none of the required traffic earns zero for the policy portion.
 
 Selected questions include diagrams of network paths, certificate chains, access permissions, and recovery dependencies. Comparison charts show measured values alongside the original evidence. Use **Enlarge** to inspect labels, or select a frame number in a simulated packet capture to inspect its details. Recovery timelines show the evidence used to evaluate downtime and data loss. The Acronyms trainer uses 52 typed prompts. Across the fixed assessments those same slots provide 26 recognition questions and 26 typed prompts. This mix is a study choice, not an official exam distribution.
 
@@ -79,7 +79,11 @@ For password-free manual use, leave `NODE_ENV`, `STUDY_USERNAME`, and `STUDY_PAS
 5. Use **Flag content** or **Flag explanation / answer key** when something needs a closer look.
 6. Open **Flashcards** from navigation or Overview for quick recall and printable CSV downloads.
 
-In **PBQ Labs**, choose **Practice case** to check decisions and read explanations, or start the 45-minute simulation exam to take all seven cases together. Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History.
+In **PBQ Labs**, filter 233 bank cases by topic. Choose **Practice case** to check decisions and read explanations, or take a random timed set of up to five cases from the selected topic. The seven featured simulations also have their own 45-minute exam.
+
+New bank cases include a separate graded worksheet. Classify records, identify services for a firewall change, or convert local timestamps to UTC. The worksheet contributes 50% when the main decision is single choice and 25% for other tasks. Each question keeps its original point budget. Older attempts retain the layout and scoring in use when they started.
+
+Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History.
 
 Use **Situation brief** to reopen the case requirements. The original multi-part labs group related decisions into steps and include a final review screen. Evidence pins in those original labs are temporary notes. Graded responses save with the attempt. Ordering and timeline tasks include **Use this order** to confirm a sequence without moving a card.
 

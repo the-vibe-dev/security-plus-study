@@ -1,3 +1,4 @@
+import { worksheet, presentBankItem } from '../bank-work.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -54,24 +55,35 @@ test('all ten fixed exams and eight additional assessments save, resume and grad
     assert.equal(overview.exams.length, 18);
     const placed = new Set();
     for (const exam of overview.exams) {
-      const started = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: exam.id })).attempt;
+      const started = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: exam.id, workspaceVersion: 2 })).attempt;
       assert.equal(started.itemCount, exam.count);
       assert.equal(started.manifestVersion, exam.version);
       assert.ok(started.deadlineAt);
       assert.deepEqual(started.feedback, {});
+      const responses = {};
       for (const id of started.questionIds) {
         assert.equal(placed.has(id), false, `cross-assessment repeat ${id}`);
         placed.add(id);
         const item = itemById.get(id);
         const response = item.recognition ? bundle.answerKeys[id].answer[0] : canonicalResponse(item, bundle.answerKeys[id]);
         if (item.recognition) assert.equal(started.items.find(q => q.id === id).interaction.type, 'single_select');
-        await request(`/api/practical/attempts/${started.id}/answer`, 'PUT', { questionId: id, response });
+        const page = started.items.find(q => q.id === id);
+        if (['pbq','legacy_pbq'].includes(item.question_kind)) {
+          assert.ok(page.work, id);
+          const primary = page.interaction.type === item.interaction.type ? response :
+            presentBankItem({ workspaceVersion: 2 }, item).interaction.options[0];
+          responses[id] = { primary, entries: worksheet(item).fields.map(f => f.accepted[0]) };
+        } else responses[id] = response;
       }
+      await request(`/api/practical/attempts/${started.id}/draft`, 'PUT', { baseRevision: 0, cursor: 0, responses, flags: {} });
       const resumed = (await request(`/api/practical/attempts/${started.id}`)).attempt;
       assert.equal(resumed.answeredCount, exam.count);
       assert.equal(Object.keys(resumed.responses).length, exam.count);
       assert.deepEqual(resumed.feedback, {});
       const completed = (await request(`/api/practical/attempts/${started.id}/submit`, 'POST', {})).attempt;
+      for (const result of Object.values(completed.results)) {
+        assert.deepEqual(Object.keys(result).sort(), ['correct', 'earned', 'possible']);
+      }
       assert.equal(completed.status, 'completed');
       assert.equal(completed.score.earned, completed.score.possible, exam.id);
       assert.equal(Object.keys(completed.results).length, exam.count);

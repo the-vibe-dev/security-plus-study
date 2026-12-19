@@ -139,3 +139,61 @@
   background: var(--p-accent);
   color: var(--p-surface);
 }
+
+.bank-work {
+  margin: 1rem 0;
+}
+.bank-field {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--p-line);
+  overflow-wrap: anywhere;
+}
+.bank-field > div:first-child {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.bank-field small {
+  display: block;
+  margin-bottom: 4px;
+}
+.bank-field input {
+  width: 160px;
+}
+.bank-field button + button {
+  margin-left: 6px;
+}
+.bank-field [aria-pressed='true'] {
+  outline: 2px solid var(--p-accent);
+}
+.bank-field b {
+  max-width: 100%;
+}
+.sim .legacy-task .sim-row {
+  white-space: normal;
+  height: auto;
+}
+
+.bank-trays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.bank-trays > div {
+  padding: 12px;
+  border: 1px dashed var(--p-accent);
+  border-radius: 10px;
+  background: var(--p-soft);
+}
+.bank-trays button {
+  padding: 5px 8px;
+  margin: 4px 4px 0 0;
+}
+.bank-field[draggable='true'] {
+  cursor: grab;
+}

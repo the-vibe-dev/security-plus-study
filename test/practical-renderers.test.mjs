@@ -61,14 +61,16 @@ test('expected-answer feedback resolves identifiers to visible text after choice
 
 test('all bank PBQs have a case workspace and sign-in evidence is visible on step one', {timeout:30000}, async()=>{
   const { simulations }=await import('../case-data.mjs');
+  const { presentBankItem }=await import('../bank-work.mjs');
   const vite=await createServer({configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false}});
   try {
     const {QuestionRenderer}=await vite.ssrLoadModule('/src/QuestionRenderer.jsx');
     const bank=content.questions.filter(q=>['pbq','legacy_pbq'].includes(q.question_kind));
     assert.equal(bank.length,233);
-    for(const item of [...bank,...simulations]){
+    for(const item of [...bank.map(q=>presentBankItem({workspaceVersion:2},q)),...simulations]){
       const html=renderToStaticMarkup(React.createElement(QuestionRenderer,{item,response:null,onChange:()=>{}}));
       assert.match(html,/Case steps/,item.id);
+      assert.doesNotMatch(html,/Work through case/,item.id);
       assert.match(html,/Next step/,item.id);
       assert.doesNotMatch(html,/correctResponse|solution_rules|answer_key|question-feedback/,item.id);
       if(item.id==='LAB-V1-IDENTITY'){

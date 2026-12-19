@@ -1,8 +1,9 @@
+import { replaceTicket, bankPrompt, presentBankItem, cleanBankResponse, scoreBankResponse } from './bank-work.mjs';
 import fs from 'node:fs';
 import { simulations } from './case-data.mjs';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
-import { gradePractical, publicPracticalItem, sanitizeResponse, simulateCli, validateFirewallRules, firewallDecision, parseIpv4 } from './practical-grade.mjs';
+import { simulateCli, validateFirewallRules, firewallDecision, parseIpv4 } from './practical-grade.mjs';
 
 const CONTENT_FILE = 'practical-content.json';
 const STATE_FILE = 'practical-state.json';
@@ -89,7 +90,7 @@ function stableOrder(values, seed) {
   });
 }
 function itemForAttempt(item, attempt) {
-  const publicItem = publicPracticalItem(item);
+  const publicItem = presentBankItem(attempt,item);
   const ui = publicItem.interaction;
   if (Array.isArray(ui.options)) ui.options = stableOrder(ui.options, `${attempt.id}:${item.id}:options`);
   if (ui.type === 'matching') ui.right = stableOrder(ui.right, `${attempt.id}:${item.id}:right`);
@@ -195,7 +196,7 @@ function scoreAttempt(attempt, content, state, now) {
   for (const id of attempt.questionIds) {
     const item = byId.get(id);
     const key = content.answerKeys[id];
-    const result = gradePractical(item, key, attempt.responses[id] ?? null);
+    const result = scoreBankResponse(attempt, item, key, attempt.responses[id] ?? null);
     results[id] = result;
     const role = attempt.roles[id];
     roleTotals[role].earned += result.earned;
@@ -277,7 +278,7 @@ function selectQuestions(content, state, input) {
   return candidates.slice(0, count);
 }
 function historyList(state) { return Object.values(state.archived || {}).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt))); }
-function publicMeta(item) { return { id: item.id, origin: item.origin, domainId: item.domain_id, objectiveId: item.objective_id, topic: item.topic, difficulty: item.difficulty, questionKind: item.question_kind, interactionType: item.interaction.type, points: item.points, prompt: item.prompt }; }
+function publicMeta(item) { return { id: item.id, origin: item.origin, domainId: item.domain_id, objectiveId: item.objective_id, topic: item.topic, difficulty: item.difficulty, questionKind: item.question_kind, interactionType: replaceTicket(item).interaction.type, points: item.points, prompt: bankPrompt(item) }; }
 function routeId(pathname) { return /^\/api\/practical\/attempts\/([0-9a-f-]{36})(?:\/(answer|draft|check|submit|pause|resume|continue|delete-result))?$/.exec(pathname); }
 
 async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, send, bodyBytes }) {
@@ -324,7 +325,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       }
       const now = new Date();
       const id = randomUUID();
-      const attempt = { id, owner, mode, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
+      const attempt = { id, owner, mode, workspaceVersion: input.workspaceVersion === 2 ? 2 : 1, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
         startedAt: now.toISOString(), deadlineAt: limitMinutes ? new Date(now.getTime() + limitMinutes * 60000).toISOString() : null,
         submittedAt: null, elapsedSeconds: null, questionIds: selected.map((entry) => entry.item.id),
         roles: Object.fromEntries(selected.map((entry) => [entry.item.id, entry.role])), responses: {}, flags: {}, cursor: 0,
@@ -391,7 +392,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         const nextResponses = {};
         for (const [id, response] of Object.entries(input.responses)) {
           if (!validId(id)) error(400, 'Unknown question in draft.');
-          const clean = sanitizeResponse(byId.get(id), response);
+          const clean = cleanBankResponse(attempt, byId.get(id), response);
           if (clean !== null) nextResponses[id] = clean;
         }
         const nextFlags = {};
@@ -419,7 +420,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         const index = attempt.questionIds.indexOf(input.questionId);
         if (index < 0) error(400, 'Question is not in this attempt.');
         const item = itemMap(content).get(input.questionId);
-        const response = sanitizeResponse(item, input.response);
+        const response = cleanBankResponse(attempt, item, input.response);
         if (input.baseRevision !== undefined) {
           const base = Number(input.baseRevision);
           if (!Number.isInteger(base) || base < 0 || base > attempt.revision) error(400, 'Invalid attempt revision.');
@@ -446,7 +447,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         const input = parseBody(await bodyBytes(req, API_LIMIT));
         if (!attempt.questionIds.includes(input.questionId)) error(400, 'Question is not in this attempt.');
         const item = itemMap(content).get(input.questionId);
-        const response = sanitizeResponse(item, input.response);
+        const response = cleanBankResponse(attempt, item, input.response);
         if (response === null) error(400, 'Enter an answer before checking.');
         const token = input.requestId;
         if (token !== undefined && (typeof token !== 'string' || token.length > 120)) error(400, 'Invalid request ID.');
@@ -459,7 +460,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
           if (!Number.isInteger(base) || base < 0 || base > attempt.revision) error(400, 'Invalid attempt revision.');
           if (base < (attempt.questionRevisions?.[item.id] || 0)) error(409, 'Another tab changed this answer. Refresh to reconcile your saved browser draft.');
         }
-        const grade = gradePractical(item, content.answerKeys[item.id], response);
+        const grade = scoreBankResponse(attempt, item, content.answerKeys[item.id], response);
         const now = new Date().toISOString();
         attempt.responses[item.id] = response;
         attempt.checkHistory ||= {};

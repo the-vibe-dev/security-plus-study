@@ -1,0 +1,1213 @@
+{
+  "SEC-PBQ-001": [
+    "Validate the branch access log. Visitors need a sponsor and an escort throughout their visit.",
+    "+V12 · sponsor Lee · escorted in and out",
+    "-V18 · sponsor May · badge issued for solo access",
+    "-V20 · escorted by Lee · sponsor pending",
+    "A badge alone cannot establish sponsorship or continuous supervision."
+  ],
+  "SEC-PBQ-002": [
+    "Approve bindings for pay.example.test with a trusted chain and a current certificate.",
+    "-SAN api.example.test · valid · trusted",
+    "+SAN *.example.test · valid · trusted",
+    "-SAN pay.example.test · expired · trusted",
+    "A wildcard covers one label. Both the name and validity period must pass."
+  ],
+  "SEC-PBQ-003": [
+    "Route apparent password sprays for investigation.",
+    "+40 users · one shared guess · one source",
+    "-One user · 400 different guesses",
+    "+18 users · same two guesses per user",
+    "Spraying spreads a small password set across many accounts."
+  ],
+  "SEC-PBQ-004": [
+    "Isolate endpoints with confirmed active malware under the incident playbook.",
+    "-EDR-43 · blocked before execution · clean follow-up",
+    "+EDR-72 · ransomware writing files",
+    "+EDR-98 · active malicious process verified",
+    "Contain active execution promptly. A prevented launch alone calls for verification."
+  ],
+  "SEC-PBQ-005": [
+    "Approve durable fixes for unsafe database queries.",
+    "-Concatenate escaped UI input directly",
+    "+Bind values in a prepared query",
+    "-Reject apostrophes in the browser only",
+    "Binding separates values from query syntax and also protects non-browser callers."
+  ],
+  "SEC-PBQ-006": [
+    "Authorize payment changes verified via a previously registered contact.",
+    "+Callback to vendor master number confirms change",
+    "-Callback to number in change request",
+    "-New bank letter from same email thread",
+    "An independent contact path prevents the sender from controlling verification."
+  ],
+  "SEC-PBQ-007": [
+    "Permit only the application node 10.4.2.8 to reach the database 10.4.3.9 on TCP 5432.",
+    "-10.4.2.9 → 10.4.3.9 tcp/5432",
+    "-10.4.2.8 → 10.4.3.9 tcp/22",
+    "+10.4.2.8 → 10.4.3.9 tcp/5432",
+    "Each permitted flow must match the host pair and service together."
+  ],
+  "SEC-PBQ-008": [
+    "Assign tenant tasks for a provider-managed SaaS application.",
+    "+Disable accounts for departures",
+    "-Patch provider hypervisors",
+    "+Review tenant sharing defaults",
+    "The provider maintains infrastructure while the customer administers access and data sharing."
+  ],
+  "SEC-PBQ-009": [
+    "Release payroll exports only to approved recipients over encrypted channels.",
+    "-Approved analyst · plain FTP",
+    "+Approved processor · SFTP",
+    "-Personal mailbox · TLS",
+    "Transport protection cannot substitute for recipient approval."
+  ],
+  "SEC-PBQ-010": [
+    "Accept recovery trials with a two-hour outage limit and 30-minute loss limit.",
+    "+Offline 110 min · lost 30 min",
+    "-Offline 100 min · lost 40 min",
+    "-Offline 125 min · lost 5 min",
+    "Both elapsed downtime and missing data must stay within their own limits."
+  ],
+  "SEC-PBQ-011": [
+    "Approve safeguards for an unpatchable controller that must run continuously.",
+    "+Restrict peers at an upstream gateway",
+    "+Monitor a mirrored port passively",
+    "-Reboot every shift for an agent install",
+    "External controls reduce exposure without interrupting the controller."
+  ],
+  "SEC-PBQ-012": [
+    "Approve guest wireless sessions limited to internet access and isolated from peers.",
+    "-Internet only · peers reachable",
+    "-Internal shares reachable · peers blocked",
+    "+WAN only · peers blocked",
+    "Separate both internal resources and neighboring clients."
+  ],
+  "SEC-PBQ-013": [
+    "Keep sessions enforcing 15 minutes idle and 8 hours absolute maximum.",
+    "+Idle 10 min · absolute 8 h",
+    "-Idle 15 min · sliding expiry only",
+    "+Idle 15 min · absolute 6 h",
+    "A sliding timer can extend an active session indefinitely without an absolute bound."
+  ],
+  "SEC-PBQ-014": [
+    "Authorize temporary elevation only with owner approval and automatic removal.",
+    "-Owner signed · permanent",
+    "+Owner signed · expires in 45 min",
+    "-Self-approved · expires in 15 min",
+    "Time limits and independent approval address different risks."
+  ],
+  "SEC-PBQ-015": [
+    "Escalate internet-facing systems with active exploitation confirmed by the response team.",
+    "+Public gateway · confirmed exploitation",
+    "-Public wiki · high score only",
+    "-Internal kiosk · exploit confirmed",
+    "The emergency queue uses exposure and exploitation together. Other findings still need tracking."
+  ],
+  "SEC-PBQ-016": [
+    "Pin transfers tied to incident session 8F after its 14:12 UTC sign-in.",
+    "-14:18Z · session 8E · 90 MB",
+    "+14:13Z · session 8F · 20 MB",
+    "+14:32Z · session 8F · 4 GB",
+    "The session identifier ties activity to the login even when volumes differ."
+  ],
+  "SEC-PBQ-017": [
+    "Authorize containment under a preserve-volatile-evidence directive.",
+    "+Quarantine through endpoint network controls",
+    "-Power down the running host",
+    "+Block outbound traffic at the gateway",
+    "Network isolation can contain activity while retaining volatile memory."
+  ],
+  "SEC-PBQ-018": [
+    "Accept custody transfers showing both parties, item ID and UTC time.",
+    "-D3 · May to Lee · time missing",
+    "-09:15Z · D3 · Lee to unknown",
+    "+10:42Z · D3 · Lee to Kim",
+    "A custody trail must identify the object, handoff time and participants."
+  ],
+  "SEC-PBQ-019": [
+    "Close retired-device tickets with a verified sanitization record tied to the serial.",
+    "+SN22 · verified erase · receipt SN22",
+    "-SN43 · reset initiated · receipt pending",
+    "-SN15 · verified erase · receipt SN51",
+    "Verification must cover the actual device being retired."
+  ],
+  "SEC-PBQ-020": [
+    "Allow automation without human approval for read-only enrichment.",
+    "-Disable user account",
+    "+Retrieve asset owner",
+    "+Read existing reputation report",
+    "Enrichment gathers context. A state change requires separate permission."
+  ],
+  "SEC-PBQ-021": [
+    "Mark messages that pass DMARC under strict alignment for From example.test.",
+    "+SPF fail · DKIM pass d=example.test",
+    "-SPF pass mail.example.test · DKIM fail",
+    "+SPF pass example.test · DKIM fail",
+    "One passing aligned method suffices. Strict alignment requires an exact domain match."
+  ],
+  "SEC-PBQ-022": [
+    "Approve financially positive controls using only annual expected savings minus annual cost.",
+    "-Loss 12k → 8k · cost 5k",
+    "+Loss 30k → 9k · cost 12k",
+    "-Loss 20k → 10k · cost 10k",
+    "The net benefits are negative one thousand, positive nine thousand and break-even respectively for the stated loss pairs."
+  ],
+  "SEC-PBQ-023": [
+    "Approve contracts with 24-hour breach notice or faster and explicit audit rights.",
+    "+12 h · customer audit clause",
+    "-24 h · annual report only",
+    "-72 h · customer audit clause",
+    "A periodic assurance report does not grant a contractual right to audit."
+  ],
+  "SEC-PBQ-024": [
+    "Authorize destruction only after retention expires and all holds are lifted.",
+    "-Expired · litigation hold active",
+    "+Expired · hold released",
+    "-Two years remaining · no hold",
+    "A legal hold suspends normal destruction. Mandatory retention still applies independently."
+  ],
+  "SEC-PBQ-025": [
+    "Accept comparable awareness trials using the same cohort and delivery channel as the original staff email test.",
+    "-Contractors · email",
+    "+Same staff · email",
+    "-Same staff · SMS",
+    "Changing the population or medium can distort comparisons."
+  ],
+  "SEC2-PBQ-001": [
+    "Mark releases eligible to proceed within 01:00–02:00 UTC with a tested rollback.",
+    "+01:15Z · rollback verified",
+    "-01:30Z · rollback drafted",
+    "-02:15Z · rollback verified",
+    "Change authorization covers both timing and reversibility."
+  ],
+  "SEC2-PBQ-002": [
+    "Approve offline packages verified against a signature from a previously trusted publisher key.",
+    "-Checksum included on same drive",
+    "-Signature valid under key supplied only on drive",
+    "+Signature valid under pinned publisher key",
+    "An independent trust anchor authenticates origin even on disconnected media."
+  ],
+  "SEC2-PBQ-003": [
+    "Flag gateway binding deviations. VLAN 12 uses gateway MAC ending 7A and VLAN 14 uses 9B.",
+    "-VLAN 12 · gateway …7A",
+    "+VLAN 14 · gateway …7A",
+    "+VLAN 12 · gateway …9B",
+    "Compare each binding with its own VLAN baseline."
+  ],
+  "SEC2-PBQ-004": [
+    "Escalate service outages when errors exceed 2% or p95 latency exceeds 500 ms.",
+    "+3% · 240 ms",
+    "-2% · 500 ms",
+    "+1% · 650 ms",
+    "Either threshold triggers escalation. Equality stays within these limits."
+  ],
+  "SEC2-PBQ-005": [
+    "Approve interpreter runs restricted to signed scripts from the managed directory.",
+    "-Signed · Downloads",
+    "+Signed · managed directory",
+    "-Unsigned · managed directory",
+    "A trusted location and a verified signature constrain different aspects of execution."
+  ],
+  "SEC2-PBQ-006": [
+    "Promote only signed images whose deployed digest matches the reviewed digest.",
+    "+Signed · reviewed 7a · deploy 7a",
+    "-Signed · reviewed 2b · deploy 8d",
+    "-Unsigned · reviewed 1c · deploy 1c",
+    "A mutable tag can refer to a different build. Verify the authorized artifact."
+  ],
+  "SEC2-PBQ-007": [
+    "Allow data across the analytics boundary only after tokenization and with encrypted transport.",
+    "-Raw IDs · TLS",
+    "-Tokens · plaintext",
+    "+Tokens · TLS",
+    "Channel encryption protects transit while tokenization limits downstream disclosure."
+  ],
+  "SEC2-PBQ-008": [
+    "Route stateless tasks under five minutes to the short-lived worker pool.",
+    "+90 s · external state",
+    "-40 s · persistent local state",
+    "-320 s · external state",
+    "Workers can be replaced between calls and terminate at their runtime limit."
+  ],
+  "SEC2-PBQ-009": [
+    "Retire keys only when no retained backup still requires them.",
+    "-K2 · archived copy depends on K2",
+    "+K3 · all copies rewrapped and restore tested",
+    "+K4 · last dependent copy expired and destroyed",
+    "Key lifetime follows the last recoverable data dependency."
+  ],
+  "SEC2-PBQ-010": [
+    "Confirm service recovery only when login and a write transaction both succeed.",
+    "-Node up · login OK · write timed out",
+    "+Login OK · write committed",
+    "-Health probe OK · login unavailable",
+    "Compute health alone cannot demonstrate end-to-end availability."
+  ],
+  "SEC2-PBQ-011": [
+    "Permit telemetry only from the plant to the historian across a one-way boundary.",
+    "+Plant → historian · measurements",
+    "-Historian → plant · acknowledgments",
+    "-Historian → plant · configuration",
+    "Even acknowledgments require a reverse channel."
+  ],
+  "SEC2-PBQ-012": [
+    "Admit managed devices with current patches and active endpoint protection.",
+    "-Managed · current · agent stopped",
+    "+Managed · current · agent running",
+    "-Unmanaged · current · agent running",
+    "All posture requirements must hold at admission."
+  ],
+  "SEC2-PBQ-013": [
+    "Accept signed, current assertions intended for portal-A from trusted issuer I1.",
+    "+I1 · portal-A · signed and current",
+    "-I1 · portal-B · signed and current",
+    "-I2 · portal-A · signed and current",
+    "Audience and issuer checks prevent accepting a valid assertion at the wrong service."
+  ],
+  "SEC2-PBQ-014": [
+    "Flag effective access that combines vendor creation and payment approval.",
+    "+Create via group · approve directly",
+    "-Create directly · view payments",
+    "+Create and approve via nested groups",
+    "Separation of duties includes inherited privileges."
+  ],
+  "SEC2-PBQ-015": [
+    "Count completed authenticated assessments only.",
+    "-Discovery successful · credentials rejected",
+    "-Login successful · job aborted",
+    "+Login successful · local checks completed",
+    "Both successful authentication and execution evidence are needed for coverage."
+  ],
+  "SEC2-PBQ-016": [
+    "For a trigger of 6 or more events, pin false positives.",
+    "-7 events · confirmed abuse",
+    "+6 events · verified maintenance",
+    "-5 events · verified maintenance",
+    "Only a benign case that actually triggered is a false positive."
+  ],
+  "SEC2-PBQ-017": [
+    "Authorize revocation after the replacement is active on every replica and passes health checks.",
+    "-3/4 rotated · healthy",
+    "+4/4 rotated · healthy",
+    "-4/4 rotated · writes failing",
+    "Confirm every consumer can use the replacement to avoid a partial outage."
+  ],
+  "SEC2-PBQ-018": [
+    "Pin events generated before 12:00 UTC using source clocks, ignoring arrival time.",
+    "+11:59Z accurate · received 12:04Z",
+    "-11:59Z two minutes slow · received 12:06Z",
+    "+12:01Z three minutes fast · received 12:09Z",
+    "Subtract fast clock offsets and add slow offsets to reconstruct occurrence times."
+  ],
+  "SEC2-PBQ-019": [
+    "Allow managed content transfers only to other managed apps.",
+    "-Work mail → personal notes",
+    "+Work mail → managed editor",
+    "+Managed editor → work drive (managed)",
+    "The destination must preserve application management controls."
+  ],
+  "SEC2-PBQ-020": [
+    "Process only unseen event IDs. The durable ledger already includes A9 and B2.",
+    "-A9 · retry 2",
+    "+B3 · delivery 1",
+    "-B2 · replay",
+    "A durable idempotency key prevents repeated side effects across retransmissions."
+  ],
+  "SEC2-PBQ-021": [
+    "Accept only sessions with encryption and validated peer identity.",
+    "+TLS · trusted chain · name matches",
+    "-TLS · name mismatch",
+    "-Plaintext · trusted network",
+    "Encryption alone cannot establish the intended peer."
+  ],
+  "SEC2-PBQ-022": [
+    "Approve exceptions with an accountable owner, compensating control and expiry within 30 days.",
+    "-Owner assigned · monitoring · indefinite",
+    "+Owner assigned · isolation · 20 days",
+    "-Owner pending · isolation · 7 days",
+    "Residual risk needs an owner and a finite reassessment date."
+  ],
+  "SEC2-PBQ-023": [
+    "Accept assurance reports covering the new analytics feature in the current review period.",
+    "+Current · analytics in scope",
+    "-Current · core product only",
+    "-Expired · analytics in scope",
+    "The report scope and period define what assurance can be drawn."
+  ],
+  "SEC2-PBQ-024": [
+    "Authorize reuse only for aggregate research with privacy approval.",
+    "-Individual scores · approved",
+    "+Department totals · approved",
+    "-Department totals · review pending",
+    "Minimization and purpose approval are independent requirements."
+  ],
+  "SEC2-PBQ-025": [
+    "Close findings after independent verification on production.",
+    "-Owner confirms deployment",
+    "+Auditor retested production successfully",
+    "-Auditor retested staging successfully",
+    "Verification must demonstrate operating effectiveness in the affected environment."
+  ],
+  "SPX-MATCHING-001": [
+    "Pin denied operations that occurred after successful authentication.",
+    "-14:01 auth=fail session=none",
+    "+14:03 session=E4 auth=ok export=403",
+    "+14:07 session=D9 auth=ok delete=403",
+    "A valid session allows the application to evaluate the requested operation separately."
+  ],
+  "SPX-MATCHING-003": [
+    "Release certificates with a signed good response current at 12:00 UTC.",
+    "-Good · signed · expires 11:50",
+    "+Good · signed · expires 12:30",
+    "-Unknown · signed · expires 13:00",
+    "A stale or unknown status cannot establish a current good result."
+  ],
+  "SPX-MATCHING-005": [
+    "Accept requests with a verified shared-key tag and a fresh sequence number above 881.",
+    "+Tag verified · seq 882",
+    "-Digest only · seq 883",
+    "-Tag verified · seq 880",
+    "An authenticated tag covers integrity. Sequence state rejects old messages even if genuine."
+  ],
+  "SPX-MATCHING-007": [
+    "Approve additions to an existing password that supply a distinct factor.",
+    "-Account PIN",
+    "+Hardware security key",
+    "+Fingerprint on a trusted sensor",
+    "A second memorized value stays in the knowledge category."
+  ],
+  "SPX-MATCHING-009": [
+    "Move devices to production after identity verification and a passing posture check.",
+    "+Device cert valid · compliant",
+    "-Device unknown · compliant",
+    "-Device cert valid · missing patch",
+    "Network placement depends on both identity and device health."
+  ],
+  "SPX-MATCHING-010": [
+    "Route high and critical findings to expedited review under a 7.0 or higher cutoff.",
+    "-6.9 · public server",
+    "+7.0 · internal client",
+    "+9.8 · lab node",
+    "The numerical rule here measures severity. Remediation order may also consider exposure."
+  ],
+  "SPX-MATCHING-012": [
+    "Accept transfers only with a verified request token bound to the active session.",
+    "-Cookie present · token missing",
+    "-Session R · token issued for Q",
+    "+Session R · verified token for R",
+    "Automatically sent credentials alone do not show that the application initiated the request."
+  ],
+  "SPX-MATCHING-014": [
+    "Identify test evidence obtained from runtime behavior rather than source inspection.",
+    "+QA request trace · status 400",
+    "-Repository lint report",
+    "+Observed server response headers",
+    "The deployed service produces responses that static source analysis cannot observe."
+  ],
+  "SPX-MATCHING-016": [
+    "Pin activity attributable to workstation W12 process instance 431 at 09:00, before its 09:03 exit.",
+    "-W13 · 09:01 · PID 431",
+    "+W12 · 09:02 · PID 431 file write",
+    "-W12 · 10:00 · PID 431 file read",
+    "Process IDs can recur across hosts and after termination."
+  ],
+  "SPX-MATCHING-018": [
+    "Permit SaaS uploads only to the corporate tenant from compliant devices.",
+    "-Personal tenant · managed compliant",
+    "+Corporate tenant · compliant",
+    "-Corporate tenant · unknown device",
+    "The tenant boundary matters even when both destinations use the same cloud service."
+  ],
+  "SPX-MATCHING-020": [
+    "Group access ports in the same broadcast domain as access port 7 on VLAN 40.",
+    "+Port 8 · access 40",
+    "-Port 9 · access 41",
+    "+Port 20 · access 40",
+    "The assigned VLAN determines Layer 2 membership across the switch."
+  ],
+  "SPX-MATCHING-022": [
+    "Pin return segments matching the translated TCP session 198.51.100.7:51001 to 192.0.2.9:443.",
+    "-192.0.2.9:443 → 198.51.100.7:51002 TCP",
+    "+192.0.2.9:443 → 198.51.100.7:51001 TCP",
+    "-192.0.2.9:443 → 198.51.100.7:51001 UDP",
+    "Reverse traffic must match the translated port, addresses and protocol."
+  ],
+  "SPX-MATCHING-024": [
+    "Approve personal WLAN profiles requiring WPA3 only and mandatory protected management frames.",
+    "-WPA2/WPA3 transition · PMF optional",
+    "-WPA3 Enterprise · PMF required",
+    "+WPA3 Personal · PMF required",
+    "Transition mode still admits older clients and Enterprise uses a different authentication model."
+  ],
+  "SPX-MATCHING-026": [
+    "Permit the mail playbook to collect metadata and open cases. Containment requires approval.",
+    "+Attach sender reputation",
+    "+Create incident ticket",
+    "-Remove message from all mailboxes",
+    "A mailbox change is containment. The other actions prepare evidence for review."
+  ],
+  "SPX-MATCHING-028": [
+    "Approve directory connections requiring TLS before any directory protocol messages.",
+    "-Port 389 · plaintext bind",
+    "-Port 389 · StartTLS request first",
+    "+Port 636 · TLS handshake first",
+    "An upgrade request is itself a directory protocol exchange."
+  ],
+  "SPX-MATCHING-030": [
+    "Pin valid address resolutions for gateway 10.0.0.1, registered MAC ending 3C.",
+    "+10.0.0.1 is at …3C",
+    "-10.0.0.1 is at …91",
+    "-10.0.0.9 is at …3C",
+    "Validate both sides of the IP to hardware address binding."
+  ],
+  "SPX-MATCHING-032": [
+    "Approve privileged sessions recorded throughout with credentials valid at most 60 minutes.",
+    "-60 min · login event only",
+    "+30 min · full recording",
+    "-90 min · full recording",
+    "A sign-in event cannot reconstruct the privileged actions taken later."
+  ],
+  "SPX-MATCHING-034": [
+    "Accept identity tokens signed by the trusted issuer for audience app-7 with matching nonce N2.",
+    "+Verified · app-7 · N2",
+    "-Verified · app-8 · N2",
+    "-Verified · app-7 · N1",
+    "The audience identifies the client and the nonce ties the response to its request."
+  ],
+  "SPX-MATCHING-035": [
+    "Escalate annual exposure above $15,000.",
+    "-Loss $50k · 0.3 events/year",
+    "+Loss $10k · 2 events/year",
+    "+Loss $80k · 0.25 events/year",
+    "Multiply the per-event loss by expected annual frequency. Exactly $15,000 stays at the threshold."
+  ],
+  "SPX-MATCHING-037": [
+    "Pin services that exceed the $20k impact tolerance during a four-hour outage at constant rates.",
+    "+Billing · $6k/h",
+    "-Payroll · $5k/h",
+    "-Portal · $2k/h",
+    "Four hours of billing loss totals $24k. Payroll reaches the limit exactly."
+  ],
+  "SPX-MATCHING-039": [
+    "Accept migration deliverables with a named asset, measurable acceptance test and signatory.",
+    "-DB1 · data looks correct · owner Lee",
+    "+DB2 · row counts match · owner May",
+    "-All systems · checks pending",
+    "An acceptance test needs an objective result and someone authorized to accept it."
+  ],
+  "SPX-MATCHING-041": [
+    "Approve design records documenting data purpose and individual impact with mitigation.",
+    "+Attendance · location exposure · coarse zones",
+    "-Attendance · server uptime only",
+    "-No stated purpose · minimize IDs",
+    "Privacy review covers the reason for processing as well as possible harm to people."
+  ],
+  "SPX-MATCHING-043": [
+    "Flag teams exceeding 5% overdue privileged reviews.",
+    "-2 overdue of 40",
+    "+3 overdue of 40",
+    "-4 overdue of 100",
+    "Use the proportion of accounts. Three of forty is 7.5 percent."
+  ],
+  "SPX-MATCHING-054": [
+    "Pin successful sign-ins by account Lee on WS8.",
+    "+WS8 · Lee · 4624",
+    "-WS8 · Lee · 4625",
+    "-WS9 · Lee · 4624",
+    "Match the machine and user as well as the event outcome."
+  ],
+  "SPX-SIEM_LOGS-019": [
+    "Link retries to a follow-up login for svc-api from 10.1.2.9 on APP-07, type 3.",
+    "-APP-07 · svc-api · 10.1.2.9 · type 10",
+    "+APP-07 · svc-api · 10.1.2.9 · type 3",
+    "-APP-08 · svc-api · 10.1.2.9 · type 3",
+    "A changed host or session type weakens the correlation even for the same account."
+  ],
+  "SPX-PACKET_AN-019": [
+    "Pin packets sent by the client in a new TCP connection to a TLS server.",
+    "+Client → server · SYN",
+    "-Server → client · SYN ACK",
+    "+Client → server · ClientHello",
+    "Direction distinguishes the initiator from the listening endpoint."
+  ],
+  "SPX-PACKET_AN-020": [
+    "Pin server replies that accept a TCP connection request.",
+    "-RST ACK",
+    "+SYN ACK",
+    "-FIN ACK",
+    "A reset rejects the connection. FIN signals a close."
+  ],
+  "SPX-PACKET_AN-021": [
+    "Forward only questions requesting IPv6 addresses.",
+    "-A? print.example.test",
+    "+AAAA? mail.example.test",
+    "-AAAA response · 2001:db8::2",
+    "AAAA carries IPv6 records. A response already contains the result."
+  ],
+  "SPX-PACKET_AN-022": [
+    "Flag explicit delivery failures in a second capture.",
+    "+ICMP port unreachable",
+    "-TCP SYN ACK",
+    "+TCP reset on initial SYN",
+    "A reset or unreachable response indicates failure for that attempt without proving the cause."
+  ],
+  "SPX-PACKET_AN-023": [
+    "Route client-error responses to the API team.",
+    "-302 Found",
+    "+401 Unauthorized",
+    "+403 Forbidden",
+    "HTTP 4xx responses indicate a client-side request or access issue."
+  ],
+  "SPX-PACKET_AN-024": [
+    "Pin evidence of committed leases in the follow-up capture.",
+    "-OFFER .51",
+    "-REQUEST .51",
+    "+ACK .51",
+    "Only the server acknowledgment confirms the lease in this exchange."
+  ],
+  "SPX-PACKET_AN-025": [
+    "Reject server certificates that fail identity checks for web.example.test.",
+    "+Trusted SAN mail.example.test",
+    "-Trusted SAN web.example.test",
+    "+Untrusted issuer SAN web.example.test",
+    "A matching name and trusted chain are both required."
+  ],
+  "SPX-PACKET_AN-026": [
+    "Escalate temporary resolver failures for retry.",
+    "+SERVFAIL",
+    "-NOERROR with address",
+    "-NXDOMAIN from authority",
+    "A server failure can be transient. Authoritative negative answers have their own cache lifetime."
+  ],
+  "SPX-PACKET_AN-027": [
+    "Pin abrupt terminations of established sessions.",
+    "-FIN followed by ACK",
+    "+RST from server",
+    "+RST from client",
+    "Either peer can reset a connection. FIN instead supports an orderly close."
+  ],
+  "SPX-PACKET_AN-028": [
+    "Allow only direct SMB connections from the backup node 10.3.1.4 to NAS1.",
+    "-10.3.1.5 → NAS1 TCP 445",
+    "+10.3.1.4 → NAS1 TCP 445",
+    "-10.3.1.4 → NAS1 TCP 443",
+    "An allow rule must constrain the source in addition to the destination service."
+  ],
+  "SPX-SIEM_LOGS-020": [
+    "Pin changes to account SID …117 on LAB-A.",
+    "+LAB-A · …117 · group added",
+    "-LAB-B · …117 · group added",
+    "+LAB-A · …117 · disabled",
+    "Correlate identifiers within the same host context."
+  ],
+  "SPX-SIEM_LOGS-021": [
+    "Link process starts to session 0x3B of Lee on WS2.",
+    "-WS2 · May · 0x3B",
+    "+WS2 · Lee · 0x3B",
+    "-WS1 · Lee · 0x3B",
+    "A logon ID alone is insufficient across machines."
+  ],
+  "SPX-SIEM_LOGS-022": [
+    "Pin records for the admin session on srv2 under sshd PID 812.",
+    "+srv2 sshd[812] admin opened",
+    "-srv2 sshd[821] admin closed",
+    "+srv2 sshd[812] admin closed",
+    "Use host, account and process together to reconstruct the session."
+  ],
+  "SPX-SIEM_LOGS-023": [
+    "Flag sources missing two or more one-minute heartbeats at 10:05 UTC.",
+    "-edge-01 · last 10:04Z",
+    "+edge-02 · last 10:02Z",
+    "+edge-03 · last 10:01Z",
+    "Compare the elapsed time against the expected reporting interval for each source."
+  ],
+  "SPX-SIEM_LOGS-024": [
+    "Route successful access-policy changes to the entitlement reviewer.",
+    "-ListRoles · success",
+    "+PutRolePolicy · success",
+    "-UpdateTrust · denied",
+    "A read retrieves state and a denied change has no effect on policy."
+  ],
+  "SPX-MATCHING-044": [
+    "Allocate the prevention budget to controls that directly stop entry.",
+    "+Locked turnstile",
+    "-Camera recording only",
+    "+Enforced badge reader",
+    "A recording supports investigation while enforced access physically blocks entry."
+  ],
+  "SPX-MATCHING-045": [
+    "Approve exports that remove direct identifiers before release to analysts.",
+    "-Raw names in an encrypted workbook",
+    "+Opaque tokens with lookup held separately",
+    "+Totals by region only",
+    "Encrypting a file still exposes the names to analysts who open it."
+  ],
+  "SPX-MATCHING-046": [
+    "Route suspected impersonation attempts for callback verification.",
+    "+Unexpected executive gift card request",
+    "-Routine newsletter without a request",
+    "+Unscheduled bank details change by phone",
+    "Sensitive requests claiming authority warrant independent confirmation."
+  ],
+  "SPX-MATCHING-047": [
+    "Accept output handling suitable for displaying untrusted text inside HTML body content.",
+    "-Insert as raw HTML",
+    "+Assign as plain text",
+    "+Use contextual HTML text encoding",
+    "Treating input as text prevents it from being interpreted as markup."
+  ],
+  "SPX-MATCHING-048": [
+    "Release builds after independent review and passing automated checks.",
+    "+Peer approved · checks pass",
+    "-Author approved · checks pass",
+    "-Peer approved · checks skipped",
+    "Review independence complements automated checks."
+  ],
+  "SPX-MATCHING-049": [
+    "Allow administrative paths via the management zone with MFA.",
+    "-Public → server · MFA",
+    "+Management → server · MFA",
+    "-Management → server · password only",
+    "The network path and identity assurance are independent controls."
+  ],
+  "SPX-MATCHING-050": [
+    "Assign tasks to an IaaS tenant operating its own VMs.",
+    "+Guest updates",
+    "-Physical host replacement",
+    "+Instance access policy",
+    "Customers manage guest software and tenant permissions."
+  ],
+  "SPX-MATCHING-051": [
+    "Approve recovery options meeting a 30-minute startup and 5-minute data loss target.",
+    "-Cold · 6 h · 1 h loss",
+    "+Hot · 3 min · 1 min loss",
+    "-Warm · 20 min · 15 min loss",
+    "Startup speed alone cannot meet the recovery point target."
+  ],
+  "SPX-MATCHING-052": [
+    "Pin sources that provide endpoint process lineage.",
+    "+EDR parent and child process IDs",
+    "-DNS query summary",
+    "+Host process creation with creator PID",
+    "Parent identity links processes. DNS alone cannot reconstruct lineage."
+  ],
+  "SPX-MATCHING-053": [
+    "Approve roles with no ability to authorize their own purchase requests.",
+    "+Requester only",
+    "-Requester plus approval of own requests",
+    "+Approver only",
+    "Separating initiation from approval prevents self-authorization."
+  ],
+  "SPX-MATCHING-055": [
+    "Publish enforceable baseline requirements.",
+    "-Optional training suggestion",
+    "+Mandatory screen lock after 10 minutes",
+    "+Required disk encryption",
+    "A baseline sets measurable mandatory minimums."
+  ],
+  "SPX-MATCHING-056": [
+    "Identify changes transferring financial exposure to a third party.",
+    "+Purchase incident insurance",
+    "-Retire a risky service",
+    "-Apply a patch",
+    "Retirement avoids exposure and patching reduces likelihood."
+  ],
+  "SPX-MATCHING-057": [
+    "File measurable operational commitments in the service-level schedule.",
+    "+99.95% monthly availability",
+    "-Names of project sponsors",
+    "+P1 acknowledgment within 15 minutes",
+    "Time and availability thresholds support objective performance evaluation."
+  ],
+  "SPX-MATCHING-058": [
+    "Accept evidence independent of the team operating the control.",
+    "-Operator attests to own work",
+    "+External auditor retest",
+    "+Independent internal audit sample",
+    "Independence depends on separation from control operation."
+  ],
+  "SPX-EMAIL_SEC-017": [
+    "Mark DMARC passes for From example.test with strict alignment.",
+    "-SPF fail · DKIM pass d=sub.example.test",
+    "+SPF pass example.test · DKIM fail",
+    "+SPF fail · DKIM pass d=example.test",
+    "At least one passing method must match the exact sender domain."
+  ],
+  "SPX-CONTROLS_-019": [
+    "Assign controller decisions to the party determining why data is processed.",
+    "+Define collection purpose",
+    "-Run backups per client instructions",
+    "+Decide categories to collect",
+    "Operational execution under instructions is distinct from determining purpose."
+  ],
+  "SPX-CONTROLS_-020": [
+    "Route decisions to the accountable signatory in a RACI chart.",
+    "-Provide technical advice",
+    "+Accept final deliverable",
+    "-Receive progress notice",
+    "Final accountability rests with the signatory even when others perform the work."
+  ],
+  "SPX-CONTROLS_-021": [
+    "Purge closed accounts past retention with no hold.",
+    "+Expired · hold cleared",
+    "-Expired · hold active",
+    "-Current · no hold",
+    "Both retention rules and legal holds govern disposition."
+  ],
+  "SPX-CONTROLS_-022": [
+    "Fund controls that detect events without changing traffic.",
+    "-Inline block rule",
+    "+Passive IDS alert",
+    "+Log correlation alert",
+    "Passive detection observes activity without enforcing a network decision."
+  ],
+  "SPX-CONTROLS_-023": [
+    "Require confidentiality commitments before disclosing restricted project material.",
+    "+External architect receives restricted plans",
+    "-Public product brochure",
+    "+Supplier receives internal pricing",
+    "Confidentiality terms govern protected disclosures."
+  ],
+  "SPX-CONTROLS_-024": [
+    "Pin actions that avoid a risk by ending the exposure completely.",
+    "-Add monitoring",
+    "+Discontinue the risky process",
+    "-Insure the process",
+    "Avoidance removes the activity giving rise to that specific risk."
+  ],
+  "SPX-CONTROLS_-025": [
+    "Flag assets where a single incident would cost over $25,000.",
+    "+Value $100k · loss 30%",
+    "-Value $50k · loss 50%",
+    "+Value $70k · loss 40%",
+    "Multiply asset value by exposure factor. The losses are $30k, $25k and $28k for the listed assets."
+  ],
+  "SPX-CONTROLS_-026": [
+    "Accept restore tests meeting a maximum loss of 15 minutes regardless of startup time.",
+    "-Startup 5 min · loss 30 min",
+    "+Startup 1 h · loss 10 min",
+    "+Startup 25 min · loss 15 min",
+    "This test measures the recovery point independently of recovery time."
+  ],
+  "SPX-CONTROLS_-027": [
+    "Route hands-on instructions to the operator procedure library.",
+    "+Ordered steps for restoring a file",
+    "-Board risk appetite statement",
+    "+Step-by-step access removal checklist",
+    "Procedures explain how to carry out a task."
+  ],
+  "SPX-CONTROLS_-028": [
+    "Identify optional guidance for a staff handbook.",
+    "-Mandatory minimum length",
+    "+Suggested file naming examples",
+    "-Required retention period",
+    "Guidelines leave room for judgment."
+  ],
+  "SPX-CONTROLS_-029": [
+    "Route enterprise-wide decisions to the central governing body.",
+    "+Organization risk appetite",
+    "-Shift roster for one help desk",
+    "+Cross-division security policy",
+    "The scope of the decision determines which authority is appropriate."
+  ],
+  "SPX-CONTROLS_-030": [
+    "Accept evidence of actual operation during Q2.",
+    "-Policy draft dated March",
+    "+Dated May execution log",
+    "+Signed June test result",
+    "Operating evidence shows the control ran during the sampled period."
+  ],
+  "SPX-CONTROLS_-031": [
+    "Authorize supplier exit after access removal and verified data return.",
+    "-Access revoked · copies pending",
+    "+Access revoked · receipt verified",
+    "-Active account · receipt verified",
+    "Both access and retained data require disposition."
+  ],
+  "SPX-CONTROLS_-032": [
+    "Identify controls that restore service after damage.",
+    "+Recover from a clean backup",
+    "-Entry warning sign",
+    "+Rebuild affected node from trusted image",
+    "Restoration is corrective. A warning discourages behavior."
+  ],
+  "SPX-CONTROLS_-033": [
+    "Approve minimized signup forms for an email-only newsletter.",
+    "-Email and government ID",
+    "+Email only",
+    "-Email and precise location",
+    "Collect fields necessary for the stated purpose."
+  ],
+  "SPX-CONTROLS_-034": [
+    "Route suspected phishing reports to security without further user interaction with the message.",
+    "+Use the report button",
+    "-Reply to ask for confirmation",
+    "+Call the known service desk number",
+    "Use trusted reporting channels without engaging the sender."
+  ],
+  "SPX-IN_ORDER-001": [
+    "Release the change only if tests cover permitted and prohibited flows.",
+    "+Expected allow passed · expected deny passed",
+    "-Allow passed · deny skipped",
+    "-Allow passed · deny failed",
+    "Validate intended access and verify the boundary still blocks other traffic."
+  ],
+  "SPX-IN_ORDER-003": [
+    "Authorize cutover to a replacement valid for api.example.test at 15:00 UTC.",
+    "-Correct name · valid from 16:00",
+    "+Correct name · valid 14:00–18:00",
+    "-Wrong name · valid 14:00–18:00",
+    "The certificate must cover the name and be valid at cutover."
+  ],
+  "SPX-IN_ORDER-005": [
+    "Forward enrollment artifacts that may leave the server under a non-exportable private key policy.",
+    "+Certificate signing request",
+    "-Private key file",
+    "+Public certificate",
+    "The request carries a public key and proof of possession."
+  ],
+  "SPX-IN_ORDER-007": [
+    "Close findings after the deployed version and independent rescan both confirm remediation.",
+    "-Patch scheduled · open",
+    "+Fixed build · clean rescan",
+    "-Fixed build · rescan pending",
+    "Deployment and verification are separate milestones."
+  ],
+  "SPX-IN_ORDER-009": [
+    "Approve releases passing negative tests and normal business transactions.",
+    "+Invalid rejected · normal succeeds",
+    "-All rejected",
+    "-All accepted",
+    "Both safety and correct operation must be verified."
+  ],
+  "SPX-IN_ORDER-011": [
+    "Pin affected installations for an advisory covering 4.2.0 through 4.2.3 inclusive.",
+    "-4.1.9",
+    "+4.2.3",
+    "+4.2.1",
+    "Check both bounds of the specified release range."
+  ],
+  "SPX-IN_ORDER-013": [
+    "Collect artifacts preserving original message routing evidence.",
+    "+Original message with headers",
+    "-Screenshot of body only",
+    "+Mail gateway trace with message ID",
+    "Headers and relay logs can link delivery events."
+  ],
+  "SPX-IN_ORDER-015": [
+    "Accept service designs separating public ingress from private storage.",
+    "-Public database listener",
+    "+Private database accessible only via application",
+    "-Public read-only database replica",
+    "Read-only exposure still bypasses the application boundary."
+  ],
+  "SPX-IN_ORDER-017": [
+    "Pass exercises restoring transactions within 45 minutes with at most 10 minutes lost.",
+    "+40 min · lost 9 min",
+    "-46 min · lost 2 min",
+    "-30 min · lost 12 min",
+    "Recovery tests must meet both objectives."
+  ],
+  "SPX-IN_ORDER-019": [
+    "Approve tenant activation with centralized audit export and admin MFA.",
+    "-Local logs only · MFA",
+    "+Central export · MFA",
+    "-Central export · password only",
+    "Preserve an external audit trail and protect privileged access."
+  ],
+  "SPX-IN_ORDER-021": [
+    "Retire old keys after all consumers have switched and historical data remains readable.",
+    "+All migrated · restore passed",
+    "-One old consumer · restore passed",
+    "-All migrated · old data unreadable",
+    "Both new writes and historical reads must remain available."
+  ],
+  "SPX-IN_ORDER-023": [
+    "Release contained assets after eradication and clean validation.",
+    "-Isolated · infection persists",
+    "-Rebuilt · verification pending",
+    "+Rebuilt · verified clean",
+    "Containment alone does not remove the cause."
+  ],
+  "SPX-IN_ORDER-025": [
+    "Accept forensic copies verified against recorded source digests.",
+    "+Source A7 · copy A7",
+    "-Source B2 · copy B3",
+    "-No source digest · copy D8",
+    "Matching abbreviated digest references represent verified full hash comparisons here."
+  ],
+  "SPX-IN_ORDER-027": [
+    "Deploy to the next ring when failure rate is below 2% and rollback is ready.",
+    "+1/100 failed · ready",
+    "-2/100 failed · ready",
+    "-0/100 failed · pending",
+    "Strictly below two percent excludes the boundary."
+  ],
+  "SPX-IN_ORDER-029": [
+    "Promote rules detecting all labeled positives with at most one false alarm.",
+    "-9/10 detected · zero false",
+    "+10/10 detected · one false",
+    "-10/10 detected · three false",
+    "Measure missed cases and false alarms independently."
+  ],
+  "SPX-IN_ORDER-031": [
+    "Permit automatic actions that are reversible and approved.",
+    "+Approved temporary network isolation with undo",
+    "-Unapproved reversible quarantine",
+    "-Approved permanent deletion",
+    "Automation should respect both permission and recovery constraints."
+  ],
+  "SPX-IN_ORDER-033": [
+    "Activate privileged accounts with an owner and an expiry date.",
+    "-Shared · no owner · expires Friday",
+    "+Lee · expires Friday",
+    "-May · permanent",
+    "Traceability and time limits reduce unnecessary standing privilege."
+  ],
+  "SPX-IN_ORDER-035": [
+    "Include events from 08:00 inclusive until 09:00 exclusive UTC.",
+    "+10:00 UTC+02",
+    "-09:00 UTC",
+    "+03:45 UTC−05",
+    "Normalize offsets before applying the half-open time interval."
+  ],
+  "SPX-IN_ORDER-037": [
+    "Close departure tickets only after active sessions and future access are revoked.",
+    "-Disabled · session alive",
+    "+Disabled · tokens revoked",
+    "-Enabled · sessions cleared",
+    "Existing tokens can remain usable after a password or account change."
+  ],
+  "SPX-IN_ORDER-039": [
+    "Trigger rollback on critical outage or error rate above 5%.",
+    "+Critical outage · 1%",
+    "-Healthy · 5%",
+    "+Degraded · 6%",
+    "Either condition triggers the approved rollback."
+  ],
+  "SPX-IN_ORDER-041": [
+    "Prioritize annual losses over $40k.",
+    "-Loss $100k · frequency 0.4/year",
+    "+Loss $25k · frequency 2/year",
+    "-Loss $80k · frequency 0.25/year",
+    "Per-event loss times annual frequency gives expected yearly exposure."
+  ],
+  "SPX-IN_ORDER-043": [
+    "Authorize onboarding after due diligence and signed terms.",
+    "+Review passed · signed",
+    "-Review pending · signed",
+    "-Review passed · draft",
+    "The supplier must clear the review and accept the obligations."
+  ],
+  "SPX-IN_ORDER-045": [
+    "Preserve records under matter L4 covering May email for custodian Lee.",
+    "-May · May Chen · email",
+    "+May · Lee · email",
+    "-June · Lee · email",
+    "Apply the custodian, time and record type filters together."
+  ],
+  "SPX-IN_ORDER-047": [
+    "Accept evidence with source, timestamp and a traceable control reference.",
+    "+IAM · 09:25Z · AC-7",
+    "-Unknown · 09:26Z · AC-7",
+    "-IAM · undated · unlinked",
+    "Reproducible evidence connects the observation to its source and requirement."
+  ],
+  "SPX-IN_ORDER-049": [
+    "Pin groups below the 80% reporting target.",
+    "+15/20 reported",
+    "-40/50 reported",
+    "+7/10 reported",
+    "Divide reports by recipients. A group at exactly 80% meets the target."
+  ],
+  "SPX-NETWORK_D-001": [
+    "Allow payment writes only from app 10.2.0.4 to db 10.3.0.6 on TCP 5432.",
+    "-Public → 10.3.0.6:5432",
+    "+10.2.0.4 → 10.3.0.6:5432",
+    "-10.2.0.4 → 10.3.0.6:22",
+    "Public and administration connections fall outside the payment write path."
+  ],
+  "SPX-NETWORK_D-002": [
+    "Approve PHI queries from the authenticated portal service only.",
+    "+Portal service · authenticated",
+    "-Guest Wi-Fi · direct query",
+    "-Portal service · invalid identity",
+    "A valid service identity is required even on the expected segment."
+  ],
+  "SPX-NETWORK_D-003": [
+    "Route student enrollment requests through application inspection before registration.",
+    "-Student → database",
+    "+Student → web inspection → registration app",
+    "-Student → registration app directly",
+    "Inspection must occur before application processing."
+  ],
+  "SPX-NETWORK_D-004": [
+    "Permit telemetry exports without allowing control traffic back into OT.",
+    "+Plant → collector · readings",
+    "-Dashboard → plant · actuator setting",
+    "-Collector → plant · remote shell",
+    "Reporting needs outbound measurements without a reverse control channel."
+  ],
+  "SPX-NETWORK_D-005": [
+    "Deliver inbound mail to internal mailboxes only after gateway inspection.",
+    "-Internet → mailbox",
+    "+Gateway → mailbox · inspected",
+    "-Gateway → mailbox · bypassed",
+    "The source and inspection status establish the delivery path."
+  ],
+  "SPX-NETWORK_D-006": [
+    "Approve passive sensor feeds with no inline dependency.",
+    "+Switch mirror copy",
+    "-Require sensor acknowledgment before forwarding",
+    "+Read-only tap",
+    "A passive sensor can lose visibility without stopping payment traffic."
+  ],
+  "SPX-NETWORK_D-007": [
+    "Permit vendor sessions only to the extranet service through the filtered entry point.",
+    "-Vendor → internal records",
+    "-Vendor → direct admin console",
+    "+Vendor → inspected extranet",
+    "Restrict vendor sessions to the published application boundary."
+  ],
+  "SPX-NETWORK_D-008": [
+    "Accept external API calls with inspection and a valid application token.",
+    "+Filtered · token valid",
+    "-Filtered · expired token",
+    "-Bypass · valid token",
+    "Inspection and application authorization address separate risks."
+  ],
+  "SPX-NETWORK_D-009": [
+    "Allow vault writes only from backup controller 10.8.2.7 during 01:00–03:00 UTC.",
+    "-10.8.2.8 · 02:00Z",
+    "+10.8.2.7 · 02:30Z",
+    "-10.8.2.7 · 04:00Z",
+    "The controller identity and backup window jointly limit exposure."
+  ],
+  "SPX-NETWORK_D-010": [
+    "Approve database ingress from the frontend security group on TCP 5432 only.",
+    "-0.0.0.0/0 · TCP 5432",
+    "+sg-frontend · TCP 5432",
+    "-sg-frontend · TCP 22",
+    "A specific source group and service restrict lateral access."
+  ],
+  "SPX-NETWORK_D-011": [
+    "Approve private application access for compliant VPN clients with explicit app entitlement.",
+    "+VPN · compliant · entitled",
+    "-VPN · compliant · no entitlement",
+    "-VPN · stale posture · entitled",
+    "Tunnel authentication alone does not grant application access."
+  ],
+  "SPX-NETWORK_D-012": [
+    "Permit branch application traffic from 10.40.1.0/26 to 10.10.2.8 on TCP 443.",
+    "-10.40.1.65 → 10.10.2.8:443",
+    "+10.40.1.30 → 10.10.2.8:443",
+    "-10.40.1.22 → 10.10.2.8:80",
+    "The first /26 ends at .63 and the destination port must also match."
+  ],
+  "SPX-CLI_TOOLS-001": [
+    "Flag access records outside the approved web tier policy of encrypted web traffic plus administration through the jump host.",
+    "+Public → admin login",
+    "-Jump host → admin login",
+    "+Public → plaintext web",
+    "Public administration bypasses the jump host and plaintext traffic lacks transport protection."
+  ],
+  "SPX-CLI_TOOLS-004": [
+    "Pin active assets missing from the authorized device register containing A1 and A3.",
+    "-A1 · DHCP renewal",
+    "+B7 · current switch association",
+    "-A3 · authenticated connection",
+    "Compare observed identities with inventory and investigate the unmatched active device."
+  ],
+  "SPX-CLI_TOOLS-007": [
+    "Approve default route entries via the designated gateway 10.2.0.1.",
+    "+default via 10.2.0.1",
+    "-10.2.0.0/24 directly connected",
+    "-default via 10.2.0.9",
+    "A connected subnet has limited scope and a different gateway violates policy."
+  ],
+  "SPX-CLI_TOOLS-010": [
+    "Select mail destinations with the highest preference among available records.",
+    "-MX 20 backup",
+    "+MX 10 primary",
+    "-MX 30 reserve",
+    "Mail exchangers with lower numerical values are preferred."
+  ],
+  "SPX-CLI_TOOLS-013": [
+    "Approve otherwise valid certificates covering staging.example.test.",
+    "+SAN *.example.test",
+    "-SAN example.test",
+    "+SAN staging.example.test",
+    "The wildcard covers a single label and the exact name also qualifies."
+  ],
+  "SPX-CLI_TOOLS-016": [
+    "Pin unsuccessful remote logins on host log-2.",
+    "-log-2 · session opened",
+    "+log-2 · authentication failure",
+    "-log-3 · authentication failure",
+    "Filter on both host and login outcome."
+  ],
+  "SPX-CLI_TOOLS-019": [
+    "Pin observations confirming end-to-end application availability.",
+    "-First gateway replies",
+    "-Intermediate router replies",
+    "+Destination returns expected application response",
+    "Intermediate replies establish only partial path visibility."
+  ],
+  "SPX-CLI_TOOLS-022": [
+    "Approve ingress policies that restrict administration to 10.3.0.8/32 with default deny.",
+    "+Only 10.3.0.8/32 allowed · default drop",
+    "-10.3.0.0/24 allowed · default drop",
+    "-10.3.0.8/32 allowed · default accept",
+    "A broader permit or permissive fallback defeats the restriction."
+  ],
+  "SPX-CLI_TOOLS-025": [
+    "Identify records proving a transport connection succeeded.",
+    "-Name resolved only",
+    "+TCP handshake completed",
+    "-Connection timed out",
+    "Resolution precedes connection and a timeout gives no positive confirmation."
+  ],
+  "SPX-CLI_TOOLS-028": [
+    "Pin effective privileged memberships requiring quarterly review.",
+    "+Administrators · enabled",
+    "-Standard Users · enabled",
+    "+Backup Operators · enabled",
+    "Administrator and backup privileges warrant scrutiny beyond ordinary use."
+  ],
+  "SPX-CLI_TOOLS-031": [
+    "Link established sessions to process 528 on host W6.",
+    "-W6 · PID 528 · LISTEN",
+    "+W6 · PID 528 · ESTABLISHED",
+    "-W7 · PID 528 · ESTABLISHED",
+    "A listening socket is distinct from an established session."
+  ],
+  "SPX-CLI_TOOLS-034": [
+    "Pin units currently in a failed state.",
+    "+agent · failed · exit code 1",
+    "-sync · inactive · success",
+    "+collector · failed · timeout",
+    "A cleanly stopped unit is inactive without a failure."
+  ],
+  "SPX-CLI_TOOLS-037": [
+    "Approve delegation reviews where parent DS matches the verified child key digest.",
+    "-Parent 3A · child 4B",
+    "+Parent 9F · child 9F",
+    "-Parent missing · child 6D",
+    "Compare complete digest values represented by these shortened labels."
+  ],
+  "SPX-CLI_TOOLS-040": [
+    "Approve portal migration records enforcing encrypted sessions and valid server identity.",
+    "-Plain HTTP · login form",
+    "+HTTPS · trusted certificate · name matches",
+    "-HTTPS · untrusted issuer",
+    "Encryption with trusted identity protects the login channel."
+  ],
+  "SPX-CLI_TOOLS-043": [
+    "Flag services missing an accountable owner or a current certificate.",
+    "+Admin console · owner unknown · valid",
+    "-Portal · owner Kim · valid",
+    "+Archive · owner Lee · expired",
+    "An assigned owner and valid identity are separate operational requirements."
+  ]
+}
