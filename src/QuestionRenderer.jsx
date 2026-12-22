@@ -1,4 +1,4 @@
-import {FieldLab} from './FieldLab.jsx';
+import {FieldLab,FieldSimulation} from './FieldLab.jsx';
 import { BankWork, Worksheet, WorkFeedback } from './BankWork.jsx';
 import { Steps, Simulation } from './Simulation.jsx';
 import { Exhibit, Capture } from './Exhibit.jsx';
@@ -375,7 +375,7 @@ export function QuestionRenderer({ item, response:raw, onChange:commit, feedback
     {type === 'firewall_rules' && <FirewallQuestion item={item} response={response} onChange={onChange} disabled={disabled} onTestFlow={onTestFlow} />}
   </>;
   const practical=item.question_kind==='pbq';
-  const screen=item.origin==='field'?(type==='topology'?<><p>{item.stimulus.instructions}</p><TopologyQuestion {...{item,response,onChange,disabled}}/></>:<FieldLab {...{item,response,onChange,disabled}}/>):
+  const screen=item.scenario?<FieldSimulation key={item.id} {...{item,response,onChange,disabled}} Topology={TopologyQuestion}/>:item.origin==='field'?(type==='topology'?<><p>{item.stimulus.instructions}</p><TopologyQuestion {...{item,response,onChange,disabled}}/></>:<FieldLab {...{item,response,onChange,disabled}}/>):
     type==='case_lab'? <Simulation item={item} response={response} onChange={onChange} disabled={disabled} Ordered={OrderedQuestion}/>:
     type==='legacy_pbq'? <LegacyPbqQuestion {...{item,response,onChange,disabled,evidence,entries,save,reset}}/>:
     item.work?<BankWork {...{item,entries,save,disabled,reset,evidence,controls}} primary={response}

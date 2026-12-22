@@ -64,7 +64,7 @@
   font-size: 0.86rem;
 }
 .acl-row {
-  grid-template-columns: 1fr 1.6fr 1.6fr 1fr 0.8fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
 }
 .acl-row label {
   font-weight: 600;

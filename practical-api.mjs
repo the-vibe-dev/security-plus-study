@@ -1,5 +1,5 @@
 import {currentEdition} from './exam-format.mjs';
-import {activeCatalog,previousCatalog,forMode,edition} from './exam-catalog.mjs';
+import {originalExpandedCatalog,activeCatalog,previousCatalog,forMode,edition} from './exam-catalog.mjs';
 import { replaceTicket, bankPrompt, presentBankItem, cleanBankResponse, scoreBankResponse } from './bank-work.mjs';
 import fs from 'node:fs';
 import { simulations } from './case-data.mjs';
@@ -50,7 +50,7 @@ function contentForAttempt(dataDir, current, attempt) {
   if (typeof version !== 'string' || !version) error(503, 'The original study bank for this attempt is unavailable.');
   const content = version === current.version ? current : getContent(dataDir, version);
   if (attempt.contentSha256 && attempt.contentSha256 !== content.sha256) error(503, 'The study bank changed since this attempt started.');
-  if(attempt.workspaceVersion===4)return forMode(activeCatalog(content),attempt.examStyle?'exam':'learning');
+  if(attempt.workspaceVersion===4)return forMode(attempt.simulationPBQs?activeCatalog(content):originalExpandedCatalog(content),attempt.examStyle?'exam':'learning');
   return attempt.workspaceVersion===3?previousCatalog(content):content;
 }
 function readState(dataDir) {
@@ -303,7 +303,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
         categories: Object.fromEntries(Object.entries(content.drills.categories).map(([id, category]) => [id, { title: category.title, count: category.question_ids.length }])),
         topics: [...new Set(content.questions.map((item) => item.topic))].sort(),
         objectives: [...new Set(content.questions.map((item) => item.objective_id).filter(Boolean))].sort(),
-        metadata: content.questions.map(publicMeta), simulations: simulations.map(publicMeta),
+        metadata: content.questions.map(publicMeta), simulations: [],
         attempts: attempts.map(attempt => progressSummary(attempt, byId)), archived: historyList(state), learning: state.learning,
         flaggedIds: [...new Set(attempts.flatMap((attempt) => Object.entries(attempt.flags || {}).filter(([, flagged]) => flagged).map(([id]) => id)))],
         streak: streak(state.activityDates), activityDates: state.activityDates,
@@ -335,7 +335,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       }
       const now = new Date();
       const id = randomUUID();
-      const attempt = { id, owner, mode, workspaceVersion: 4, examStyle, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
+      const attempt = { id, owner, mode, workspaceVersion: 4, simulationPBQs:true, examStyle, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
         startedAt: now.toISOString(), deadlineAt: limitMinutes ? new Date(now.getTime() + limitMinutes * 60000).toISOString() : null,
         submittedAt: null, elapsedSeconds: null, questionIds: selected.map((entry) => entry.item.id),
         roles: Object.fromEntries(selected.map((entry) => [entry.item.id, entry.role])), responses: {}, flags: {}, cursor: 0,

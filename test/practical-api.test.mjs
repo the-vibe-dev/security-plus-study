@@ -38,7 +38,11 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal((await request('/api/practical/attempts', 'POST', null)).status, 400);
     const overview = await request('/api/practical/overview');
     assert.equal(overview.status, 200);
-    assert.equal(overview.body.metadata.length, 1348);
+    assert.equal(overview.body.metadata.length, 1355);
+    const pool=await request('/api/practical/attempts','POST',{mode:'learning',pbqOnly:true,count:58});
+    assert.equal(pool.body.attempt.items.length,58);
+    assert.equal(pool.body.attempt.items.filter(q=>q.interaction.type==='case_lab').length,7);
+    assert.equal(pool.body.attempt.items.filter(q=>q.scenario).length,51);
     assert.equal(overview.body.exams.length, 18);
     assert.equal(Object.values(overview.body.exams[0].domains).reduce((a,b)=>a+b,0),90);
     assert.doesNotMatch(JSON.stringify(overview.body), /"(?:answer_key|correctIds|solution_rules|accepted_commands)"\s*:/);
@@ -56,9 +60,9 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal(exam.items[0].interaction.type, 'console');
     assert.doesNotMatch(JSON.stringify(exam), /"(?:answer_key|correctIds|solution_rules|accepted_commands|output_preview_after_submission)"\s*:/);
     const id = exam.id; const first = exam.items[0];
-    const response = ['0','',''];
+    const response = {primary:['0','',''],intake:'',check:''};
     assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response, flagged: true, cursor: 1, earned: 999, baseRevision: 0 })).status, 200);
-    assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response: ['1','',''], flagged: false, cursor: 0, baseRevision: 0 })).status, 409);
+    assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response: {...response,primary:['1','','']}, flagged: false, cursor: 0, baseRevision: 0 })).status, 409);
     const resumed = await request(`/api/practical/attempts/${id}`);
     assert.equal(resumed.body.attempt.cursor, 1);
     assert.deepEqual(resumed.body.attempt.responses[first.id], response);

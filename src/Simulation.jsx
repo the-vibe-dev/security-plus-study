@@ -75,7 +75,7 @@ export function Steps({ names, children, brief, disabled, onReset }) {
   );
 }
 
-function FlowEditor({ rules, update, disabled, test }) {
+export function FlowEditor({ rules, update, disabled, test }) {
   const [flow, setFlow] = useState(['', '', 'tcp', '']);
   const [notice, setNotice] = useState('');
   const fields = ['Action', 'Source CIDR', 'Destination CIDR', 'Service', 'Protocol', 'Port'];

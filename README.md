@@ -10,9 +10,8 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 | --- | --- |
 | Knowledge questions, including multiple-select items | 866 |
 | Short interactive exercises | 431 |
-| Focused performance-based questions (PBQs) | 51 |
-| Active bank items | 1,348 |
-| Supplemental multi-step simulations | 7 |
+| Multi-step performance-based questions (PBQs) | 58 |
+| Active bank items | 1,355 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
 
 ## Study Course
@@ -91,9 +90,9 @@ For password-free manual use, leave `NODE_ENV`, `STUDY_USERNAME`, and `STUDY_PAS
 5. Use **Flag content** or **Flag explanation / answer key** when something needs a closer look.
 6. Open **Flashcards** from navigation or Overview for quick recall and printable CSV downloads.
 
-In **PBQ Labs**, filter 51 bank cases by topic. Choose **Practice case** to check decisions and read explanations, or take a random timed set of up to five cases from the selected topic. The seven featured simulations also have their own 45-minute exam.
+In **PBQ Labs**, filter all 58 simulations by topic. Choose **Practice case** to check decisions and read explanations, or take a random timed set of up to five cases from the selected topic. The original seven are included in that pool and can also be taken together in a 45-minute set.
 
-The focused cases let you inspect evidence, configure controls, place network devices and complete firewall rules directly. Use **Situation brief** in the seven longer simulations to reopen their requirements. Graded answers save with the attempt.
+Use **Situation brief** to reopen the requirements while switching steps. Pin evidence, configure controls or place devices, then verify the outcome. Firewall simulations accept CIDRs, service names and ports. Run a traffic test against your own draft rules. Practice gives partial credit and explanations for each check. Attempts started before the update keep their original steps and scoring.
 
 Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History. Earlier editions remain in History with their original scoring and questions.
 

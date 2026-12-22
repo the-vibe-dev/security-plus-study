@@ -7,7 +7,6 @@ import { courseApi, lessons, activities } from '../course-api.mjs';
 import { activeCatalog, forMode } from '../exam-catalog.mjs';
 import { parsePracticalPackage } from '../practical-import.mjs';
 import { gradePractical, publicPracticalItem } from '../practical-grade.mjs';
-import { simulations } from '../case-data.mjs';
 
 test('all lessons grade independently, preserve assisted scores and isolate progress', async (t) => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sy701-course-'));
@@ -72,7 +71,7 @@ test('all active items map to lessons and have practice explanations', () => {
   );
   const exams = forMode(content, 'exam');
   let count = 0;
-  for (const item of [...exams.questions, ...simulations]) {
+  for (const item of exams.questions) {
     assert.ok(
       lessons.some((l) => l.id === item.objective_id),
       item.id,

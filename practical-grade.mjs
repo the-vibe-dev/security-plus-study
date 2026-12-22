@@ -1,3 +1,4 @@
+import {cleanScenario,gradeScenario} from './pbq-workspace.mjs';
 import {explanations} from './choice-feedback.mjs';
 import {cleanField,gradeField} from './field-labs.mjs';
 import { isIP } from 'node:net';
@@ -56,6 +57,7 @@ export function firewallDecision(rules, flow) {
 
 export function sanitizeResponse(item, response) {
   if (response === null || response === undefined) return null;
+  if(item.scenario)return cleanScenario(item,response,sanitizeResponse);
   const ui = item.interaction;
   switch (ui.type) {
     case 'console': case 'acl': return cleanField(item,response);
@@ -168,6 +170,7 @@ function minimalPolicy(response, desired) {
 export function gradePractical(item, key, rawResponse) {
   const response = rawResponse === null || rawResponse === undefined ? null : sanitizeResponse(item, rawResponse);
   const type = item.interaction.type;
+  if(item.scenario)return gradeScenario(item,key,response,gradePractical);
   if (type==='console'||type==='acl')return gradeField(item,key,response);
   if (type === 'case_lab') return gradeCase(item, response);
   const points = key.points;

@@ -169,6 +169,23 @@ const labs = cases.map(({ slug, obj, title, brief, logs, items }) => {
     items.map((i) => i.reason),
   );
 });
+export function policyServices(id) {
+  return rules[Number(id.split('-').at(-1))].slice(2).map((row) => row[5]);
+}
+const aliases = {
+  'SMTP submission': ['smtp', 'submission', 'smtpstarttls'],
+  'Syslog over TLS': ['syslog', 'syslogtls', 'syslogs', 'securesyslog'],
+  'RADIUS accounting': ['radius', 'radiusacct', 'radacct'],
+  'RADIUS authentication': ['radius', 'radiusauth', 'radauth'],
+  'SNMP polling': ['snmp', 'snmpv3'],
+  SMB: ['cifs'],
+  LDAPS: ['ldaptls'],
+  RDP: ['remotedesktop'],
+};
+function serviceMatches(input, expected) {
+  const normalize = (s) => s.toLowerCase().replace(/[ _/-]/g, '');
+  return [expected, ...(aliases[expected] || [])].some((name) => normalize(name) === normalize(input || ''));
+}
 const policies = rules.map(([title, inventory, ...entries], index) => {
   const answer = entries.map(([, src, dst, proto, port, , action = 'Allow']) => [action, src, dst, proto, port]);
   return build(
@@ -280,7 +297,11 @@ export function cleanField(item, raw) {
   let filled = false;
   raw.forEach((val, i) => {
     if (requests) {
-      if (!Array.isArray(val) || val.length !== 5 || val.some((v) => typeof v !== 'string' || v.length > 32))
+      if (
+        !Array.isArray(val) ||
+        val.length !== (item.interaction.serviceRequired ? 6 : 5) ||
+        val.some((v) => typeof v !== 'string' || v.length > 32)
+      )
         invalid();
       if (!['', 'Allow', 'Deny'].includes(val[0]) || !['', 'TCP', 'UDP'].includes(val[3])) invalid();
       if (val.some(Boolean)) filled = true;
@@ -300,7 +321,9 @@ export function gradeField(item, key, raw) {
   const values = cleanField(item, raw) || [];
   const ui = item.interaction;
   const tasks = key.answer.map((a, i) => {
-    const correct = ui.requests ? a.every((v, k) => v === values[i]?.[k]?.trim()) : values[i] === a;
+    const correct = ui.requests
+      ? a.every((v, k) => (k === 5 ? serviceMatches(values[i]?.[k], v) : v === values[i]?.[k]?.trim()))
+      : values[i] === a;
     const expected = ui.requests ? '' : (ui.fields[i].options.length ? a : ui.rows[Number(a)]) + '. ';
     return {
       taskId: 'field-' + i,

@@ -248,7 +248,7 @@ export const ticket = [
   'Only ADM-02 needs SSH to PAY-01. No other admin terminal may connect.',
 ];
 
-// These stable IDs keep supplemental simulations separate from fixed manifests.
+// These stable IDs are shared by the PBQ pool, practice history and numbered exams.
 export const simulations = labs.map(({ id, obj, title, ...brief }, index) => ({
   id: 'LAB-V1-' + id.toUpperCase(),
   objective_id: obj.split(' ')[0],

@@ -1,3 +1,4 @@
+import { simulationBank } from './pbq-workspace.mjs';
 import { currentEdition, expandedExams, examPresentation } from './exam-format.mjs';
 import { createHash } from 'node:crypto';
 import { fieldLabs } from './field-labs.mjs';
@@ -194,12 +195,17 @@ export function previousCatalog(base) {
   return result;
 }
 const expandedCache = new WeakMap();
-export function activeCatalog(base) {
+export function originalExpandedCatalog(base) {
   if (!expandedCache.has(base)) {
     const previous = previousCatalog(base);
     expandedCache.set(base, { ...previous, exams: expandedExams(base, previous, spread) });
   }
   return expandedCache.get(base);
+}
+const simulationsCache = new WeakMap();
+export function activeCatalog(base) {
+  if (!simulationsCache.has(base)) simulationsCache.set(base,simulationBank(originalExpandedCatalog(base)));
+  return simulationsCache.get(base);
 }
 export function forMode(content, mode) {
   if (mode === 'exam' && content.exams[0]?.version === currentEdition) return examPresentation(content);

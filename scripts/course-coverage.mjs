@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import { lessons, activities } from '../course-api.mjs';
 import { cases } from '../course-scenarios.mjs';
 import { activeCatalog, forMode } from '../exam-catalog.mjs';
-import { simulations } from '../case-data.mjs';
 import { parsePracticalPackage } from '../practical-import.mjs';
 import { DOMAINS } from '../src/domains.js';
 
@@ -14,7 +13,7 @@ const bank = forMode(
   ),
   'exam',
 );
-const source = [...bank.questions, ...simulations];
+const source = bank.questions;
 const pages = [
   40, 48, 64, 76, 120, 134, 152, 168, 198, 216, 248, 270, 284, 304, 332, 344, 366, 386, 414, 438, 446, 456, 464,
   502, 522, 532, 546, 562,

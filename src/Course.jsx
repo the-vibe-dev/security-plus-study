@@ -266,7 +266,7 @@ function Sheet({ lessons, go }) {
 }
 function recommend(overview, lessons) {
   const groups = new Map(lessons.map((l) => [l.id, { l, miss: 0, repeated: 0, due: 0, latest: '', seen: 0 }]));
-  for (const q of [...overview.metadata, ...overview.simulations]) {
+  for (const q of overview.metadata) {
     const g = groups.get(q.objectiveId),
       s = overview.learning[q.id];
     if (!g || !s?.attemptCount) continue;
