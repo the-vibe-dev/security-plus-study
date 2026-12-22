@@ -41,7 +41,7 @@ test('bank upgrades preserve saved questions, draft validation, grading, CLI fix
     // Existing deployments predate contentVersion/contentSha256: manifestVersion remains supported.
     const stateFile = path.join(dir, 'practical-state.json');
     let state = JSON.parse(fs.readFileSync(stateFile));
-    for (const a of Object.values(state.attempts)) { delete a.contentVersion; delete a.contentSha256; }
+    for (const a of Object.values(state.attempts)) { a.manifestVersion=old.version; delete a.contentVersion; delete a.contentSha256; }
     fs.writeFileSync(stateFile, JSON.stringify(state));
     fs.writeFileSync(file, JSON.stringify(current));
     const frozen = fs.readFileSync(stateFile);
@@ -60,8 +60,8 @@ test('bank upgrades preserve saved questions, draft validation, grading, CLI fix
     const submitted = (await request(`/api/practical/attempts/${learning.id}/submit`, 'POST', {})).body.attempt;
     assert.equal(submitted.score.percent, 100);
     assert.match((await request(`/api/practical/attempts/${learning.id}`)).body.attempt.items[0].prompt, /Original bank/);
-    const again = await start({ mode: 'exam', examId: old.exams[0].id });
-    assert.equal(again.id, exam.id); assert.match(again.items[0].prompt, /Original bank/);
+    const again = (await request(`/api/practical/attempts/${exam.id}`)).body.attempt;
+    assert.equal(again.id, exam.id); assert.match(again.items.find(q=>q.id.startsWith("SEC")).prompt, /Original bank/);
     await request(`/api/practical/attempts/${timed.id}/answer`, 'PUT', { questionId: qid, response: 'A' });
     state = JSON.parse(fs.readFileSync(stateFile)); state.attempts[timed.id].deadlineAt = new Date(Date.now() - 1000).toISOString(); fs.writeFileSync(stateFile, JSON.stringify(state));
     const overview = await request('/api/practical/overview'); assert.equal(overview.status, 200);

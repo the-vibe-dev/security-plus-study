@@ -1,3 +1,4 @@
+import {activeCatalog,forMode,edition} from './exam-catalog.mjs';
 import { replaceTicket, bankPrompt, presentBankItem, cleanBankResponse, scoreBankResponse } from './bank-work.mjs';
 import fs from 'node:fs';
 import { simulations } from './case-data.mjs';
@@ -48,7 +49,7 @@ function contentForAttempt(dataDir, current, attempt) {
   if (typeof version !== 'string' || !version) error(503, 'The original study bank for this attempt is unavailable.');
   const content = version === current.version ? current : getContent(dataDir, version);
   if (attempt.contentSha256 && attempt.contentSha256 !== content.sha256) error(503, 'The study bank changed since this attempt started.');
-  return content;
+  return attempt.workspaceVersion===3?activeCatalog(content):content;
 }
 function readState(dataDir) {
   return readFileJson(path.join(dataDir, STATE_FILE), { schemaVersion: 1, attempts: {}, learning: {}, archived: {}, activityDates: [] });
@@ -64,6 +65,7 @@ function rateLimit(key, max = 360) {
 }
 // Resolve the same exam presentation for rendering, validation, resumption and grading.
 function assessmentContent(content, mode) {
+  if (content.exams[0]?.version===edition) return forMode(content,mode);
   if (mode !== 'exam') return content;
   const answerKeys = { ...content.answerKeys };
   const questions = content.questions.map(item => {
@@ -115,7 +117,7 @@ function progressSummary(attempt, byId) {
   return { ...summary, progressScore: { roles, domains } };
 }
 function attemptSummary(attempt) {
-  return { id: attempt.id, mode: attempt.mode, title: attempt.title, examId: attempt.examId, manifestVersion: attempt.manifestVersion,
+  return { id: attempt.id, mode: attempt.mode, title: attempt.title, previousEdition: attempt.workspaceVersion!==3, examId: attempt.examId, manifestVersion: attempt.manifestVersion,
     status: attempt.status, startedAt: attempt.startedAt, deadlineAt: attempt.deadlineAt, submittedAt: attempt.submittedAt,
     timedPercent: attempt.timedPercent, remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
     flaggedCount: Object.values(attempt.flags || {}).filter(Boolean).length, score: attempt.score || null };
@@ -287,10 +289,12 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
     const state = readState(dataDir);
     if (pathname === '/api/practical/overview' && req.method === 'GET') {
       const byId = itemMap(content);
+      content=activeCatalog(content);
+      for(const q of content.questions)byId.set(q.id,q);
       const old = readFileJson(path.join(dataDir, 'progress.json'), { answers: {}, pbqs: {} });
       const attempts = Object.values(state.attempts).filter((item) => item.owner === owner).sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)));
       for (const attempt of attempts) {
-        if (attempt.status === 'in_progress' && attempt.deadlineAt && Date.now() >= Date.parse(attempt.deadlineAt)) maybeExpire(state, attempt, assessmentContent(contentForAttempt(dataDir, content, attempt), attempt.mode), dataDir);
+        if (attempt.status === 'in_progress' && attempt.deadlineAt && Date.now() >= Date.parse(attempt.deadlineAt)) maybeExpire(state, attempt, assessmentContent(contentForAttempt(dataDir, getContent(dataDir), attempt), attempt.mode), dataDir);
       }
       return send(res, 200, { version: content.version, counts: content.counts, exams: content.exams.map((exam) => publicExam(exam, itemMap(content))),
         categories: Object.fromEntries(Object.entries(content.drills.categories).map(([id, category]) => [id, { title: category.title, count: category.question_ids.length }])),
@@ -304,14 +308,15 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
     }
     if (pathname === '/api/practical/attempts' && req.method === 'POST') {
       const input = parseBody(await bodyBytes(req, API_LIMIT));
+      content=activeCatalog(content);
       const mode = input.mode === 'exam' ? 'exam' : input.mode === 'timed' ? 'timed' : 'learning';
       let selected, title, examId = null, version = content.version, limitMinutes = null;
       if (mode === 'exam') {
         const exam = examMap(content).get(input.examId);
         if (!exam) error(404, 'Practice exam not found.');
-        const existing = Object.values(state.attempts).find((attempt) => attempt.owner === owner && attempt.examId === exam.id && !attempt.score);
+        const existing = Object.values(state.attempts).find((attempt) => attempt.owner === owner && attempt.examId === exam.id && attempt.manifestVersion===exam.version && !attempt.score);
         if (existing && !input.newAttempt) {
-          const original = assessmentContent(contentForAttempt(dataDir, content, existing), existing.mode);
+          const original = assessmentContent(contentForAttempt(dataDir, getContent(dataDir), existing), existing.mode);
           maybeExpire(state, existing, original, dataDir);
           if (!existing.score) return send(res, 200, { attempt: safeAttempt(existing, original) });
         }
@@ -325,7 +330,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       }
       const now = new Date();
       const id = randomUUID();
-      const attempt = { id, owner, mode, workspaceVersion: input.workspaceVersion === 2 ? 2 : 1, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
+      const attempt = { id, owner, mode, workspaceVersion: 3, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
         startedAt: now.toISOString(), deadlineAt: limitMinutes ? new Date(now.getTime() + limitMinutes * 60000).toISOString() : null,
         submittedAt: null, elapsedSeconds: null, questionIds: selected.map((entry) => entry.item.id),
         roles: Object.fromEntries(selected.map((entry) => [entry.item.id, entry.role])), responses: {}, flags: {}, cursor: 0,
@@ -515,7 +520,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
     }
     if (pathname === '/api/practical/bookmark' && req.method === 'POST') {
       const input = parseBody(await bodyBytes(req, 2048));
-      if (!itemMap(content).has(input.questionId) || typeof input.bookmarked !== 'boolean') error(400, 'Invalid bookmark.');
+      if ((!itemMap(content).has(input.questionId)&&!itemMap(activeCatalog(content)).has(input.questionId)) || typeof input.bookmarked !== 'boolean') error(400, 'Invalid bookmark.');
       state.learning[input.questionId] = { ...progressFor(state, input.questionId), bookmarked: input.bookmarked };
       saveState(dataDir, state); return send(res, 200, { bookmarked: input.bookmarked });
     }

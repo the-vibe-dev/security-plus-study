@@ -38,9 +38,9 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal((await request('/api/practical/attempts', 'POST', null)).status, 400);
     const overview = await request('/api/practical/overview');
     assert.equal(overview.status, 200);
-    assert.equal(overview.body.metadata.length, 1546);
+    assert.equal(overview.body.metadata.length, 1348);
     assert.equal(overview.body.exams.length, 18);
-    assert.deepEqual(overview.body.exams[0].domains, bundle.exams[0].blueprint.domain_target_counts);
+    assert.deepEqual(overview.body.exams[0].domains, {1:9,2:16,3:14,4:21,5:15});
     assert.doesNotMatch(JSON.stringify(overview.body), /"(?:answer_key|correctIds|solution_rules|accepted_commands)"\s*:/);
     const practicalMix = await request('/api/practical/attempts', 'POST', { mode: 'learning', count: 20, mix: 'practical' });
     assert.equal(practicalMix.status, 201);
@@ -52,13 +52,13 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const started = await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: 'SY701-PRACTICE-01' });
     assert.equal(started.status, 201);
     const exam = started.body.attempt;
-    assert.equal(exam.itemCount, 90);
-    assert.equal(exam.items[0].interaction.type, 'multi_select');
+    assert.equal(exam.itemCount, 75);
+    assert.equal(exam.items[0].interaction.type, 'console');
     assert.doesNotMatch(JSON.stringify(exam), /"(?:answer_key|correctIds|solution_rules|accepted_commands|output_preview_after_submission)"\s*:/);
     const id = exam.id; const first = exam.items[0];
-    const response = [first.interaction.candidate_ids[0]];
+    const response = ['0','',''];
     assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response, flagged: true, cursor: 1, earned: 999, baseRevision: 0 })).status, 200);
-    assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response: [first.interaction.candidate_ids.at(-1)], flagged: false, cursor: 0, baseRevision: 0 })).status, 409);
+    assert.equal((await request(`/api/practical/attempts/${id}/answer`, 'PUT', { questionId: first.id, response: ['1','',''], flagged: false, cursor: 0, baseRevision: 0 })).status, 409);
     const resumed = await request(`/api/practical/attempts/${id}`);
     assert.equal(resumed.body.attempt.cursor, 1);
     assert.deepEqual(resumed.body.attempt.responses[first.id], response);
@@ -91,7 +91,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const submitted = await request(`/api/practical/attempts/${id}/submit`, 'POST', {});
     assert.equal(submitted.status, 200);
     assert.equal(submitted.body.attempt.status, 'completed');
-    assert.equal(Object.keys(submitted.body.attempt.results).length, 90);
+    assert.equal(Object.keys(submitted.body.attempt.results).length, 75);
     assert.doesNotMatch(JSON.stringify(submitted.body.attempt.results), /explanation|correctAnswer|rationales|correctResponse/);
     const caseId = 'LAB-V1-IDENTITY';
     for (const mode of ['learning', 'timed']) {
@@ -112,7 +112,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const state = JSON.parse(fs.readFileSync(path.join(dir, 'practical-state.json')));
     assert.equal(state.learning[first.id].attemptCount, 1);
 
-    const cli = bundle.questions.find((item) => item.interaction.type === 'simulated_cli');
+    const cli = bundle.questions.find((item) => item.id === 'SPX-CLI_TOOLS-008');
     const learning = await request('/api/practical/attempts', 'POST', { mode: 'learning', ids: [cli.id] });
     const learningId = learning.body.attempt.id;
     const wrong = await request('/api/practical/simulate', 'POST', { attemptId: learningId, questionId: cli.id, command: 'nmap -A 8.8.8.8; whoami' });
@@ -159,7 +159,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const tenth = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: 'SY701-PRACTICE-10' })).body.attempt;
     const examRoute = `/api/practical/attempts/${tenth.id}`;
     const question = tenth.items.find(item => item.interaction.type === 'single_select');
-    const selected = question.interaction.options[0].id;
+    const selected = question.interaction.options[0].id ?? question.interaction.options[0];
     assert.equal((await request(examRoute + '/answer', 'PUT', { questionId: question.id, response: selected, flagged: true, cursor: 20 })).status, 200);
     const file = path.join(dir, 'practical-state.json');
     const saved = JSON.parse(fs.readFileSync(file));

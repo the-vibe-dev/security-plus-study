@@ -1,0 +1,1418 @@
+[
+  {
+    "slug": "share",
+    "obj": "4.8",
+    "title": "Contain a file server incident",
+    "brief": "Users cannot open files on FS1. Identify the source of the ongoing encryption and stop it from spreading while preserving memory for analysis.",
+    "logs": [
+      "09:42:10 DHCP  10.8.4.26=PC14  10.8.4.62=PC41",
+      "09:42:15 FS1   session=831 client=10.8.4.62 user=lee",
+      "09:42:16 FS1   session=813 client=10.8.4.26 user=pat",
+      "09:42:20 FS1   session=813 READ  reports.pdf",
+      "*09:42:21 FS1   session=831 WRITE+RENAME *.locked count=814",
+      "09:42:22 EDR   PC14 process=backup.exe signed=true"
+    ],
+    "items": [
+      {
+        "label": "Select the event that shows the impact",
+        "options": [],
+        "reason": "The mass writes and renames are in session 831. Reading a report does not show encryption."
+      },
+      {
+        "label": "Endpoint",
+        "options": [
+          "PC41",
+          "PC14",
+          "FS1",
+          "DHCP server"
+        ],
+        "reason": "Session 831 maps to .62, leased to PC41. FS1 is the target."
+      },
+      {
+        "label": "Immediate action",
+        "options": [
+          "Isolate using EDR",
+          "Block Internet egress",
+          "Power off the endpoint",
+          "Disconnect the file server"
+        ],
+        "reason": "EDR isolation limits lateral movement and keeps RAM intact. Internet filtering leaves internal paths open."
+      }
+    ]
+  },
+  {
+    "slug": "mail",
+    "obj": "2.4",
+    "title": "Investigate an invoice",
+    "brief": "An employee opened a payment request from a familiar display name. Identify the destination that would receive a reply and the likely attack.",
+    "logs": [
+      "From: Northwind Accounts <billing@northwind.example>",
+      "*Reply-To: Accounts <billing@northvvind.example>",
+      "Return-Path: <bounce@mailer.example>",
+      "Received: from relay.mailer.example by mx.corp.example",
+      "Subject: Outstanding invoice 1048",
+      "Please reply today to confirm our new bank details."
+    ],
+    "items": [
+      {
+        "label": "Select the header that directs the response",
+        "options": [],
+        "reason": "Reply-To overrides the displayed sender for a normal reply. Return-Path handles delivery failures."
+      },
+      {
+        "label": "Technique",
+        "options": [
+          "Typosquatting",
+          "Pretexting by phone",
+          "Watering hole",
+          "DNS poisoning"
+        ],
+        "reason": "The destination substitutes two v characters for the w in the supplier name."
+      },
+      {
+        "label": "Before changing payment details",
+        "options": [
+          "Call the vendor using the supplier file",
+          "Reply to the sender",
+          "Request a signed PDF in this thread",
+          "Check that the relay uses TLS"
+        ],
+        "reason": "A known contact provides independent confirmation outside the suspicious exchange."
+      }
+    ]
+  },
+  {
+    "slug": "wlan",
+    "obj": "2.4",
+    "title": "Locate a wireless impersonator",
+    "brief": "The controller manages Corp radios ending 01 and 02. Employees near reception report a new password prompt. Locate the suspect radio and identify the best client safeguard.",
+    "logs": [
+      "08:11 SSID=Corp  BSSID=02:44:10:9a:bc:01 ch=36 Enterprise",
+      "08:12 SSID=Guest BSSID=02:44:10:9a:bc:03 ch=1  Open",
+      "*08:13 SSID=Corp  BSSID=02:44:10:9a:bc:10 ch=6  Open",
+      "08:14 SSID=Corp  BSSID=02:44:10:9a:bc:02 ch=44 Enterprise"
+    ],
+    "items": [
+      {
+        "label": "Select the suspect beacon",
+        "options": [],
+        "reason": "The unknown BSSID uses the staff SSID with a different security mode."
+      },
+      {
+        "label": "Likely threat",
+        "options": [
+          "Evil twin",
+          "Deauthentication",
+          "RF jamming",
+          "Bluejacking"
+        ],
+        "reason": "The duplicate network name and unexpected login suggest an imitation access point."
+      },
+      {
+        "label": "Managed client profile",
+        "options": [
+          "Require enterprise authentication and validate the server certificate",
+          "Prefer the strongest signal",
+          "Hide the SSID",
+          "Rotate the guest passphrase"
+        ],
+        "reason": "Enforcing the enterprise profile and server trust prevents fallback to the open imitation."
+      }
+    ]
+  },
+  {
+    "slug": "admin",
+    "obj": "4.9",
+    "title": "Trace a privileged account change",
+    "brief": "The service desk created two accounts on WS9. Only one was granted local administrator rights. Find that change and identify the account and actor.",
+    "logs": [
+      "11:10:01 WS9 4720 actor=lee account=svc-print SID=1041",
+      "11:10:09 WS9 4720 actor=kim account=svc-scan  SID=1042",
+      "11:10:12 WS8 4732 actor=lee group=Administrators SID=1041",
+      "*11:10:15 WS9 4732 actor=jo  group=Administrators SID=1042",
+      "11:10:19 WS9 4732 actor=kim group=Users SID=1041"
+    ],
+    "items": [
+      {
+        "label": "Select the relevant group change",
+        "options": [],
+        "reason": "The group must be Administrators on WS9. Creation alone does not assign privileges."
+      },
+      {
+        "label": "Account to review",
+        "options": [
+          "svc-scan",
+          "svc-print",
+          "kim",
+          "jo"
+        ],
+        "reason": "The member SID 1042 on WS9 ties the addition to svc-scan."
+      },
+      {
+        "label": "Who granted the privilege?",
+        "options": [
+          "jo",
+          "kim",
+          "lee",
+          "svc-scan"
+        ],
+        "reason": "The actor on the group change is jo. Kim created the account."
+      }
+    ]
+  },
+  {
+    "slug": "cert",
+    "obj": "1.4",
+    "title": "Restore a secure portal",
+    "brief": "Select a server certificate for api.example.test at 15:00 UTC on June 8. All times are UTC on June 8. Clients trust Root A only. Each leaf is issued through an intermediate CA.",
+    "logs": [
+      "01 SAN=api.example.test    validity=16:00–23:00 root=A",
+      "02 SAN=*.api.example.test  validity=09:00–22:00 root=A",
+      "03 SAN=api.example.test    validity=08:00–18:00 root=B",
+      "*04 SAN=*.example.test      validity=10:00–17:00 root=A"
+    ],
+    "items": [
+      {
+        "label": "Choose the certificate to install",
+        "options": [],
+        "reason": "04 is current, chains to Root A and covers one label under example.test. 02 only covers names below api.example.test."
+      },
+      {
+        "label": "Send with the leaf during TLS negotiation",
+        "options": [
+          "Intermediate certificate",
+          "Server private key",
+          "Certificate signing request",
+          "Root private key"
+        ],
+        "reason": "The intermediate connects the leaf to the trusted root. Private keys remain protected."
+      },
+      {
+        "label": "Check one certificate’s current revocation status online",
+        "options": [
+          "OCSP",
+          "CSR",
+          "SAN",
+          "Enrollment agent"
+        ],
+        "reason": "OCSP queries a responder for the status of a particular certificate."
+      }
+    ]
+  },
+  {
+    "slug": "alerts",
+    "obj": "4.4",
+    "title": "Tune a monitoring rule",
+    "brief": "Approved backup jobs run from BAK1 between 02:00 and 03:00. A file transfer alert fires above 1 GB. Reduce routine noise while retaining visibility of unexpected activity.",
+    "logs": [
+      "*02:10 BAK1 → vault 6 GB job=nightly signed=valid",
+      "02:14 PC12 → external storage 2 GB job=none",
+      "02:35 BAK1 → external storage 5 GB job=none",
+      "03:05 PC12 → vault 3 GB job=none"
+    ],
+    "items": [
+      {
+        "label": "Select the alert explained by approved maintenance",
+        "options": [],
+        "reason": "Only the first event matches the source, time, job and destination of the backup."
+      },
+      {
+        "label": "Classification after verifying the job",
+        "options": [
+          "False positive",
+          "True positive",
+          "False negative",
+          "True negative"
+        ],
+        "reason": "A benign operation generated a security alert."
+      },
+      {
+        "label": "Adjust the rule",
+        "options": [
+          "Except verified backup jobs from BAK1 to the vault during the window",
+          "Raise the threshold to 7 GB globally",
+          "Suppress all overnight transfers",
+          "Ignore all activity from BAK1"
+        ],
+        "reason": "A narrow exception retains detection of the unexpected transfer from the backup host."
+      }
+    ]
+  },
+  {
+    "slug": "sessions",
+    "obj": "4.6",
+    "title": "End a former employee’s access",
+    "brief": "HR terminated Rivera at 17:00. Determine why files remain accessible and close the active access path.",
+    "logs": [
+      "16:51 IdP     rivera session=S17 issued expires=18:00",
+      "17:00 IAM     rivera account disabled",
+      "17:02 IdP     rivera new sign-in DENY",
+      "*17:04 Storage rivera session=S17 download=pay.csv result=200",
+      "17:05 Storage rivera session=S19 download=pay.csv result=403"
+    ],
+    "items": [
+      {
+        "label": "Select the successful access after termination",
+        "options": [],
+        "reason": "The 200 response confirms access. The denied sign-in and 403 do not."
+      },
+      {
+        "label": "Source of access",
+        "options": [
+          "Previously issued session",
+          "New password authentication",
+          "Restored account",
+          "Anonymous sharing"
+        ],
+        "reason": "S17 predates termination and remains accepted by storage."
+      },
+      {
+        "label": "Immediate action",
+        "options": [
+          "Revoke active application sessions and tokens",
+          "Reset the directory password",
+          "Rotate the storage TLS certificate",
+          "Remove the registered phone"
+        ],
+        "reason": "The application must stop honoring the existing authorization. Disabling new logins alone leaves it active."
+      }
+    ]
+  },
+  {
+    "slug": "loss",
+    "obj": "3.4",
+    "title": "Recover the orders database",
+    "brief": "Storage failed at 14:00. Restore by 15:00 with at most 30 minutes of lost transactions. Each listed copy is a standalone backup. Start at 14:00 and use the newest usable copy.",
+    "logs": [
+      "A 12:00 verification=pass restore=20min",
+      "*B 13:30 verification=pass restore=45min",
+      "C 13:45 verification=fail restore=15min",
+      "D 13:50 verification=pass restore=75min"
+    ],
+    "items": [
+      {
+        "label": "Select a restore point",
+        "options": [],
+        "reason": "B is verified and fits both limits. C failed verification and D would finish after 15:00."
+      },
+      {
+        "label": "Recovery point objective",
+        "options": [
+          "30 minutes",
+          "45 minutes",
+          "60 minutes",
+          "75 minutes"
+        ],
+        "reason": "RPO measures the tolerated data loss interval."
+      },
+      {
+        "label": "Expected service restoration",
+        "options": [
+          "14:45",
+          "14:30",
+          "15:00",
+          "15:15"
+        ],
+        "reason": "The selected copy takes 45 minutes to restore from the 14:00 start."
+      }
+    ]
+  },
+  {
+    "slug": "proxy",
+    "obj": "4.9",
+    "title": "Investigate an outbound transfer",
+    "brief": "A restricted report reached an unsanctioned storage site. Trace the successful upload to a managed device and identify a control that can inspect future uploads for sensitive content.",
+    "logs": [
+      "10:00 DHCP 10.2.7.4=LT04 10.2.7.8=LT08",
+      "10:04 proxy 10.2.7.4 GET  files.example 200 in=18MB",
+      "10:05 proxy 10.2.7.8 POST box.example   403 out=1KB",
+      "*10:06 proxy 10.2.7.4 POST box.example   201 out=18MB",
+      "10:07 proxy 10.2.7.8 GET  box.example   200 in=5KB"
+    ],
+    "items": [
+      {
+        "label": "Select the successful upload",
+        "options": [],
+        "reason": "The successful POST sent 18 MB. The other POST was denied."
+      },
+      {
+        "label": "Device",
+        "options": [
+          "LT04",
+          "LT08",
+          "Proxy",
+          "DHCP server"
+        ],
+        "reason": "The source address of the accepted upload maps to LT04."
+      },
+      {
+        "label": "Content control",
+        "options": [
+          "Endpoint DLP",
+          "Full disk encryption",
+          "DNS filtering",
+          "Network time synchronization"
+        ],
+        "reason": "Endpoint DLP can inspect protected content before transfer, even when transport is encrypted."
+      }
+    ]
+  },
+  {
+    "slug": "pki",
+    "obj": "1.4",
+    "title": "Replace a compromised key",
+    "brief": "A web server private key was copied. HTTPS must continue on shop.example.test. Select the replacement and specify how to handle the old certificate.",
+    "logs": [
+      "A SAN=shop.example.test key=K1 status=valid",
+      "B SAN=shop.example.test key=K1 status=renewed",
+      "*C SAN=shop.example.test key=K2 status=valid",
+      "D SAN=shop.internal.test key=K3 status=valid",
+      "Incident record: exposed key K1"
+    ],
+    "items": [
+      {
+        "label": "Select the replacement",
+        "options": [],
+        "reason": "C covers the correct DNS name with a different key. Renewal using K1 retains the exposure."
+      },
+      {
+        "label": "Old certificate",
+        "options": [
+          "Revoke at the CA",
+          "Wait for expiration",
+          "Publish its private key",
+          "Remove the SAN"
+        ],
+        "reason": "Revocation reports that the compromised certificate should no longer be trusted."
+      },
+      {
+        "label": "Protect the replacement key against export",
+        "options": [
+          "Hardware security module",
+          "Certificate transparency log",
+          "Public key directory",
+          "Registration authority"
+        ],
+        "reason": "A non-exportable hardware-backed private key permits signing operations without exposing key material."
+      }
+    ]
+  },
+  {
+    "slug": "change",
+    "obj": "1.3",
+    "title": "Respond to a failed deployment",
+    "brief": "CHG-44 authorizes an update to WEB2 only. The approved plan requires rollback at 5% failed requests or above. Find the first event requiring intervention.",
+    "logs": [
+      "20:00 WEB2 updated  failed=1%",
+      "20:02 WEB1 baseline failed=2%",
+      "*20:03 WEB2 updated  failed=5%",
+      "20:04 WEB2 updated  failed=8%"
+    ],
+    "items": [
+      {
+        "label": "Select the first trigger",
+        "options": [],
+        "reason": "The plan includes equality. The 20:03 reading is the first trigger."
+      },
+      {
+        "label": "Action on WEB2",
+        "options": [
+          "Restore the previous release",
+          "Restart the database",
+          "Deploy to WEB1",
+          "Increase the threshold"
+        ],
+        "reason": "The authorized rollback returns the changed system to its known state."
+      },
+      {
+        "label": "Before applying a proposed database fix",
+        "options": [
+          "Obtain separate change approval",
+          "Extend the maintenance window",
+          "Edit the completed ticket afterward",
+          "Reuse WEB2 approval"
+        ],
+        "reason": "A different system and change require authorization beyond the original scope."
+      }
+    ]
+  },
+  {
+    "slug": "auth",
+    "obj": "2.4",
+    "title": "Analyze authentication failures",
+    "brief": "The help desk reports a wave of lockouts. Select the source showing a low number of attempts per account across many users and choose the strongest additional authentication control.",
+    "logs": [
+      "08:15 src=192.0.2.4   failures=82 users=1   successes=0",
+      "*08:16 src=192.0.2.40  failures=84 users=84  successes=0",
+      "08:17 src=192.0.2.14  failures=0  users=73  successes=73",
+      "08:18 src=192.0.2.41  failures=3  users=1   successes=1"
+    ],
+    "items": [
+      {
+        "label": "Select the matching source",
+        "options": [],
+        "reason": "The .40 source shows a broad distribution with a single failure per user on average."
+      },
+      {
+        "label": "Most likely activity",
+        "options": [
+          "Password spraying",
+          "Repeated guessing against one account",
+          "Session replay",
+          "Pass-the-hash"
+        ],
+        "reason": "Many accounts with few attempts each are consistent with spraying, although counts alone cannot prove which passwords were used."
+      },
+      {
+        "label": "Additional factor",
+        "options": [
+          "Hardware security key",
+          "Longer password",
+          "Second memorized PIN",
+          "More frequent password changes"
+        ],
+        "reason": "A security key adds possession to knowledge. The other changes retain a single factor."
+      }
+    ]
+  },
+  {
+    "slug": "guest",
+    "obj": "3.2",
+    "title": "Trace a guest network violation",
+    "brief": "Guests may use the Internet through the gateway and query resolver 10.7.1.53. Access to other internal systems is prohibited. Find the successful policy violation.",
+    "logs": [
+      "09:20 guest → 10.7.1.53 udp/53 ALLOW",
+      "09:21 guest → 10.7.2.20 tcp/445 DENY",
+      "*09:22 guest → 10.7.2.20 tcp/443 ALLOW",
+      "09:23 guest → 192.0.2.20 tcp/443 ALLOW",
+      "Network inventory: 10.7.0.0/16 internal, 192.0.2.20 external"
+    ],
+    "items": [
+      {
+        "label": "Select the violation",
+        "options": [],
+        "reason": "The internal web server is outside the resolver exception. The file-sharing attempt was blocked."
+      },
+      {
+        "label": "Where should the restriction be enforced?",
+        "options": [
+          "Inter-VLAN firewall",
+          "Public DNS server",
+          "External web application firewall",
+          "Certificate authority"
+        ],
+        "reason": "The traffic crosses an internal network boundary before reaching the Internet."
+      },
+      {
+        "label": "First rule before denying guest access to 10.7.0.0/16",
+        "options": [
+          "Allow guest DNS to 10.7.1.53",
+          "Allow guest HTTPS to 10.7.0.0/16",
+          "Deny all guest DNS",
+          "Permit traffic to the entire resolver subnet"
+        ],
+        "reason": "The specific resolver exception must precede the broader deny."
+      }
+    ]
+  },
+  {
+    "slug": "malware",
+    "obj": "2.4",
+    "title": "Identify persistent activity",
+    "brief": "A workstation launches an unknown application after every restart. Identify the record that explains persistence and choose the next action for an active infection.",
+    "logs": [
+      "07:58 system  boot completed",
+      "07:59 browser cached file update.tmp",
+      "*08:00 scheduler task=Sync trigger=AtStartup image=update.tmp",
+      "08:01 network update.tmp outbound session established",
+      "08:02 EDR     update.tmp verdict=malicious"
+    ],
+    "items": [
+      {
+        "label": "Select the persistence evidence",
+        "options": [],
+        "reason": "The scheduled task runs at startup. A cached file or connection alone cannot explain relaunch."
+      },
+      {
+        "label": "Immediate response",
+        "options": [
+          "Isolate the workstation",
+          "Clear the browser cache",
+          "Rebuild the DNS server",
+          "Disable all scheduled tasks across the domain"
+        ],
+        "reason": "Contain the affected endpoint before eradication to limit spread."
+      },
+      {
+        "label": "After evidence capture and containment",
+        "options": [
+          "Remove the malicious task and payload",
+          "Close the outbound session only",
+          "Delete event logs",
+          "Rename the local user"
+        ],
+        "reason": "Eradication addresses both the software and its mechanism for returning."
+      }
+    ]
+  },
+  {
+    "slug": "cloud",
+    "obj": "3.3",
+    "title": "Investigate public file access",
+    "brief": "A storage container holds private employee forms. Find the operation that first made the container publicly readable and select a least-privilege repair.",
+    "logs": [
+      "12:14 ListContainers actor=ops result=success",
+      "12:15 SetAccess public=true actor=analyst result=denied",
+      "*12:17 SetAccess public=true actor=deploy result=success",
+      "12:19 ReadObject principal=anonymous result=success"
+    ],
+    "items": [
+      {
+        "label": "Select the configuration change",
+        "options": [],
+        "reason": "Only the successful SetAccess operation changed permissions. The later read demonstrates impact."
+      },
+      {
+        "label": "Restrict access",
+        "options": [
+          "Private container with HR group access",
+          "Require HTTPS for anonymous downloads",
+          "Rotate the deployment account password only",
+          "Enable object versioning"
+        ],
+        "reason": "A private policy with an authorized group closes anonymous access."
+      },
+      {
+        "label": "Investigate disclosure using",
+        "options": [
+          "Object access logs",
+          "Hypervisor uptime",
+          "Billing forecast",
+          "Certificate inventory"
+        ],
+        "reason": "Successful read records identify which objects were accessed and when."
+      }
+    ]
+  },
+  {
+    "slug": "physical",
+    "obj": "1.2",
+    "title": "Review badge activity",
+    "brief": "Every employee must badge in and out. Lee and Kim started outside. Video shows Kim followed Lee through the door without presenting a badge. Find the first badge record inconsistent with Kim’s recorded location.",
+    "logs": [
+      "09:00 Lee IN allowed",
+      "09:02 Jo IN allowed",
+      "*09:15 Kim OUT allowed",
+      "09:16 Lee OUT allowed",
+      "09:17 Kim IN allowed"
+    ],
+    "items": [
+      {
+        "label": "Select the inconsistent event",
+        "options": [],
+        "reason": "Kim exits before any recorded entry. The video explains the gap."
+      },
+      {
+        "label": "Observed behavior",
+        "options": [
+          "Tailgating",
+          "Shoulder surfing",
+          "Dumpster diving",
+          "Badge cloning"
+        ],
+        "reason": "Following an authorized person without presenting credentials bypasses individual authentication."
+      },
+      {
+        "label": "Control that limits passage to one person per authorization",
+        "options": [
+          "Access control vestibule",
+          "Warning sign",
+          "Additional CCTV recording",
+          "Visitor log"
+        ],
+        "reason": "An interlocking vestibule with occupancy detection can enforce individual passage."
+      }
+    ]
+  },
+  {
+    "slug": "priority",
+    "obj": "4.3",
+    "title": "Prioritize remediation",
+    "brief": "A hospital must patch one host immediately. Prioritize confirmed exploitation on an Internet-facing system, then technical severity. Choose the host and the best way to verify the repair.",
+    "logs": [
+      "WEB1 internet CVSS=9.8 exploitation=none observed",
+      "*VPN2 internet CVSS=8.8 exploitation=confirmed",
+      "DB1 internal CVSS=9.9 exploitation=confirmed",
+      "MAIL1 internet CVSS=7.1 exploitation=confirmed"
+    ],
+    "items": [
+      {
+        "label": "Select the first remediation target",
+        "options": [],
+        "reason": "VPN2 and MAIL1 meet both exposure conditions. VPN2 has the higher severity."
+      },
+      {
+        "label": "During the maintenance delay",
+        "options": [
+          "Restrict inbound access to approved sources",
+          "Disable event forwarding",
+          "Increase session duration",
+          "Raise the alert threshold"
+        ],
+        "reason": "An interim access restriction reduces exposure while the fix is prepared."
+      },
+      {
+        "label": "Verify remediation",
+        "options": [
+          "Rescan the affected service after patching",
+          "Confirm the maintenance request closed",
+          "Verify the installer downloaded",
+          "Wait for the next annual audit"
+        ],
+        "reason": "A follow-up assessment checks the deployed state instead of relying on task completion."
+      }
+    ]
+  },
+  {
+    "slug": "pay",
+    "obj": "4.6",
+    "title": "Assign payroll permissions",
+    "brief": "Apply least privilege. Editors may read and change drafts. Approvers may read and release payments. No user may do both. Disable expired accounts.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Chen · verifies totals only",
+        "options": [
+          "Read",
+          "Edit",
+          "Approve",
+          "Disabled"
+        ],
+        "reason": "Read access supports verification without modification."
+      },
+      {
+        "label": "Diaz · enters corrections",
+        "options": [
+          "Edit",
+          "Read",
+          "Approve",
+          "Disabled"
+        ],
+        "reason": "The editor role permits draft changes without release rights."
+      },
+      {
+        "label": "Ng · releases payments",
+        "options": [
+          "Approve",
+          "Edit",
+          "Disabled",
+          "Read"
+        ],
+        "reason": "The approver role separates release from preparation."
+      },
+      {
+        "label": "Ray · contract ended yesterday",
+        "options": [
+          "Disabled",
+          "Read",
+          "Edit",
+          "Approve"
+        ],
+        "reason": "An expired work relationship requires removing access."
+      }
+    ]
+  },
+  {
+    "slug": "wifi",
+    "obj": "4.1",
+    "title": "Configure staff wireless",
+    "brief": "The new staff WLAN must use WPA3, centralized per-user authentication and client certificates. All workstations have managed certificates.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Security mode",
+        "options": [
+          "WPA3-Enterprise",
+          "WPA3-Personal",
+          "WPA2-Enterprise",
+          "Open"
+        ],
+        "reason": "Enterprise supports individual authentication through the authentication server."
+      },
+      {
+        "label": "EAP method",
+        "options": [
+          "EAP-TLS",
+          "PEAP with MSCHAPv2",
+          "EAP-MD5",
+          "EAP-FAST with passwords"
+        ],
+        "reason": "EAP-TLS authenticates both peers with certificates."
+      },
+      {
+        "label": "Authentication service",
+        "options": [
+          "RADIUS",
+          "SNMP",
+          "DHCP",
+          "NTP"
+        ],
+        "reason": "RADIUS carries enterprise network access authentication."
+      },
+      {
+        "label": "Server trust",
+        "options": [
+          "Verify approved server name and CA",
+          "Accept any server",
+          "Trust on first use",
+          "Skip certificate verification"
+        ],
+        "reason": "A trusted server identity helps prevent connections to an impostor."
+      }
+    ]
+  },
+  {
+    "slug": "federation",
+    "obj": "4.6",
+    "title": "Connect partner applications",
+    "brief": "Employees must sign in to a partner portal using the corporate directory. The portal accepts signed XML assertions. A separate mobile app needs delegated read access to calendars without storing user passwords.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Portal federation protocol",
+        "options": [
+          "SAML",
+          "OAuth 2.0",
+          "LDAP",
+          "Kerberos"
+        ],
+        "reason": "SAML carries signed XML assertions across the trust boundary."
+      },
+      {
+        "label": "Corporate system role",
+        "options": [
+          "Identity provider",
+          "Service provider",
+          "Resource server",
+          "Relying application"
+        ],
+        "reason": "The corporate system authenticates users and issues identity assertions."
+      },
+      {
+        "label": "Calendar authorization",
+        "options": [
+          "OAuth 2.0",
+          "SAML",
+          "RADIUS",
+          "TACACS+"
+        ],
+        "reason": "OAuth permits scoped delegation without sharing the user password."
+      },
+      {
+        "label": "Requested calendar scope",
+        "options": [
+          "calendar.read",
+          "calendar.write",
+          "directory.admin",
+          "mail.read"
+        ],
+        "reason": "Read-only calendar access is the smallest permission that meets the requirement."
+      }
+    ]
+  },
+  {
+    "slug": "data",
+    "obj": "3.3",
+    "title": "Protect payment data",
+    "brief": "Select controls for a checkout service. Analytics must correlate purchases without receiving card numbers. Authorized refunds require a reversible mapping held outside analytics.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Replace the card number in analytics",
+        "options": [
+          "Tokenization",
+          "Salting",
+          "One-way hashing",
+          "Steganography"
+        ],
+        "reason": "The vault can map a token back to the original value for authorized refunds."
+      },
+      {
+        "label": "Protect a stolen database disk",
+        "options": [
+          "Volume encryption",
+          "TLS",
+          "Digital signature",
+          "Data classification"
+        ],
+        "reason": "Encryption at rest protects raw media when keys are held separately."
+      },
+      {
+        "label": "Secure the browser connection",
+        "options": [
+          "TLS",
+          "SFTP",
+          "Disk encryption",
+          "Data masking"
+        ],
+        "reason": "TLS protects web traffic in transit."
+      },
+      {
+        "label": "Display only the last four digits",
+        "options": [
+          "Masking",
+          "Key rotation",
+          "Compression",
+          "Digital signing"
+        ],
+        "reason": "Masking limits what a viewer can see while retaining the underlying record."
+      }
+    ]
+  },
+  {
+    "slug": "controls",
+    "obj": "1.1",
+    "title": "Classify controls at a branch",
+    "brief": "Assign the primary function of each control based on the specific purpose described. A function may be used more than once.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Badge reader blocks unauthorized entry",
+        "options": [
+          "Preventive",
+          "Detective",
+          "Deterrent",
+          "Corrective"
+        ],
+        "reason": "The reader stops entry before it occurs."
+      },
+      {
+        "label": "Motion sensor sends an alert after entry",
+        "options": [
+          "Detective",
+          "Deterrent",
+          "Corrective",
+          "Preventive"
+        ],
+        "reason": "The sensor reports activity without stopping it."
+      },
+      {
+        "label": "Warning signs discourage trespassing",
+        "options": [
+          "Deterrent",
+          "Preventive",
+          "Corrective",
+          "Detective"
+        ],
+        "reason": "A warning influences intent without physically blocking entry."
+      },
+      {
+        "label": "Restoration of a damaged controller from backup",
+        "options": [
+          "Corrective",
+          "Detective",
+          "Deterrent",
+          "Preventive"
+        ],
+        "reason": "Restoration returns a damaged system to working order."
+      }
+    ]
+  },
+  {
+    "slug": "web",
+    "obj": "2.5",
+    "title": "Choose application safeguards",
+    "brief": "A development team is fixing three confirmed findings. Assign the most direct control to each one.",
+    "logs": [],
+    "items": [
+      {
+        "label": "User input changes the structure of a database query",
+        "options": [
+          "Parameterized queries",
+          "Output encoding",
+          "Anti-CSRF tokens",
+          "Session timeout"
+        ],
+        "reason": "Binding data separately preserves the intended query structure."
+      },
+      {
+        "label": "Stored comments execute as script when rendered in an HTML text node",
+        "options": [
+          "Contextual output encoding",
+          "Parameterized queries",
+          "Anti-CSRF tokens",
+          "Session timeout"
+        ],
+        "reason": "Encoding data for its output context keeps comments from becoming executable markup."
+      },
+      {
+        "label": "A third-party page submits an unwanted transfer using a signed-in browser",
+        "options": [
+          "Anti-CSRF tokens",
+          "Password hashing",
+          "Output encoding",
+          "Parameterized queries"
+        ],
+        "reason": "A validated request token helps establish that the action originated in the intended application."
+      }
+    ]
+  },
+  {
+    "slug": "email",
+    "obj": "4.5",
+    "title": "Configure domain email protection",
+    "brief": "A company is deploying mail authentication. Select the mechanism for each requirement and set the enforcement policy. All legitimate senders have been tested.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Publish the list of authorized sending hosts",
+        "options": [
+          "SPF",
+          "DKIM",
+          "DMARC",
+          "S/MIME"
+        ],
+        "reason": "SPF authorizes senders for the envelope domain."
+      },
+      {
+        "label": "Sign outgoing messages at the domain gateway",
+        "options": [
+          "DKIM",
+          "SPF",
+          "DMARC",
+          "STARTTLS"
+        ],
+        "reason": "DKIM uses a domain signature over message content and selected headers."
+      },
+      {
+        "label": "Check alignment with the visible From domain",
+        "options": [
+          "DMARC",
+          "DKIM",
+          "SPF",
+          "S/MIME"
+        ],
+        "reason": "DMARC evaluates alignment using authenticated domains from SPF or DKIM."
+      },
+      {
+        "label": "Request rejection of messages that fail alignment and authentication",
+        "options": [
+          "p=reject",
+          "p=quarantine",
+          "p=none",
+          "pct=0"
+        ],
+        "reason": "Reject requests refusal. Quarantine normally sends mail to a suspicious folder."
+      }
+    ]
+  },
+  {
+    "slug": "mobile",
+    "obj": "4.1",
+    "title": "Secure personal phones",
+    "brief": "Employees use personally owned phones for work email. IT may manage corporate apps and data only. Protect the work files if a phone is lost.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Data separation",
+        "options": [
+          "Managed work container",
+          "Full device takeover",
+          "Shared personal cloud folder",
+          "Guest profile without policy"
+        ],
+        "reason": "Containerization gives corporate apps a managed data boundary."
+      },
+      {
+        "label": "Transfer to personal apps",
+        "options": [
+          "Block work-to-personal copy",
+          "Allow all transfers",
+          "Require Wi-Fi",
+          "Enable personal backups"
+        ],
+        "reason": "Restricting the transfer prevents work data leaving the managed boundary."
+      },
+      {
+        "label": "Lost phone with personal photos",
+        "options": [
+          "Selective wipe",
+          "Factory reset",
+          "Remove screen lock",
+          "Disable disk encryption"
+        ],
+        "reason": "Selective wipe removes managed content while preserving personal data."
+      }
+    ]
+  },
+  {
+    "slug": "risk",
+    "obj": "5.2",
+    "title": "Update the risk register",
+    "brief": "Record how management chose to handle each exposure. Select the primary risk response for each decision.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Retire an unsupported service and discontinue the function",
+        "options": [
+          "Avoid",
+          "Transfer",
+          "Accept",
+          "Mitigate"
+        ],
+        "reason": "Ending the activity removes the associated exposure."
+      },
+      {
+        "label": "Buy a policy that reimburses incident expenses",
+        "options": [
+          "Transfer",
+          "Avoid",
+          "Accept",
+          "Mitigate"
+        ],
+        "reason": "Insurance shifts specified financial consequences."
+      },
+      {
+        "label": "Add MFA to reduce the likelihood of account compromise",
+        "options": [
+          "Mitigate",
+          "Avoid",
+          "Accept",
+          "Transfer"
+        ],
+        "reason": "The activity continues with a lower probability of compromise."
+      },
+      {
+        "label": "Document a low residual risk and fund no additional controls",
+        "options": [
+          "Accept",
+          "Mitigate",
+          "Transfer",
+          "Avoid"
+        ],
+        "reason": "Management knowingly retains the remaining risk."
+      }
+    ]
+  },
+  {
+    "slug": "storage",
+    "obj": "3.4",
+    "title": "Design a backup rotation",
+    "brief": "A full backup runs Sunday. Storage is limited, so each nightly job must copy only changes since the previous successful backup of any type. The business also needs protection against deletion by compromised production administrators.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Nightly method",
+        "options": [
+          "Incremental",
+          "Differential",
+          "Full",
+          "Synchronous replication"
+        ],
+        "reason": "Incremental backups capture changes since the last backup. Differential backups accumulate changes since the full."
+      },
+      {
+        "label": "Thursday morning restore after Wednesday night backup",
+        "options": [
+          "Sunday plus Monday through Wednesday",
+          "Sunday plus Wednesday only",
+          "Wednesday only",
+          "Monday through Wednesday only"
+        ],
+        "reason": "Each incremental depends on the base and intervening changes."
+      },
+      {
+        "label": "Ransomware protection",
+        "options": [
+          "Immutable copy under separate administration",
+          "Writable share on the same domain",
+          "Additional production mirror",
+          "Longer administrator sessions"
+        ],
+        "reason": "An independently administered immutable copy resists deletion through production credentials."
+      }
+    ]
+  },
+  {
+    "slug": "supplier",
+    "obj": "5.3",
+    "title": "Complete a supplier agreement",
+    "brief": "A payroll provider will process employee information. Match each requirement to the document that most directly addresses it.",
+    "logs": [],
+    "items": [
+      {
+        "label": "99.9% monthly availability and service credits",
+        "options": [
+          "SLA",
+          "NDA",
+          "SOW",
+          "MOU"
+        ],
+        "reason": "The service level agreement defines measurable commitments and remedies."
+      },
+      {
+        "label": "Migration deliverables and acceptance milestones",
+        "options": [
+          "SOW",
+          "SLA",
+          "NDA",
+          "MOU"
+        ],
+        "reason": "The statement of work specifies project scope and deliverables."
+      },
+      {
+        "label": "Confidentiality before sharing sample records",
+        "options": [
+          "NDA",
+          "SOW",
+          "SLA",
+          "MOU"
+        ],
+        "reason": "A nondisclosure agreement restricts disclosure of protected information."
+      }
+    ]
+  },
+  {
+    "slug": "governance",
+    "obj": "5.1",
+    "title": "Assign data responsibilities",
+    "brief": "The HR department owns salary data. IT maintains the storage service and the privacy office reviews compliance. Assign the appropriate responsibility.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Decide who is authorized to access salary records",
+        "options": [
+          "Data owner",
+          "Data custodian",
+          "External auditor",
+          "Data subject"
+        ],
+        "reason": "The owner makes access decisions for the information."
+      },
+      {
+        "label": "Implement approved permissions and backups",
+        "options": [
+          "Data custodian",
+          "Data subject",
+          "Data owner",
+          "External auditor"
+        ],
+        "reason": "The custodian operates technical safeguards on the owner’s behalf."
+      },
+      {
+        "label": "Employee described by a salary record",
+        "options": [
+          "Data subject",
+          "Data custodian",
+          "Data processor",
+          "Auditor"
+        ],
+        "reason": "The data subject is the individual to whom personal information relates."
+      }
+    ]
+  },
+  {
+    "slug": "evidence",
+    "obj": "4.8",
+    "title": "Preserve evidence from a running host",
+    "brief": "The incident lead has already isolated a powered-on laptop and authorized collection. No live network acquisition is required. Capture memory and disk evidence for investigation.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Collect first",
+        "options": [
+          "RAM image",
+          "Disk image",
+          "Archived backups",
+          "Printed inventory"
+        ],
+        "reason": "RAM contents can disappear when power is removed. The order of volatility prioritizes this evidence."
+      },
+      {
+        "label": "Copy the removed disk without modifying it",
+        "options": [
+          "Use a write blocker",
+          "Mount read-write",
+          "Run disk cleanup",
+          "Boot from the evidence disk"
+        ],
+        "reason": "A write blocker prevents the acquisition system from changing the source."
+      },
+      {
+        "label": "Verify the forensic copy",
+        "options": [
+          "Compare cryptographic hashes",
+          "Compare filenames",
+          "Check disk capacity",
+          "Check ownership"
+        ],
+        "reason": "Matching source and copy hashes support integrity."
+      },
+      {
+        "label": "Document each transfer",
+        "options": [
+          "Chain of custody",
+          "Risk register",
+          "Asset depreciation schedule",
+          "Change request"
+        ],
+        "reason": "The custody record tracks the evidence, handlers and times."
+      }
+    ]
+  },
+  {
+    "slug": "service",
+    "obj": "3.1",
+    "title": "Divide cloud responsibilities",
+    "brief": "An organization rents virtual machines and maintains the guest operating systems. Assign each responsibility under a typical IaaS agreement.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Replace failed physical drives",
+        "options": [
+          "Provider",
+          "Customer"
+        ],
+        "reason": "The provider operates the physical infrastructure."
+      },
+      {
+        "label": "Install guest OS security updates",
+        "options": [
+          "Customer",
+          "Provider"
+        ],
+        "reason": "The tenant maintains its virtual machine operating systems."
+      },
+      {
+        "label": "Patch the host hypervisor",
+        "options": [
+          "Provider",
+          "Customer"
+        ],
+        "reason": "The provider controls the virtualization layer."
+      },
+      {
+        "label": "Restrict inbound rules on the tenant network",
+        "options": [
+          "Customer",
+          "Provider"
+        ],
+        "reason": "The tenant defines access to its own workloads."
+      }
+    ]
+  },
+  {
+    "slug": "facility",
+    "obj": "3.4",
+    "title": "Plan recovery sites",
+    "brief": "A company can fund one fully replicated facility, one partially equipped facility and one space with utilities only. Assign each workload to the least costly site meeting its requirements.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Payments · fail over immediately to a running replica",
+        "options": [
+          "Hot site",
+          "Warm site",
+          "Cold site"
+        ],
+        "reason": "A hot site maintains a ready environment with current data."
+      },
+      {
+        "label": "Reporting · hardware must be installed but data may be restored on arrival",
+        "options": [
+          "Warm site",
+          "Hot site",
+          "Cold site"
+        ],
+        "reason": "A warm site supplies equipment while leaving restoration work for activation."
+      },
+      {
+        "label": "Archives · equipment can be delivered after an outage",
+        "options": [
+          "Cold site",
+          "Hot site",
+          "Warm site"
+        ],
+        "reason": "A cold site supplies space and utilities with minimal ongoing infrastructure cost."
+      }
+    ]
+  },
+  {
+    "slug": "network",
+    "obj": "3.2",
+    "title": "Protect a manufacturing line",
+    "brief": "A controller cannot run an endpoint agent or tolerate interruption. Production measurements must flow to reporting with no reverse communication. Remote technicians require a monitored administrative entry point.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Enforce one-way telemetry",
+        "options": [
+          "Data diode",
+          "Reverse proxy",
+          "Load balancer",
+          "VPN concentrator"
+        ],
+        "reason": "A data diode enforces one-way transfer at the physical boundary."
+      },
+      {
+        "label": "Observe suspicious traffic without inline interruption",
+        "options": [
+          "Passive IDS on a tap",
+          "Inline IPS",
+          "Endpoint agent",
+          "Web application firewall"
+        ],
+        "reason": "An out-of-band sensor observes copies without becoming a dependency."
+      },
+      {
+        "label": "Broker technician access",
+        "options": [
+          "Jump server",
+          "Public controller address",
+          "Shared service credential",
+          "Open wireless network"
+        ],
+        "reason": "A hardened jump server centralizes authenticated and monitored administration."
+      }
+    ]
+  },
+  {
+    "slug": "awareness",
+    "obj": "5.6",
+    "title": "Classify employee reports",
+    "brief": "Employees received several requests impersonating IT. Assign the most specific delivery method and choose how staff should verify the request.",
+    "logs": [],
+    "items": [
+      {
+        "label": "Text message requesting an urgent password reset",
+        "options": [
+          "Smishing",
+          "Vishing",
+          "Watering hole",
+          "Shoulder surfing"
+        ],
+        "reason": "Smishing delivers the lure by text message."
+      },
+      {
+        "label": "Telephone caller asking for an authentication code",
+        "options": [
+          "Vishing",
+          "Smishing",
+          "Watering hole",
+          "Shoulder surfing"
+        ],
+        "reason": "Vishing uses a voice conversation."
+      },
+      {
+        "label": "Verify a request to enroll a new phone",
+        "options": [
+          "Contact the help desk through its published number",
+          "Use the callback number in the message",
+          "Reply with a one-time code",
+          "Follow the supplied enrollment link"
+        ],
+        "reason": "A trusted contact channel prevents the requester from controlling verification."
+      }
+    ]
+  }
+]

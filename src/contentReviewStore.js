@@ -27,7 +27,7 @@ export function contentSnapshot(item, source = 'practical', feedback = null) {
   let snapshot;
   if (source === 'practical') {
     snapshot = pick(item, ['id', 'origin', 'exam_code', 'domain_id', 'domain_name', 'objective_id', 'topic', 'question_kind', 'prompt', 'stimulus', 'sources']);
-    snapshot.interaction = pick(item.interaction, ['type', 'options', 'candidate_ids', 'min_selections', 'max_selections', 'select_count', 'left', 'right', 'one_to_one', 'cards', 'events', 'slots', 'elements', 'unique_assignment', 'canvas', 'role_assignment', 'unit', 'placeholder', 'max_length', 'shell', 'display', 'command_choices', 'command_placeholder', 'interpretation_options', 'max_user_rules']);
+    snapshot.interaction = pick(item.interaction, ['type', 'brief', 'rows', 'fields', 'inventory', 'requests', 'options', 'candidate_ids', 'min_selections', 'max_selections', 'select_count', 'left', 'right', 'one_to_one', 'cards', 'events', 'slots', 'elements', 'unique_assignment', 'canvas', 'role_assignment', 'unit', 'placeholder', 'max_length', 'shell', 'display', 'command_choices', 'command_placeholder', 'interpretation_options', 'max_user_rules']);
     if (item.interaction?.tasks) snapshot.interaction.tasks = item.interaction.tasks.map((task) => pick(task, ['id', 'prompt', 'response_type', 'options', 'selectCount', 'select_count']));
   } else if (source === 'legacy-question') {
     snapshot = pick(item, ['id', 'setId', 'domain', 'objective', 'topic', 'question', 'choices', 'selectCount']);

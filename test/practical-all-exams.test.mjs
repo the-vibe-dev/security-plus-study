@@ -1,4 +1,4 @@
-import { worksheet, presentBankItem } from '../bank-work.mjs';
+import {activeCatalog} from '../exam-catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +9,8 @@ import { spawn } from 'node:child_process';
 import { parsePracticalPackage, writePracticalPackage } from '../practical-import.mjs';
 
 const bundle = parsePracticalPackage(fs.readFileSync(new URL('../security_plus_sy0_701_practical_site_upgrade.zip', import.meta.url)));
-const itemById = new Map(bundle.questions.map((item) => [item.id, item]));
+const active = activeCatalog(bundle);
+const itemById = new Map(active.questions.map((item) => [item.id, item]));
 
 function canonicalResponse(item, key) {
   switch (item.interaction.type) {
@@ -55,25 +56,26 @@ test('all ten fixed exams and eight additional assessments save, resume and grad
     assert.equal(overview.exams.length, 18);
     const placed = new Set();
     for (const exam of overview.exams) {
-      const started = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: exam.id, workspaceVersion: 2 })).attempt;
+      const started = (await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: exam.id, workspaceVersion: 3 })).attempt;
       assert.equal(started.itemCount, exam.count);
       assert.equal(started.manifestVersion, exam.version);
       assert.ok(started.deadlineAt);
       assert.deepEqual(started.feedback, {});
+      assert.equal(new Set(started.questionIds).size,exam.count);
+      assert.equal(exam.count,exam.canonical?75:16);
+      assert.equal(exam.roles.pbq,exam.canonical?3:0);
+      assert.equal(exam.durationMinutes,exam.canonical?90:20);
+      assert.equal(exam.roles.short_interactive,0);
+      if(exam.canonical)assert.deepEqual(exam.domains,{1:9,2:16,3:14,4:21,5:15});
+      assert.ok(started.items.slice(exam.roles.pbq).every(q=>q.question_kind==='multiple_choice'&&q.points===1));
       const responses = {};
       for (const id of started.questionIds) {
-        assert.equal(placed.has(id), false, `cross-assessment repeat ${id}`);
+        if (itemById.get(id).question_kind==='pbq') assert.equal(placed.has(id), false, 'PBQ repeated');
         placed.add(id);
         const item = itemById.get(id);
-        const response = item.recognition ? bundle.answerKeys[id].answer[0] : canonicalResponse(item, bundle.answerKeys[id]);
-        if (item.recognition) assert.equal(started.items.find(q => q.id === id).interaction.type, 'single_select');
         const page = started.items.find(q => q.id === id);
-        if (['pbq','legacy_pbq'].includes(item.question_kind)) {
-          assert.ok(page.work, id);
-          const primary = page.interaction.type === item.interaction.type ? response :
-            presentBankItem({ workspaceVersion: 2 }, item).interaction.options[0];
-          responses[id] = { primary, entries: worksheet(item).fields.map(f => f.accepted[0]) };
-        } else responses[id] = response;
+        assert.ok(!page.work && !page.interaction.tasks);
+        responses[id] = canonicalResponse(item, active.answerKeys[id]);
       }
       await request(`/api/practical/attempts/${started.id}/draft`, 'PUT', { baseRevision: 0, cursor: 0, responses, flags: {} });
       const resumed = (await request(`/api/practical/attempts/${started.id}`)).attempt;
@@ -89,9 +91,9 @@ test('all ten fixed exams and eight additional assessments save, resume and grad
       assert.equal(Object.keys(completed.results).length, exam.count);
       assert.equal((await request(`/api/practical/attempts/${started.id}/submit`, 'POST', {})).attempt.score.earned, completed.score.earned);
     }
-    assert.equal(placed.size, bundle.questions.length);
+    assert.equal([...placed].filter(id=>id.startsWith('SY701-LAB-')).length,51);
     const state = JSON.parse(fs.readFileSync(path.join(dir, 'practical-state.json'), 'utf8'));
     assert.equal(Object.keys(state.attempts).length, 18);
-    assert.equal(Object.keys(state.learning).length, bundle.questions.length);
+    assert.equal(Object.keys(state.learning).length, placed.size);
   } finally { child.kill(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

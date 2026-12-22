@@ -1,3 +1,4 @@
+import {cleanField,gradeField} from './field-labs.mjs';
 import { isIP } from 'node:net';
 import { gradeCase, sanitizeCase } from './case-grade.mjs';
 import { createHash } from 'node:crypto';
@@ -56,6 +57,7 @@ export function sanitizeResponse(item, response) {
   if (response === null || response === undefined) return null;
   const ui = item.interaction;
   switch (ui.type) {
+    case 'console': case 'acl': return cleanField(item,response);
     case 'case_lab': return sanitizeCase(item, response);
     case 'single_select': {
       if (typeof response !== 'string' || !idsOf(ui.options).includes(response)) fail('Choose one listed answer.');
@@ -165,6 +167,7 @@ function minimalPolicy(response, desired) {
 export function gradePractical(item, key, rawResponse) {
   const response = rawResponse === null || rawResponse === undefined ? null : sanitizeResponse(item, rawResponse);
   const type = item.interaction.type;
+  if (type==='console'||type==='acl')return gradeField(item,key,response);
   if (type === 'case_lab') return gradeCase(item, response);
   const points = key.points;
   const wanted = key.answer;

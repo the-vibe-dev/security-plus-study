@@ -1,3 +1,4 @@
+import {FieldLab} from './FieldLab.jsx';
 import { BankWork, Worksheet, WorkFeedback } from './BankWork.jsx';
 import { Steps, Simulation } from './Simulation.jsx';
 import { Exhibit, Capture } from './Exhibit.jsx';
@@ -209,7 +210,7 @@ function TopologyQuestion({ item, response, onChange, disabled }) {
   const ui = item.interaction;
   const current = response || {};
   const assign = (slot, element) => onChange(assignUnique(current, slot, element, ui.unique_assignment));
-  return <div className="topology-board"><TopologyDiagram item={item} current={current} disabled={disabled} onAssign={assign} /><div className="topology-selects">{ui.slots.map((slot) => <label key={slot.id}><span><strong>{slot.label}</strong><small>{slot.hint}</small></span><select aria-label={`Device for ${slot.label}`} disabled={disabled} value={current[slot.id] || ''} onChange={(event) => assign(slot.id, event.target.value)}><option value="">Choose device</option>{ui.elements.map((element) => <option key={element.id} value={element.id}>{element.label}</option>)}</select></label>)}</div><div className="matching-palette" aria-label="Draggable network devices">{ui.elements.map((element) => <span draggable={!disabled} onDragStart={(event) => event.dataTransfer.setData('text/plain', element.id)} key={element.id}>{element.label}</span>)}</div><p className="practical-hint">{item.stimulus?.instructions || (ui.role_assignment ? 'Independent role cards: no packet-flow or management path is depicted.' : 'Follow the drawn paths and trust boundaries.')} Drag a device onto a slot, or use the select menus.</p></div>;
+  return <div className="topology-board"><TopologyDiagram item={item} current={current} disabled={disabled} onAssign={assign} /><div className="topology-selects">{ui.slots.map((slot) => <label key={slot.id}><span><strong>{slot.label}</strong><small>{slot.hint}</small></span><select aria-label={`Device for ${slot.label}`} disabled={disabled} value={current[slot.id] || ''} onChange={(event) => assign(slot.id, event.target.value)}><option value="">Choose device</option>{ui.elements.map((element) => <option key={element.id} value={element.id}>{element.label}</option>)}</select></label>)}</div><div className="matching-palette" aria-label="Draggable network devices">{ui.elements.map((element) => <span draggable={!disabled} onDragStart={(event) => event.dataTransfer.setData('text/plain', element.id)} key={element.id}>{element.label}</span>)}</div><p className="practical-hint">{item.origin==='field'?'':item.stimulus?.instructions || (ui.role_assignment ? 'Independent role cards: no packet-flow or management path is depicted.' : 'Follow the drawn paths and trust boundaries.')} Drag a device onto a slot, or use the select menus.</p></div>;
 }
 
 function CliQuestion({ item, response, onChange, disabled, onSimulate }) {
@@ -372,7 +373,8 @@ export function QuestionRenderer({ item, response:raw, onChange:commit, feedback
     {type === 'firewall_rules' && <FirewallQuestion item={item} response={response} onChange={onChange} disabled={disabled} onTestFlow={onTestFlow} />}
   </>;
   const practical=item.question_kind==='pbq';
-  const screen=type==='case_lab'? <Simulation item={item} response={response} onChange={onChange} disabled={disabled} Ordered={OrderedQuestion}/>:
+  const screen=item.origin==='field'?(type==='topology'?<><p>{item.stimulus.instructions}</p><TopologyQuestion {...{item,response,onChange,disabled}}/></>:<FieldLab {...{item,response,onChange,disabled}}/>):
+    type==='case_lab'? <Simulation item={item} response={response} onChange={onChange} disabled={disabled} Ordered={OrderedQuestion}/>:
     type==='legacy_pbq'? <LegacyPbqQuestion {...{item,response,onChange,disabled,evidence,entries,save,reset}}/>:
     item.work?<BankWork {...{item,entries,save,disabled,reset,evidence,controls}} primary={response}
       summary={<ResponseSummary item={item} response={response}/>}
@@ -380,7 +382,7 @@ export function QuestionRenderer({ item, response:raw, onChange:commit, feedback
     practical?<Steps names={['Work through case','Review entries']} brief={<><p>{item.prompt}</p>{evidence}</>} disabled={disabled} onReset={()=>onChange(null)}>
       {step=>step===0?<>{evidence}{controls}</>:<ResponseSummary item={item} response={response}/>}
     </Steps>:<>{evidence}{controls}</>;
-  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} />
+  return <article className="practical-question"><div className="question-taxonomy"><span>Domain {item.domain_id}</span><span>Objective {item.objective_id || '—'}</span><span>{item.question_kind==='pbq'||item.question_kind==='legacy_pbq'?'PBQ':type.replaceAll('_', ' ')}</span></div><h2>{item.prompt}</h2><FlagContent key={item.id} item={item} reviewContext={reviewContext} />
     {screen}
     {feedback && <Feedback {...{item,feedback,reviewContext}}/>}
   </article>;

@@ -8,10 +8,10 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 
 | Study material | Count |
 | --- | --- |
-| Knowledge questions, including multiple-select items | 857 |
-| Short interactive exercises | 456 |
-| Multi-step performance-based questions (PBQs) | 233 |
-| Fixed-bank items | 1,546 |
+| Knowledge questions, including multiple-select items | 866 |
+| Short interactive exercises | 431 |
+| Focused performance-based questions (PBQs) | 51 |
+| Active bank items | 1,348 |
 | Supplemental multi-step simulations | 7 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
 
@@ -23,11 +23,11 @@ The progress snapshot counts answered items from expired exams. **Missed on last
 
 Results separate unanswered questions from missed answers. Blanks still earn zero points. To remove a finished or expired timed attempt, open **History**, select its result, and confirm **Delete result**. This permanently removes that attempt and its contribution to scores and mistakes for everyone sharing the same login. Bookmarks, study days, other attempts, and Human Review reports stay saved.
 
-Practice includes matching, ordering, ports and protocols, acronyms, architecture roles, firewall rules, log interpretation, and simulated CLI tasks. Every item appears once across the assessment catalog; retakes reuse those fixed items. Assessment domain counts describe the practice material and do not reproduce an official exam blueprint or scoring formula.
+Each of the 17 practice exams gives you 90 minutes for three hands-on PBQs followed by 72 multiple-choice questions. The five domains contribute 9, 16, 14, 21 and 15 questions respectively. PBQs are unique across these exams. Some multiple-choice questions recur across exams, and retakes reuse the same items. The separate 16-question challenge takes 20 minutes. The mix and partial-credit scoring are study choices.
 
-CLI exercises offer command choices, including distractors, compare the selected text with the lab fixture, and display canned output. They never execute your commands. Firewall exercises evaluate simulated rules only. Practice includes single-service policies, combined services, ordered exceptions and repairs to existing rules. A policy that permits none of the required traffic earns zero for the policy portion.
+Skill practice includes additional exercises such as numeric entry, acronym recall and simulated CLI tasks. CLI exercises compare text against a fixed fixture and display canned output. Firewall exercises use simulated rules only.
 
-Selected questions include diagrams of network paths, certificate chains, access permissions, and recovery dependencies. Comparison charts show measured values alongside the original evidence. Use **Enlarge** to inspect labels, or select a frame number in a simulated packet capture to inspect its details. Recovery timelines show the evidence used to evaluate downtime and data loss. The Acronyms trainer uses 52 typed prompts. Across the fixed assessments those same slots provide 26 recognition questions and 26 typed prompts. This mix is a study choice, not an official exam distribution.
+Selected questions include diagrams of network paths, certificate chains, access permissions, and recovery dependencies. Comparison charts show measured values alongside the original evidence. Use **Enlarge** to inspect labels, or select a frame number in a simulated packet capture to inspect its details. Recovery timelines show the evidence used to evaluate downtime and data loss. The Acronyms trainer uses 52 typed prompts. Typed recall is available in skill practice only.
 
 **Flashcards** offers 395 unique recall cards. Section filters include 43 port cards, 163 service-related cards, and 359 acronym-related cards; these sections overlap. Click a card (or press Enter/Space) to spin it to the answer, move Back/Next, and tag difficult cards for focused review.
 
@@ -79,13 +79,11 @@ For password-free manual use, leave `NODE_ENV`, `STUDY_USERNAME`, and `STUDY_PAS
 5. Use **Flag content** or **Flag explanation / answer key** when something needs a closer look.
 6. Open **Flashcards** from navigation or Overview for quick recall and printable CSV downloads.
 
-In **PBQ Labs**, filter 233 bank cases by topic. Choose **Practice case** to check decisions and read explanations, or take a random timed set of up to five cases from the selected topic. The seven featured simulations also have their own 45-minute exam.
+In **PBQ Labs**, filter 51 bank cases by topic. Choose **Practice case** to check decisions and read explanations, or take a random timed set of up to five cases from the selected topic. The seven featured simulations also have their own 45-minute exam.
 
-New bank cases include a separate graded worksheet. Classify records, identify services for a firewall change, or convert local timestamps to UTC. The worksheet contributes 50% when the main decision is single choice and 25% for other tasks. Each question keeps its original point budget. Older attempts retain the layout and scoring in use when they started.
+The focused cases let you inspect evidence, configure controls, place network devices and complete firewall rules directly. Use **Situation brief** in the seven longer simulations to reopen their requirements. Graded answers save with the attempt.
 
-Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History.
-
-Use **Situation brief** to reopen the case requirements. The original multi-part labs group related decisions into steps and include a final review screen. Evidence pins in those original labs are temporary notes. Graded responses save with the attempt. Ordering and timeline tasks include **Use this order** to confirm a sequence without moving a card.
+Fixed exams and timed attempts show scores after submission. Their results omit explanations and answer keys, including when reopened from History. Earlier editions remain in History with their original scoring and questions.
 
 ## Flashcards and printing
 
@@ -122,7 +120,7 @@ The installer loads all three bundled source archives:
 | --- | --- |
 | `security_plus_sy0_701_study_pack.zip` | 300 knowledge questions and 25 PBQs |
 | `test_prep_2_security_plus_sy0_701.zip` | 300 knowledge questions and 25 PBQs |
-| `security_plus_sy0_701_practical_site_upgrade.zip` | Combined practical bank, answer keys, and fixed exam manifests |
+| `security_plus_sy0_701_practical_site_upgrade.zip` | Source bank and historical manifests. The active edition uses exam-catalog.mjs, field-labs.mjs and field-cases.json |
 
 Answer keys are intentionally included for self-study. The running API withholds them from candidate responses until feedback is allowed. This is an educational resource, not a secure proctored exam system.
 
