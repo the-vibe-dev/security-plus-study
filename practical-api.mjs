@@ -99,11 +99,11 @@ function itemForAttempt(item, attempt) {
   return publicItem;
 }
 function answerCount(attempt) { return Object.values(attempt.responses || {}).filter((response) => response !== null && response !== undefined && response !== '').length; }
-// Keep the original timed score on the result. Only answered items in an
-// interrupted exam contribute to the learner's accuracy and domain totals.
+// Keep the full score on the result. Only attempted questions contribute
+// to accuracy, including when the learner submitted before time ran out.
 function progressSummary(attempt, byId) {
   const summary = attemptSummary(attempt);
-  if (attempt.status !== 'timed_out') return summary;
+  if (!attempt.score || attempt.excludedFromProgress || summary.answeredCount === summary.itemCount) return summary;
   const { roles, domains } = structuredClone(attempt.score);
   for (const id of attempt.questionIds) {
     if (attempt.responses[id] != null && attempt.responses[id] !== '') continue;
@@ -117,7 +117,7 @@ function progressSummary(attempt, byId) {
   return { ...summary, progressScore: { roles, domains } };
 }
 function attemptSummary(attempt) {
-  return { id: attempt.id, mode: attempt.mode, title: attempt.title, previousEdition: attempt.workspaceVersion!==3, examId: attempt.examId, manifestVersion: attempt.manifestVersion,
+  return { id: attempt.id, mode: attempt.mode, title: attempt.title, previousEdition: attempt.workspaceVersion!==3, excludedFromProgress: Boolean(attempt.excludedFromProgress), examId: attempt.examId, manifestVersion: attempt.manifestVersion,
     status: attempt.status, startedAt: attempt.startedAt, deadlineAt: attempt.deadlineAt, submittedAt: attempt.submittedAt,
     timedPercent: attempt.timedPercent, remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
     flaggedCount: Object.values(attempt.flags || {}).filter(Boolean).length, score: attempt.score || null };
@@ -146,18 +146,19 @@ function updateLearning(state, id, grade, timestamp) {
 // Replay only affected grades. Older learning sessions stored just the last check
 // per item, so preserve their aggregate counts if individual retries are missing.
 function removeGrades(state, attempt) {
+  if (attempt.excludedFromProgress) return;
   for (const id of Object.keys(attempt.responses)) {
     const prior = state.learning[id];
     const removed = attempt.results[id];
-    if (!prior?.attemptCount || !removed || attempt.responses[id] == null) continue;
+    if (!prior?.attemptCount || !removed || attempt.responses[id] == null || attempt.responses[id] === '') continue;
     const events = [];
     for (const other of Object.values(state.attempts)) {
-      if (other.id === attempt.id) continue;
+      if (other.id === attempt.id || other.excludedFromProgress) continue;
       if (other.checkedIds?.[id]) {
         const checks = other.checkHistory?.[id];
         if (checks) events.push(...checks);
         else if (other.feedback?.[id]) events.push({ ...other.feedback[id], at: other.updatedAt || other.startedAt });
-      } else if (other.results?.[id] && other.responses[id] != null) {
+      } else if (other.results?.[id] && other.responses[id] != null && other.responses[id] !== '') {
         events.push({ ...other.results[id], at: other.submittedAt });
       }
     }
@@ -210,7 +211,7 @@ function scoreAttempt(attempt, content, state, now) {
     domains[domain].earned += result.earned; domains[domain].possible += result.possible;
     objectives[objective].earned += result.earned; objectives[objective].possible += result.possible;
     timeByType[item.interaction.type] = (timeByType[item.interaction.type] || 0) + (attempt.timeByItem?.[id] || 0);
-    if (attempt.responses[id] !== undefined && attempt.responses[id] !== null && !attempt.checkedIds?.[id]) updateLearning(state, id, result, now);
+    if (attempt.responses[id] != null && attempt.responses[id] !== '' && !attempt.checkedIds?.[id]) updateLearning(state, id, result, now);
   }
   const earned = Object.values(roleTotals).reduce((sum, bucket) => sum + bucket.earned, 0);
   const possible = Object.values(roleTotals).reduce((sum, bucket) => sum + bucket.possible, 0);

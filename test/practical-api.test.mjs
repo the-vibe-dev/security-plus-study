@@ -93,6 +93,13 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal(submitted.body.attempt.status, 'completed');
     assert.equal(Object.keys(submitted.body.attempt.results).length, 75);
     assert.doesNotMatch(JSON.stringify(submitted.body.attempt.results), /explanation|correctAnswer|rationales|correctResponse/);
+    const early = (await request('/api/practical/overview')).body.attempts.find(a => a.id === id);
+    assert.ok(early.score.possible > first.points);
+    assert.equal(early.answeredCount,1);
+    for (const group of ['roles','domains']) {
+      assert.equal(Object.values(early.progressScore[group]).reduce((n,v)=>n+v.possible,0),first.points);
+      assert.equal(Object.values(early.progressScore[group]).reduce((n,v)=>n+v.earned,0),early.score.earned);
+    }
     const caseId = 'LAB-V1-IDENTITY';
     for (const mode of ['learning', 'timed']) {
       const lab = (await request('/api/practical/attempts', 'POST', {mode, ids:[caseId]})).body.attempt;
