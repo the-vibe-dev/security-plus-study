@@ -50,7 +50,7 @@ function contentForAttempt(dataDir, current, attempt) {
   if (typeof version !== 'string' || !version) error(503, 'The original study bank for this attempt is unavailable.');
   const content = version === current.version ? current : getContent(dataDir, version);
   if (attempt.contentSha256 && attempt.contentSha256 !== content.sha256) error(503, 'The study bank changed since this attempt started.');
-  if(attempt.workspaceVersion===4)return activeCatalog(content);
+  if(attempt.workspaceVersion===4)return forMode(activeCatalog(content),attempt.examStyle?'exam':'learning');
   return attempt.workspaceVersion===3?previousCatalog(content):content;
 }
 function readState(dataDir) {
@@ -313,6 +313,8 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       const input = parseBody(await bodyBytes(req, API_LIMIT));
       content=activeCatalog(content);
       const mode = input.mode === 'exam' ? 'exam' : input.mode === 'timed' ? 'timed' : 'learning';
+      const examStyle=mode==='learning'&&input.examStyle===true;
+      if(examStyle)content=forMode(content,'exam');
       let selected, title, examId = null, version = content.version, limitMinutes = null;
       if (mode === 'exam') {
         const exam = examMap(content).get(input.examId);
@@ -333,7 +335,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       }
       const now = new Date();
       const id = randomUUID();
-      const attempt = { id, owner, mode, workspaceVersion: 4, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
+      const attempt = { id, owner, mode, workspaceVersion: 4, examStyle, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
         startedAt: now.toISOString(), deadlineAt: limitMinutes ? new Date(now.getTime() + limitMinutes * 60000).toISOString() : null,
         submittedAt: null, elapsedSeconds: null, questionIds: selected.map((entry) => entry.item.id),
         roles: Object.fromEntries(selected.map((entry) => [entry.item.id, entry.role])), responses: {}, flags: {}, cursor: 0,

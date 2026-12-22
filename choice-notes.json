@@ -1,0 +1,1043 @@
+{
+  "SPX-MATCHING-002": {
+    "Trust anchor": "A trust anchor is the starting point for validating a chain, not a request for issuance."
+  },
+  "SPX-MATCHING-004": {
+    "More frequent certificate renewal": "Renewal replaces certificates but does not protect recorded sessions from later key exposure.",
+    "A longer certificate validity period": "Longer validity changes expiration dates, not how session keys are established."
+  },
+  "SPX-MATCHING-006": {
+    "Wall-clock time": "Clock intervals drive TOTP.",
+    "A server challenge": "A challenge requires a fresh value supplied by the verifier.",
+    "A device certificate": "A certificate binds a public key to an identity."
+  },
+  "SPX-MATCHING-008": {
+    "Policy information point": "Supplies attributes used to make a decision.",
+    "Certificate authority": "Issues certificates rather than enforcing resource policy.",
+    "Policy decision point": "Makes the decision but relies on another component to enforce it."
+  },
+  "SPX-MATCHING-011": {
+    "CISA Known Exploited Vulnerabilities catalog": "KEV tracks known exploitation rather than classes of weaknesses."
+  },
+  "SPX-MATCHING-013": {
+    "Technique": "A technique describes how activity occurs.",
+    "Business impact metric": "A business impact metric estimates consequences.",
+    "Indicator of attack": "An indicator of attack describes behavior. A file hash identifies a specific artifact."
+  },
+  "SPX-MATCHING-015": {
+    "Vulnerability severity vector": "A vector records characteristics of one finding.",
+    "Application threat model": "A threat model describes potential risks and boundaries.",
+    "Penetration test report": "An assessment report records findings, not a complete component inventory."
+  },
+  "SPX-MATCHING-017": {
+    "Host log forwarder": "A forwarder transports observations after they are recorded.",
+    "SIEM correlation rule": "Correlation detects relationships between events without directly filtering live packets."
+  },
+  "SPX-MATCHING-019": {
+    "On-premises hosting": "On-premises hosting retains infrastructure duties.",
+    "Infrastructure as a service": "IaaS still leaves guest OS management with the tenant.",
+    "Software as a service": "SaaS supplies the finished application."
+  },
+  "SPX-MATCHING-021": {
+    "HTTPS": "HTTPS protects web sessions, not arbitrary IP traffic.",
+    "SSH": "SSH protects shell and related sessions."
+  },
+  "SPX-MATCHING-023": {
+    "Increase the maximum transmission unit": "A larger frame payload does not prioritize delay-sensitive traffic."
+  },
+  "SPX-MATCHING-025": {
+    "Network access control": "NAC determines network admission rather than managing a device fleet.",
+    "Security orchestration and response": "Orchestration coordinates actions across tools instead of maintaining device baselines."
+  },
+  "SPX-MATCHING-027": {
+    "SSH": "SSH primarily supplies a command shell.",
+    "SNMP": "SNMP supports monitoring and management data.",
+    "NTP": "NTP synchronizes time."
+  },
+  "SPX-MATCHING-029": {
+    "NTP": "NTP supplies time, not address configuration."
+  },
+  "SPX-MATCHING-031": {
+    "Source code inspection": "Code review evaluates source rather than deployed settings.",
+    "Application performance testing": "Performance testing measures application behavior under load.",
+    "Network throughput monitoring": "Throughput measures transfer capacity."
+  },
+  "SPX-MATCHING-033": {
+    "A single static access list": "A static list cannot evaluate changing environmental context.",
+    "Federated authentication alone": "Federation conveys identity but does not itself decide access from multiple attributes."
+  },
+  "SPX-MATCHING-036": {
+    "Recovery time objective": "RTO limits outage duration.",
+    "Mean time to repair": "MTTR is an observed repair average.",
+    "Mean time between failures": "MTBF measures reliability between failures."
+  },
+  "SPX-MATCHING-038": {
+    "Acceptable use policy": "An AUP defines permitted behavior.",
+    "Service-level agreement": "An SLA sets service commitments.",
+    "Business impact analysis": "A BIA establishes priorities before recovery planning."
+  },
+  "SPX-MATCHING-040": {
+    "Acceptable use policy": "An AUP governs user behavior.",
+    "Non-disclosure agreement": "An NDA restricts disclosure.",
+    "Service-level agreement": "An SLA specifies levels of service."
+  },
+  "SPX-MATCHING-042": {
+    "Consulted": "Consulted participants provide advice.",
+    "Informed": "Informed participants receive updates.",
+    "Outside the RACI assignment": "An unassigned party has no formal ownership."
+  },
+  "SPX-ACRONYM_R-002": {
+    "PDCA": "PDCA is a continuous improvement cycle."
+  },
+  "SPX-ACRONYM_R-003": {
+    "KMS": "A KMS manages keys but does not establish a complete certificate trust hierarchy."
+  },
+  "SPX-ACRONYM_R-005": {
+    "NIC": "A NIC connects the host to a network."
+  },
+  "SPX-ACRONYM_R-006": {
+    "RA": "An RA checks identity before the CA issues the certificate."
+  },
+  "SPX-ACRONYM_R-007": {
+    "PFX with private key": "A PFX may include sensitive private key material that must remain protected."
+  },
+  "SPX-ACRONYM_R-009": {
+    "LDAPS": "LDAPS protects directory queries rather than certificate status requests."
+  },
+  "SPX-ACRONYM_R-010": {
+    "Nonrepudiation": "Nonrepudiation supports proof of origin.",
+    "Key escrow": "Escrow stores recovery material and does not isolate past sessions.",
+    "Certificate pinning": "Pinning constrains trusted identities rather than session secrets."
+  },
+  "SPX-ACRONYM_R-012": {
+    "SHA-256": "SHA-256 computes a digest rather than reversible encryption."
+  },
+  "SPX-ACRONYM_R-015": {
+    "SHA-256 alone": "Anyone can recompute an unkeyed hash.",
+    "AES-CBC alone": "Encryption in this mode alone supplies no authentication tag.",
+    "CRC32": "A checksum detects accidental corruption without authenticating origin."
+  },
+  "SPX-ACRONYM_R-016": {
+    "Push approval": "Push approval requires an approval interaction.",
+    "Smart card certificate": "A certificate binds identity to a key rather than generating rotating codes."
+  },
+  "SPX-ACRONYM_R-017": {
+    "FIDO2": "FIDO2 authenticates through public key credentials.",
+    "SMS delivery": "SMS is a delivery channel rather than a counter algorithm."
+  },
+  "SPX-ACRONYM_R-019": {
+    "SSH": "SSH is used for secure remote sessions rather than normal browser HTTPS."
+  },
+  "SPX-ACRONYM_R-020": {
+    "NAS": "NAS provides network storage and does not imply built-in drive encryption."
+  },
+  "SPX-ACRONYM_R-021": {
+    "Insider threat": "Insider status describes access, not campaign persistence.",
+    "Opportunistic fraud": "Opportunistic fraud conflicts with sustained strategic targeting.",
+    "Hacktivist campaign": "Hacktivism describes motivation. APT describes a sustained, capable threat."
+  },
+  "SPX-ACRONYM_R-022": {
+    "Single-source DoS": "Single-source traffic conflicts with the many independent senders.",
+    "Replay attack": "Replay refers to reuse of captured data. DDoS describes a distributed availability attack."
+  },
+  "SPX-ACRONYM_R-023": {
+    "Session replay": "Replay involves reusing recorded messages, not necessarily exhausting capacity.",
+    "On-path attack": "On-path describes position in the traffic flow. DoS describes loss of service availability."
+  },
+  "SPX-ACRONYM_R-024": {
+    "CPE": "CPE identifies products and platforms."
+  },
+  "SPX-ACRONYM_R-025": {
+    "KEV": "KEV lists known exploitation, not a numerical severity score."
+  },
+  "SPX-ACRONYM_R-027": {
+    "CSRF": "CSRF induces an authenticated action rather than executing stored browser script.",
+    "SQL injection": "SQL injection changes database queries rather than browser rendering."
+  },
+  "SPX-ACRONYM_R-028": {
+    "SQL injection": "SQL injection acts on a database query rather than the browser’s ambient credentials."
+  },
+  "SPX-ACRONYM_R-029": {
+    "NAT": "NAT translates addresses rather than separating broadcast domains."
+  },
+  "SPX-ACRONYM_R-030": {
+    "SD-WAN overlay only": "An SD-WAN overlay concerns WAN connectivity rather than general switch control-plane separation."
+  },
+  "SPX-ACRONYM_R-033": {
+    "FaaS": "FaaS runs functions without handing the customer a guest OS."
+  },
+  "SPX-ACRONYM_R-034": {
+    "Colocation": "Colocation provides space and supporting facilities while customers operate equipment."
+  },
+  "SPX-ACRONYM_R-035": {
+    "Colocation": "Colocation does not supply a ready-to-use application."
+  },
+  "SPX-ACRONYM_R-036": {
+    "CDN": "A CDN distributes content near consumers rather than provisioning an isolated tenant network."
+  },
+  "SPX-ACRONYM_R-038": {
+    "SIEM log collection": "Collecting logs does not by itself coordinate response actions."
+  },
+  "SPX-ACRONYM_R-039": {
+    "NOC": "A NOC focuses on network operations.",
+    "CAB": "A CAB reviews proposed changes.",
+    "PMO": "A PMO oversees project management."
+  },
+  "SPX-ACRONYM_R-040": {
+    "SNMP": "SNMP carries management information.",
+    "Syslog": "Syslog transports event messages."
+  },
+  "SPX-ACRONYM_R-041": {
+    "NTP": "NTP distributes time.",
+    "SSH": "SSH supports remote sessions.",
+    "Syslog": "Syslog sends event messages instead of polling management counters."
+  },
+  "SPX-ACRONYM_R-042": {
+    "RDP": "RDP supplies a graphical desktop.",
+    "SFTP": "SFTP transfers files.",
+    "Telnet": "Telnet lacks native session encryption."
+  },
+  "SPX-ACRONYM_R-043": {
+    "SSH": "SSH supplies a remote shell.",
+    "SMB": "SMB shares files and printers.",
+    "WinRM": "WinRM supports remote management rather than a graphical desktop."
+  },
+  "SPX-ACRONYM_R-044": {
+    "SFTP": "SFTP transfers files without native Windows printer sharing.",
+    "RDP": "RDP provides a desktop session.",
+    "LDAP": "LDAP queries directories."
+  },
+  "SPX-NETWORK_D-014": {
+    "Remote access VPN": "A VPN establishes a tunnel without providing a monitored intermediate host.",
+    "Directory server": "A directory supplies identity information rather than brokering administrative sessions."
+  },
+  "SPX-NETWORK_D-015": {
+    "Web application firewall": "A WAF focuses on application-layer web requests."
+  },
+  "SPX-NETWORK_D-016": {
+    "Layer 2 access switch": "A switching boundary alone does not enforce inter-network policy."
+  },
+  "SPX-NETWORK_D-017": {
+    "Layer 3 router": "Routing alone cannot terminate and mediate application sessions."
+  },
+  "SPX-NETWORK_D-018": {
+    "Subnet-level stateless ACL": "Stateless subnet rules require explicit return traffic handling.",
+    "Application gateway": "A gateway manages application requests rather than an individual instance boundary.",
+    "Centralized traffic monitor": "A monitor observes traffic without applying stateful instance rules."
+  },
+  "SPX-NETWORK_D-019": {
+    "Managed load balancer without inspection": "Traffic distribution alone cannot evaluate malicious web input."
+  },
+  "SPX-NETWORK_D-020": {
+    "Trusted platform module on a client": "A client TPM binds keys to that individual platform.",
+    "Offline certificate store": "A certificate store is not a dedicated signing appliance."
+  },
+  "SPX-NETWORK_D-021": {
+    "Writable off-site share": "A writable backup can be altered by an account with write access."
+  },
+  "SPX-NETWORK_D-022": {
+    "Application load balancer": "Load balancing distributes requests across backends.",
+    "Site-to-site VPN": "A site tunnel connects networks without controlling SaaS actions.",
+    "Network admission controller": "NAC evaluates network admission rather than cloud usage."
+  },
+  "SPX-IDENTITY_-001": {
+    "Grant temporary helpdesk administration": "Even temporary administration grants more than read access."
+  },
+  "SPX-IDENTITY_-002": {
+    "Disable approval logging": "Removing logs weakens accountability.",
+    "Single shared approval identity": "Shared identities obscure who approved the action."
+  },
+  "SPX-IDENTITY_-003": {
+    "Permanent unrestricted trust": "Permanent trust survives the approved engagement.",
+    "Guest access without expiry": "Guest privileges need an end condition."
+  },
+  "SPX-IDENTITY_-004": {
+    "Disable identity provider certificates": "Removing certificates undermines signature verification.",
+    "Trust any assertion containing an email": "An email claim alone cannot establish a trusted issuer.",
+    "Accept expired bearer assertions": "Expired assertions are outside their allowed lifetime."
+  },
+  "SPX-IDENTITY_-005": {
+    "Disable API authorization": "Authentication cannot replace API permissions.",
+    "Permit deletion because an access token exists": "A token permits only actions within its authorized scope."
+  },
+  "SPX-IDENTITY_-006": {
+    "Accept it because TLS is active": "TLS protects transport but does not validate the token claims."
+  },
+  "SPX-IDENTITY_-007": {
+    "Disable logging for that account": "Disabling logging hides service activity.",
+    "Use a personal admin key": "Personal keys couple service continuity to a human account."
+  },
+  "SPX-IDENTITY_-008": {
+    "Permanent global admin assignment": "Standing global privileges exceed temporary need.",
+    "Bypass session recording": "Bypassing recording removes the required audit trail."
+  },
+  "SPX-IDENTITY_-011": {
+    "OAuth 2.0 bearer tokens only": "A bearer access token alone does not standardize identity claims.",
+    "RADIUS accounting records": "Accounting records document usage rather than federated identity.",
+    "Kerberos ticket forwarding": "Ticket forwarding is not a web identity layer on OAuth."
+  },
+  "SPX-IDENTITY_-012": {
+    "SMS one-time code": "SMS codes can be relayed.",
+    "Time-based OTP app": "A valid time-based code can still be submitted to an impostor."
+  },
+  "SPX-IDENTITY_-013": {
+    "Grant emergency access through the same daily administrator identities": "The same identity failure could also disable emergency access."
+  },
+  "SPX-IDENTITY_-014": {
+    "Add wildcard permissions": "Wildcards expand privileges.",
+    "Treat default access as approval": "Default access provides no evidence of owner authorization."
+  },
+  "SPX-IDENTITY_-015": {
+    "Disable the directory account and wait for existing refresh grants to expire": "Existing grants can remain usable during the wait."
+  },
+  "SPX-IDENTITY_-017": {
+    "Reissue the service provider's HTTPS certificate": "The HTTPS endpoint key and assertion signing key serve different roles.",
+    "Update the assertion audience without changing signing trust": "Audience identifies the recipient, not the trusted signing key."
+  },
+  "SPX-IDENTITY_-018": {
+    "Validate the time window but accept tokens for other audiences": "A current token can still belong to a different application."
+  },
+  "SPX-IDENTITY_-019": {
+    "Grant both permissions and rely on audit review for exports": "Reviewing exports afterward cannot enforce separation beforehand."
+  },
+  "SPX-IDENTITY_-020": {
+    "Use the normal federated identity with an extended session lifetime": "A longer session still depends on federation.",
+    "Require emergency users to complete the normal IdP recovery flow": "An outage may also prevent ordinary recovery."
+  },
+  "SPX-IDENTITY_-021": {
+    "Keep the assignment and shorten its session duration": "Excess privileges remain available during each shorter session."
+  },
+  "SPX-IDENTITY_-022": {
+    "Keep reusable credentials and rotate them without protecting transport": "Rotation does not protect credentials transmitted in cleartext."
+  },
+  "SPX-IDENTITY_-024": {
+    "Classify the PIN as a biometric because it unlocks the token": "A PIN is knowledge, even when it unlocks hardware.",
+    "Count possession twice when the token generates two codes": "Two outputs from one possession factor remain one factor."
+  },
+  "SPX-WIRELESS_-001": {
+    "Move guests to a different radio band on the same network": "A frequency change leaves the same network path."
+  },
+  "SPX-WIRELESS_-003": {
+    "WEP shared-key authentication": "WEP is obsolete and unsuitable for modern protection.",
+    "WPA2 TKIP as a preferred modern default": "TKIP is a legacy compatibility mechanism.",
+    "Completely open association": "Open association alone provides no password authentication."
+  },
+  "SPX-WIRELESS_-004": {
+    "Move clients to another channel without requiring PMF": "Channel changes do not protect management frames."
+  },
+  "SPX-WIRELESS_-006": {
+    "Verify DHCP lease time and assume renewals explain the disconnects": "Lease timing alone cannot explain management frame activity.",
+    "Change the authentication backend while leaving frame protection unchanged": "Changing the identity service leaves the suspected management frame issue unaddressed."
+  },
+  "SPX-WIRELESS_-007": {
+    "Move IoT onto the HR subnet": "HR devices would share exposure with constrained hardware.",
+    "Allow any internal destination for simplicity": "Unrestricted internal reachability defeats containment."
+  },
+  "SPX-WIRELESS_-008": {
+    "Keep it on the employee segment and rotate the WEP key more often": "Frequent changes cannot repair the obsolete wireless protocol."
+  },
+  "SPX-WIRELESS_-009": {
+    "Replace the server certificate without checking the device certificate": "Client authentication depends on the device credential too.",
+    "Change from EAP-TLS to shared SAE while retaining the same authorization model": "Personal mode removes the enterprise authentication path."
+  },
+  "SPX-WIRELESS_-010": {
+    "Reduce the RADIUS retry interval before examining RF data": "Retries do not diagnose radio interference."
+  },
+  "SPX-WIRELESS_-011": {
+    "Share the corporate RADIUS administrative account": "Administrative credentials would give guests excessive privilege."
+  },
+  "SPX-WIRELESS_-012": {
+    "Treat any association as proof that protected frames were required": "Association does not establish which protection was negotiated.",
+    "Disable enterprise identity validation to improve compatibility": "Removing identity verification introduces an unrelated trust failure."
+  },
+  "SPX-WIRELESS_-013": {
+    "Rotate the client certificate while leaving server trust unchanged": "Changing the client credential leaves server verification broken.",
+    "Select the server certificate by subject name without validating its chain": "An untrusted issuer can assert the same subject name."
+  },
+  "SPX-WIRELESS_-014": {
+    "Disable DHCP permanently": "Removing address assignment disrupts service without securing admission."
+  },
+  "SPX-WIRELESS_-015": {
+    "Treat the transmitter as a roaming client based solely on signal strength": "Signal strength does not establish device role.",
+    "Change the corporate channel plan without identifying the AP": "Channel changes leave the unidentified transmitter unresolved."
+  },
+  "SPX-WIRELESS_-018": {
+    "Bridge sensors into payroll network": "Bridging extends exposure into payroll.",
+    "Disable firmware reviews": "Skipping review leaves device defects unmanaged.",
+    "Keep default credentials because devices are internal": "Internal location does not protect a known default secret."
+  },
+  "SPX-WIRELESS_-019": {
+    "Share another employee certificate": "Shared certificates defeat device attribution.",
+    "Treat MAC address as an identity credential": "A MAC address alone cannot authenticate a device.",
+    "Remove endpoint posture enforcement": "Relaxing posture checks bypasses required policy."
+  },
+  "SPX-WIRELESS_-020": {
+    "Portal consent derives per-client WPA3 session keys": "A portal collects consent at the application layer.",
+    "A captive portal provides the same link protection as Enhanced Open": "Web consent does not encrypt the radio link."
+  },
+  "SPX-PKI_CRYPT-001": {
+    "Send an additional copy of the issuing CA certificate": "Resending the issuer does not change the leaf identity.",
+    "Deploy a new trust anchor to the clients": "Trusting a new authority cannot correct the presented name."
+  },
+  "SPX-PKI_CRYPT-005": {
+    "Accept after reloading the same CA certificate": "Reimporting the issuer does not change certificate status."
+  },
+  "SPX-PKI_CRYPT-006": {
+    "Connect using the expired cached good response": "An expired response is stale evidence."
+  },
+  "SPX-PKI_CRYPT-007": {
+    "The server sends its leaf certificate in Certificate": "Sending a public certificate does not demonstrate private key possession.",
+    "The server sends a key share in ServerHello": "A key share negotiates key material without independently authenticating the certificate holder."
+  },
+  "SPX-PKI_CRYPT-008": {
+    "Replace the repository history and retain the existing signing key": "Rewriting history leaves the compromised key usable.",
+    "Reissue the same signing key under a certificate with a shorter lifetime": "A shorter lifetime still permits signatures with the exposed key.",
+    "Require additional review for new releases while leaving the existing key trusted": "New approvals do not revoke the previously trusted key."
+  },
+  "SPX-PKI_CRYPT-009": {
+    "Copy the wrapping key to a dedicated repository accessible by the same workers": "The same principals can still obtain both layers of key material."
+  },
+  "SPX-PKI_CRYPT-010": {
+    "Check that the user account and certificate have identical expiration dates": "Matching expiration dates do not demonstrate possession or authorize access."
+  },
+  "SPX-PKI_CRYPT-011": {
+    "Limit artifact signing to a scheduled release window": "A schedule alone cannot restrict which artifact gets signed."
+  },
+  "SPX-PKI_CRYPT-012": {
+    "Verify that the presented certificate chains to the common CA": "A common issuer can authenticate several distinct identities."
+  },
+  "SPX-PKI_CRYPT-013": {
+    "A copy of each retired private signing key on the audit workstation": "Verification needs the public key. Duplicating private keys adds exposure.",
+    "A new certificate serial number for each archived release": "A new serial number does not establish historical validity."
+  },
+  "SPX-PKI_CRYPT-014": {
+    "Add the existing issuing CA to the gateway trust store again": "Trusting the issuer again does not change permitted usage.",
+    "Renew the same device certificate with the existing usage extension": "Renewing the same extension retains the restriction."
+  },
+  "SPX-PKI_CRYPT-015": {
+    "Reuse a wildcard certificate and its production private key on both endpoints": "Sharing one private key joins the failure domains.",
+    "Export the production key into a staging secret with a shorter rotation period": "A shorter rotation period still exposes production credentials in staging."
+  },
+  "SPX-PKI_CRYPT-018": {
+    "Renew the listener's certificate with the same configuration": "Renewal leaves the listener policy unchanged.",
+    "Disable certificate caching on the approved client": "Client caching does not govern server enforcement.",
+    "Place the approved suites first while retaining deprecated fallbacks": "Preference order still permits fallback to a prohibited suite."
+  },
+  "SPX-PKI_CRYPT-019": {
+    "Whether build logs need their TLS certificates renewed": "Logging transport certificates do not establish signing integrity.",
+    "Whether the previous certificate still has time remaining": "Remaining lifetime does not restore trust in a compromised key."
+  },
+  "SPX-VULN_TRIA-001": {
+    "Defer the SSO finding until an exploitation attempt is confirmed": "Waiting for exploitation leaves a known reachable risk untreated."
+  },
+  "SPX-VULN_TRIA-003": {
+    "Prioritize internal hosts with higher scores before the reachable edge asset": "Exposure and active exploitation can outweigh a larger score.",
+    "Wait for the next scheduled scan to reconfirm exposure": "The confirmed active risk requires timely action."
+  },
+  "SPX-VULN_TRIA-004": {
+    "Close the finding because no breach has been observed": "Absence of a known breach does not establish safe application behavior.",
+    "Treat a clean endpoint scan as sufficient to disprove the application issue": "Endpoint health does not evaluate query construction."
+  },
+  "SPX-VULN_TRIA-005": {
+    "Disregard affected production instances": "Production is the environment that needs verification.",
+    "Close ticket based on developer message alone": "A message alone does not confirm the deployed state."
+  },
+  "SPX-VULN_TRIA-006": {
+    "Remove the component from inventory while leaving it in the image": "Inventory changes do not remove deployed code.",
+    "Classify the image as unaffected solely because the application starts normally": "A successful start says nothing about affected functionality.",
+    "Use the package presence to assert proven exploitation": "Presence establishes inventory only. Evidence of use and impact requires separate review."
+  },
+  "SPX-VULN_TRIA-007": {
+    "Prioritize the offline demonstration VM solely by its larger score": "The offline asset has lower exposure and business impact."
+  },
+  "SPX-VULN_TRIA-008": {
+    "Remove the system from scanning until the vendor resolves the conflict": "Removing visibility leaves the underlying exposure unresolved."
+  },
+  "SPX-VULN_TRIA-009": {
+    "Raise scan intensity without restoring authentication": "More attempts do not grant access to authenticated checks."
+  },
+  "SPX-VULN_TRIA-010": {
+    "Increase scanning frequency for the accounts already discovered": "Existing accounts exclude the missing environment.",
+    "Extrapolate production coverage from a similar development account": "Development and production may have different assets and controls."
+  },
+  "SPX-VULN_TRIA-012": {
+    "Keep the unauthenticated classification because a proof exists": "The demonstrated prerequisite still applies.",
+    "Classify it as network-accessible solely because the host has a network interface": "A network interface alone says nothing about the required privileges.",
+    "Use administrative access as evidence that no vulnerability can exist": "An administrator may still cross a separate trust boundary."
+  },
+  "SPX-VULN_TRIA-013": {
+    "Classify any reachable port as a confirmed application vulnerability": "A listening service establishes exposure only.",
+    "Mark the service safe based on its approved status alone": "Approval does not validate configuration or version."
+  },
+  "SPX-VULN_TRIA-014": {
+    "Suppress the retest finding": "Suppression conceals contrary evidence.",
+    "Treat installer success as proof of remediation": "Installer completion does not establish the running version.",
+    "Disable independent validation": "Removing validation weakens assurance."
+  },
+  "SPX-VULN_TRIA-015": {
+    "Use a matching service port as proof of the affected product": "Several products may use the same port."
+  },
+  "SPX-VULN_TRIA-016": {
+    "Submit as confirmed arbitrary code execution": "Delay alone establishes neither execution nor impact.",
+    "Declare data exfiltration with no callback": "Data loss requires evidence that information left the environment."
+  },
+  "SPX-VULN_TRIA-017": {
+    "Mark the component as removed while it remains deployed": "Present components must remain in inventory even when currently unreachable.",
+    "Dismiss the finding solely because the package is a transitive dependency": "Indirect dependencies may still be loaded by the application. Document the actual exposure."
+  },
+  "SPX-VULN_TRIA-018": {
+    "Deploy a workaround from an unrelated product advisory": "Workarounds must apply to the affected product and version."
+  },
+  "SPX-VULN_TRIA-019": {
+    "Dismiss the staging exposure because production routes differ": "Staging may itself contain sensitive resources.",
+    "Assume staging reachability applies unchanged to production": "The environments can have different network paths."
+  },
+  "SPX-VULN_TRIA-020": {
+    "Retag the existing image without rebuilding it": "Changing a tag leaves image contents untouched.",
+    "Update the host package and assume containers inherit the change": "The running container uses packages from its own image. Updating the host leaves the image unchanged.",
+    "Restart containers from the same image to apply the host package": "Restarting the same image retains the same packaged dependencies."
+  },
+  "SPX-VULN_TRIA-021": {
+    "Treat IPv4 scan results as evidence of identical IPv6 exposure": "IPv6 filtering can differ from IPv4.",
+    "Add IPv6 address discovery but exclude reachable services from testing": "Discovery alone does not validate service coverage."
+  },
+  "SPX-VULN_TRIA-022": {
+    "Dismiss any issue involving an administrator without reviewing the affected boundary": "Administrative privileges can still have meaningful trust boundaries.",
+    "Treat administrative prerequisites as proof of unauthenticated access": "Requiring administrative access contradicts an unauthenticated classification."
+  },
+  "SPX-CLOUD_SEC-001": {
+    "Restrict uploads to the billing team": "Upload restrictions do not prevent public reads.",
+    "Expire shared links after one hour": "Shorter link validity does not remove the public policy."
+  },
+  "SPX-CLOUD_SEC-002": {
+    "Rotate the workload credential and retain wildcard access": "The replacement identity retains excessive rights.",
+    "Restrict its network path but retain wildcard identity permissions": "Network restrictions leave the identity overprivileged."
+  },
+  "SPX-CLOUD_SEC-003": {
+    "Increase storage retention and keep the exposed credentials active": "Existing exposed credentials remain valid.",
+    "Move state to another repository with the same access permissions": "The same audience still has access to sensitive state."
+  },
+  "SPX-CLOUD_SEC-004": {
+    "Rely on changing the VM display name": "A display name is not a security boundary."
+  },
+  "SPX-CLOUD_SEC-005": {
+    "Disable function logs": "Removing logs reduces visibility without restricting invocation."
+  },
+  "SPX-CLOUD_SEC-006": {
+    "Increase application log verbosity in place of control-plane audit export": "Application logs cannot replace control-plane records.",
+    "Add a SIEM retention policy for the source before restoring ingestion": "Retention cannot recover events never received.",
+    "Enable SIEM alerts without enabling event forwarding": "An alert cannot evaluate missing data."
+  },
+  "SPX-CLOUD_SEC-007": {
+    "Increase cache lifetime for authenticated responses with the same key": "Longer reuse increases the opportunity for cross-user disclosure."
+  },
+  "SPX-CLOUD_SEC-009": {
+    "Add an external request log without changing authorization": "Recording a request does not authorize it."
+  },
+  "SPX-CLOUD_SEC-011": {
+    "Restrict future logs without addressing previously exposed token copies": "Previously exposed copies may still grant access."
+  },
+  "SPX-CLOUD_SEC-013": {
+    "Grant tenant-wide mailbox write access with a shorter token lifetime": "A shorter duration does not justify tenant-wide writes.",
+    "Grant tenant-wide read and write access and log API calls": "Logging broad access does not narrow its scope."
+  },
+  "SPX-CLOUD_SEC-014": {
+    "Add unrestricted wildcard egress": "Wildcard egress opens unnecessary destinations."
+  },
+  "SPX-CLOUD_SEC-015": {
+    "Store a permanent shared credential in a protected build variable": "A protected variable still holds a long-lived shared secret.",
+    "Issue static credentials and rotate them quarterly": "Periodic rotation retains standing key exposure."
+  },
+  "SPX-CLOUD_SEC-016": {
+    "Change the endpoint URL but leave the invocation policy unrestricted": "A changed address does not enforce an invocation policy."
+  },
+  "SPX-CLOUD_SEC-017": {
+    "Remove snapshot tags while retaining cross-account access": "Resource tags do not remove the existing grant."
+  },
+  "SPX-CLOUD_SEC-018": {
+    "Allow deletion if the allow statement is evaluated last": "Explicit denial has priority regardless of order.",
+    "Allow deletion because the deny targets a more specific action": "The specific deny directly covers deletion.",
+    "Allow deletion because the broader allow includes the action": "The broad grant cannot override an applicable explicit denial."
+  },
+  "SPX-CLOUD_SEC-019": {
+    "Grant database users unrestricted key administration to avoid restore issues": "Key administration is a separate privilege from use of restored data."
+  },
+  "SPX-CLOUD_SEC-020": {
+    "Rewrite repository history while retaining the active write keys": "Removing history cannot invalidate existing copies.",
+    "Move the exposed keys to a secret store without rotating them": "A vault does not invalidate a previously exposed credential.",
+    "Rotate source repository credentials but leave the cloud keys active": "The cloud credential is distinct from repository access."
+  },
+  "SPX-CLOUD_SEC-021": {
+    "Increase log verbosity without extending the retention window": "More messages do not extend preservation.",
+    "Retain application performance metrics in place of audit events": "Performance metrics cannot reconstruct administrative actions.",
+    "Export recent logs once and leave automatic expiry unchanged": "One export leaves future events subject to premature expiry."
+  },
+  "SPX-CLOUD_SEC-022": {
+    "Ignore reachability because host is virtual": "Virtualization does not remove a reachable network path."
+  },
+  "SPX-INCIDENT_-013": {
+    "Pull power automatically without assessing volatility": "Loss of power destroys volatile state."
+  },
+  "SPX-INCIDENT_-014": {
+    "Discard the previous custody record and restart the chain from the altered copy": "Preserve the custody record and document the gap honestly."
+  },
+  "SPX-INCIDENT_-015": {
+    "Treat a matching filename and size as sufficient integrity evidence": "Matching names and sizes do not establish byte equality."
+  },
+  "SPX-INCIDENT_-016": {
+    "Allow tools to alter timestamps": "Timestamp changes can corrupt the original timeline."
+  },
+  "SPX-INCIDENT_-017": {
+    "Claim credentials were exfiltrated": "File detection alone does not establish theft.",
+    "Say the alert establishes data destruction": "The alert does not establish destructive activity.",
+    "Claim full attacker persistence": "Detection alone establishes neither execution nor persistence across restarts."
+  },
+  "SPX-INCIDENT_-018": {
+    "Use the upload order as the definitive order of the original events": "Ingestion delays can reorder events."
+  },
+  "SPX-INCIDENT_-019": {
+    "Remove the audit trail": "Removing audit records undermines preservation."
+  },
+  "SPX-INCIDENT_-020": {
+    "Send plain attachment to unknown address": "Both the recipient and the transfer path require protection."
+  },
+  "SPX-INCIDENT_-021": {
+    "Proceed with volatile capture before coordinating with the device operator": "Safety and operational coordination precede collection.",
+    "Power off the device solely to preserve memory contents": "Removing power loses volatile memory.",
+    "Rely on a disk snapshot as a complete copy of volatile state": "Disk state alone omits active memory."
+  },
+  "SPX-INCIDENT_-022": {
+    "Declare compromise based solely on proximity to a maintenance event": "Timing alone cannot establish causality.",
+    "Dismiss the alert based solely on a valid update signature": "A signature cannot explain every observed process action."
+  },
+  "SPX-PACKET_AN-001": {
+    "Proof of exfiltration": "The capture does not show protected data leaving the network."
+  },
+  "SPX-PACKET_AN-002": {
+    "A FIN teardown request": "A graceful teardown requires a FIN."
+  },
+  "SPX-PACKET_AN-003": {
+    "Successful Kerberos ticket grant": "A ticket grant requires Kerberos evidence."
+  },
+  "SPX-PACKET_AN-004": {
+    "IPv6 address lookup": "IPv6 uses AAAA.",
+    "Mail exchanger lookup": "Mail routing uses MX.",
+    "Canonical alias lookup": "Aliases use CNAME."
+  },
+  "SPX-PACKET_AN-005": {
+    "The web application authenticated successfully": "A transport exchange cannot prove user authentication."
+  },
+  "SPX-PACKET_AN-006": {
+    "The endpoint was compromised": "A name lookup alone cannot establish compromise.",
+    "The answer was cryptographically valid": "The excerpt supplies no validation result.",
+    "The response used HTTPS": "The exchange does not show a protected web session."
+  },
+  "SPX-PACKET_AN-007": {
+    "Repeated termination of established SSH sessions": "Teardown would show termination flags.",
+    "Successful SSH sessions from the source": "Initiation does not establish successful authentication."
+  },
+  "SPX-PACKET_AN-008": {
+    "DHCP address allocation": "Address assignment requires DHCP messages.",
+    "NTP clock sync": "NTP synchronizes time. The alert identifies a TLS negotiation failure."
+  },
+  "SPX-PACKET_AN-009": {
+    "The user was authenticated but forbidden": "A forbidden response would be 403.",
+    "The request exceeded a rate limit": "Rate limiting is commonly 429.",
+    "The web server returned an internal error": "An internal server error is 500."
+  },
+  "SPX-PACKET_AN-010": {
+    "The HTTP server requested authentication": "A request for authentication would normally use 401.",
+    "The server rejected an unsupported HTTP method": "Method not allowed is 405.",
+    "The origin reported that the resource was missing": "A missing resource is normally 404."
+  },
+  "SPX-PACKET_AN-011": {
+    "A server cache hit": "Cache status needs application evidence.",
+    "IPsec key renegotiation": "IPsec uses separate key management.",
+    "Successful OAuth token issuance": "Token issuance requires an authorization response."
+  },
+  "SPX-PACKET_AN-012": {
+    "Compromise is definitively proven": "The pattern warrants investigation but cannot establish cause alone."
+  },
+  "SPX-PACKET_AN-013": {
+    "SMB file sharing": "Direct SMB uses TCP 445.",
+    "LDAP directory service": "LDAP normally uses 389.",
+    "SMTP submission": "Mail submission normally uses 587."
+  },
+  "SPX-PACKET_AN-014": {
+    "Assume payload exfiltration is confirmed": "Traffic metadata cannot identify the contents with certainty."
+  },
+  "SPX-PACKET_AN-015": {
+    "Permit the flow as return traffic for a prior SMB session": "The observed direction and session state do not establish return traffic."
+  },
+  "SPX-PACKET_AN-016": {
+    "IPv4 A record": "An A record represents an IPv4 address.",
+    "Mail exchanger record": "Mail routing uses MX."
+  },
+  "SPX-PACKET_AN-018": {
+    "A request for the host's canonical name": "Canonical aliases use CNAME.",
+    "A request for the host's certificate TLSA association": "Certificate association data uses TLSA."
+  },
+  "SPX-PACKET_AN-030": {
+    "A graceful close began without carrying data": "The segment carries data rather than a FIN-only close.",
+    "The sender reset the flow without a payload": "A reset would carry RST."
+  },
+  "SPX-PACKET_AN-031": {
+    "The response delegates the domain to an authoritative server": "Delegation uses NS records.",
+    "The response assigns an IPv4 address to the queried name": "IPv4 addresses use A records.",
+    "The response identifies a mail exchanger for the queried domain": "Mail exchangers use MX."
+  },
+  "SPX-PACKET_AN-032": {
+    "Successful TLS authentication is confirmed": "The capture lacks a successful negotiation.",
+    "A signed code artifact was delivered": "No file or signature evidence is present."
+  },
+  "SPX-PACKET_AN-033": {
+    "Treat retransmissions as successful delivery to the server": "A repeated segment indicates that expected confirmation is missing.",
+    "Treat the server as the sender of the repeated data segments": "The source address identifies the transmitting endpoint."
+  },
+  "SPX-PACKET_AN-034": {
+    "A DHCPv4 relay forwarded a message to another relay": "Relay-to-relay forwarding uses server endpoints.",
+    "A DHCPv4 server delivered a message to its client": "Server replies reverse the client and server ports."
+  },
+  "SPX-PACKET_AN-035": {
+    "Recover the plaintext from the destination port and server name": "Routing metadata is not a decryption key.",
+    "Infer the exact application request from record lengths": "Multiple requests can share the same record length."
+  },
+  "SPX-PACKET_AN-036": {
+    "The client seeks an IPv6 address": "IPv6 address queries use AAAA.",
+    "The client authorizes an SMB share": "A DNS question cannot authorize file access."
+  },
+  "SPX-PACKET_AN-037": {
+    "Destination host unreachable": "The error identifies the port rather than the entire host.",
+    "Time to live expired in transit": "An expired hop limit generates a different ICMP type.",
+    "Packet too large for the next link": "An IPv4 fragmentation-needed message has code 4. Code 3 indicates an unreachable port."
+  },
+  "SPX-PACKET_AN-038": {
+    "Classify the traffic as a single-source retry": "The source addresses differ.",
+    "Infer a successful transfer of application data": "Connection attempts do not establish application delivery.",
+    "Conclude that distributed application sessions were established": "The excerpt does not demonstrate completed sessions."
+  },
+  "SPX-PACKET_AN-039": {
+    "Server private key was leaked": "A server name is public identification data, not a private key.",
+    "Certificate validation has already passed": "The initial client request precedes certificate validation."
+  },
+  "SPX-PACKET_AN-040": {
+    "Periodic traffic to the standard SNMP query port": "SNMP queries normally use UDP 161.",
+    "Periodic traffic to the standard syslog collector port": "Traditional datagram syslog uses UDP 514."
+  },
+  "SPX-SIEM_LOGS-001": {
+    "Failures span several accounts from the same source": "The account identifier stays the same in the relevant records."
+  },
+  "SPX-SIEM_LOGS-003": {
+    "Increase the endpoint log size before collecting any remote records": "Changing local capacity does not recover existing remote evidence."
+  },
+  "SPX-SIEM_LOGS-004": {
+    "The service manager starting the print spooler": "The parent process in the record is different.",
+    "A scripting shell launching an Office document process": "This reverses the parent and child relationship."
+  },
+  "SPX-SIEM_LOGS-006": {
+    "Check whether a different administrator logged out after the restart": "A different account ending a session does not link the two events.",
+    "Compare the SSH source with the web server's TLS certificate subject": "A web certificate does not identify an SSH client."
+  },
+  "SPX-SIEM_LOGS-007": {
+    "Treat the second event as an unsuccessful retry until a third event appears": "The event result already records success or failure.",
+    "Close as routine because the same IP appears on both records": "A repeated address supports correlation, not legitimacy."
+  },
+  "SPX-SIEM_LOGS-008": {
+    "The database rejected an attempted query from this request": "A blocked web request need not reach a database.",
+    "The WAF forwarded the request and returned the application's error": "The gateway disposition must indicate forwarding before attributing an error to the backend.",
+    "The input reached the database and returned no rows": "The record provides no query result."
+  },
+  "SPX-SIEM_LOGS-011": {
+    "Treat the two successful results as proof the user traveled": "VPN endpoints and proxies can distort physical location."
+  },
+  "SPX-SIEM_LOGS-012": {
+    "Treat high query volume alone as confirmation of data loss": "Volume alone cannot prove the content or purpose of DNS queries."
+  },
+  "SPX-SIEM_LOGS-013": {
+    "Classify the transfer as routine based on its HTTP method": "A method identifies the operation, not the business authorization."
+  },
+  "SPX-SIEM_LOGS-014": {
+    "Look for a failed authentication before making an account inventory": "Successful unauthorized activity can occur without prior failures."
+  },
+  "SPX-SIEM_LOGS-017": {
+    "The job failed before creating a recovery point": "The record distinguishes backup completion from restoration.",
+    "The restore failed because the offsite link was unavailable": "The supplied failure does not establish a link outage."
+  },
+  "SPX-SIEM_LOGS-018": {
+    "Treat the firewall03 time window as evidence that no traffic was blocked": "Missing telemetry cannot establish that no blocks occurred."
+  },
+  "SPX-EMAIL_SEC-002": {
+    "The visible From header alone provides authentication": "A displayed sender is a claim rather than an authentication result.",
+    "The domain is proven uncompromised": "Even genuine domains may have compromised accounts."
+  },
+  "SPX-EMAIL_SEC-005": {
+    "Treat the header as an authenticated pass because no explicit fail appears": "Missing results are not successful verification.",
+    "Treat the sender as validated because the visible From field is present": "The sender can supply the visible header."
+  },
+  "SPX-EMAIL_SEC-008": {
+    "Request rejection for failures and collect reports": "Rejection enforces a decision instead of simply collecting observations."
+  },
+  "SPX-EMAIL_SEC-010": {
+    "The visible From address was necessarily forged": "A failed mechanism alone cannot prove intentional forgery."
+  },
+  "SPX-EMAIL_SEC-011": {
+    "Use the Reply-To address itself to validate the requested action": "The sender controls that reply destination."
+  },
+  "SPX-EMAIL_SEC-012": {
+    "Disable user reporting": "Reporting helps defenders investigate similar messages.",
+    "Transfer the funds immediately": "Urgency does not authorize payment."
+  },
+  "SPX-EMAIL_SEC-013": {
+    "Forward credentials to sender": "A sender request does not authorize sharing secrets.",
+    "Make the message a trusted admin notice": "The display text cannot establish administrator identity.",
+    "Rely on a TLS padlock to approve request": "Transport protection cannot establish business legitimacy."
+  },
+  "SPX-EMAIL_SEC-014": {
+    "Treat the first untrusted Received entry as a verified source": "An untrusted source can supply misleading headers.",
+    "Ignore clock drift if the headers were delivered in one message": "Relay clocks may disagree even within one chain."
+  },
+  "SPX-EMAIL_SEC-015": {
+    "Treat the vendor’s IP as proof of identity": "An address may serve several senders.",
+    "Disable organizational authentication policy indefinitely": "Disabling checks for all senders unnecessarily removes protection.",
+    "Publish SMTP credentials in TXT records": "Public DNS must never carry private credentials."
+  },
+  "SPX-EMAIL_SEC-016": {
+    "Disable SMTP authentication": "Client submission authentication is separate from domain authentication."
+  },
+  "SPX-EMAIL_SEC-018": {
+    "Neutral, no assertion about authorization": "Neutral avoids a positive or negative policy assertion.",
+    "Temperror, a temporary evaluation problem": "Temporary errors describe evaluation failures rather than an explicit policy result.",
+    "Fail, a definitive negative assertion": "Hard fail is a stronger negative result than soft fail."
+  },
+  "SPX-EMAIL_SEC-019": {
+    "Visible display name establishes alignment": "Alignment compares domains rather than the human-readable name."
+  },
+  "SPX-EMAIL_SEC-020": {
+    "Reply to the same message thread to confirm the request": "The same thread may remain under an impostor’s control.",
+    "Confirm the request using the phone number supplied in the message": "The sender could supply a fraudulent number."
+  },
+  "SPX-EMAIL_SEC-021": {
+    "Add vendor to permanent global allowlist regardless of auth": "A permanent bypass would apply even to future failures."
+  },
+  "SPX-EMAIL_SEC-023": {
+    "Select the relay with the highest displayed timestamp as the origin": "Timestamps do not establish header trust.",
+    "Use the earliest sender-supplied header as the verified client address": "Untrusted sender fields cannot independently verify the originating host."
+  },
+  "SPX-EMAIL_SEC-024": {
+    "The domain requests rejection at SMTP time": "Rejection corresponds to p=reject.",
+    "The domain requests monitoring without enforcement": "Monitoring alone corresponds to p=none.",
+    "The domain requests delivery as an authenticated message": "A policy action cannot convert a failed message into a pass."
+  },
+  "SPX-EMAIL_SEC-025": {
+    "Approve the export because the sender's domain authenticated": "Authentication alone does not grant data access.",
+    "Authorize the export after checking mail routing but without checking business permission": "Message routing cannot establish permission to export."
+  },
+  "SPX-CONTROLS_-003": {
+    "Implementation guideline": "Guidelines provide optional recommendations.",
+    "Technical standard": "Standards define specific mandatory criteria.",
+    "Operational procedure": "Procedures describe execution steps."
+  },
+  "SPX-CONTROLS_-005": {
+    "Permanent risk acceptance": "Permanent acceptance lacks a review deadline.",
+    "Temporary delegation of authority": "Delegation changes who may decide.",
+    "Policy amendment": "An amendment changes the policy itself."
+  },
+  "SPX-CONTROLS_-006": {
+    "Restricted classification": "Restricted handling imposes the highest access limits.",
+    "Confidential classification": "Confidential material requires controlled disclosure.",
+    "Internal classification": "Internal classification excludes unrestricted external distribution."
+  },
+  "SPX-CONTROLS_-007": {
+    "Internal operational data handling": "Routine internal handling cannot address sensitive identifiers.",
+    "De-identified reporting data handling": "De-identification requires evidence that identifying information has been removed."
+  },
+  "SPX-CONTROLS_-008": {
+    "Data processor may redefine collection purpose": "The processor follows documented instructions.",
+    "IT storage admin determines business purpose": "Operating storage does not confer authority to choose purposes."
+  },
+  "SPX-CONTROLS_-010": {
+    "Vendor performance monitoring": "Performance monitoring evaluates an existing relationship.",
+    "Internal risk acceptance": "Acceptance records a decision about residual exposure.",
+    "Contract termination review": "Exit review addresses obligations at termination."
+  },
+  "SPX-CONTROLS_-011": {
+    "Risk register and ownership": "A register tracks individual risks and owners.",
+    "Risk tolerance and thresholds": "Tolerance sets acceptable deviation for particular measures.",
+    "Risk reporting and escalation": "Reporting communicates risk rather than setting overall willingness."
+  },
+  "SPX-CONTROLS_-012": {
+    "Close the finding based on the owner's attestation and plan a later test": "Planned validation cannot show present effectiveness.",
+    "Lower the risk rating based on the owner's report without validating evidence": "An unverified assertion is insufficient evidence of reduced exposure.",
+    "Record the retest as an exception and close without authorized acceptance": "Exceptions need an accountable authorization."
+  },
+  "SPX-CONTROLS_-013": {
+    "Service level agreement": "An SLA defines measurable service levels.",
+    "Memorandum of understanding": "An MOU documents shared understanding.",
+    "Master service agreement": "An MSA defines general terms across engagements."
+  },
+  "SPX-CONTROLS_-014": {
+    "Service level agreement": "An SLA defines service performance.",
+    "Non-disclosure agreement": "An NDA governs confidential disclosure.",
+    "Statement of work": "An SOW identifies specific deliverables."
+  },
+  "SPX-CONTROLS_-015": {
+    "Compare the provider’s annual audit dates": "Audit dates do not measure delivered service.",
+    "Review the vendor’s published maintenance schedule": "A schedule describes planned work, not actual performance.",
+    "Track the number of tickets closed each month": "Ticket volume measures workload. Contractual availability and credits require service-level evidence."
+  },
+  "SPX-CONTROLS_-016": {
+    "Prior-year findings and management responses": "Earlier findings may not reflect the current period.",
+    "Management attestation of control design": "A design claim does not show operation.",
+    "Operator-selected examples of compliant activity": "Operator-selected evidence risks selection bias."
+  },
+  "SPX-CONTROLS_-017": {
+    "Measure success solely by the number of simulation messages sent": "Counts sent measure activity rather than behavior.",
+    "Treat the click rate as proof of an actual credential compromise": "A simulated click does not prove real credentials were lost.",
+    "Replace behavior-based coaching with a generic annual acknowledgment": "An acknowledgment records receipt. The observed reporting gap calls for targeted coaching and measurement."
+  },
+  "SPX-CONTROLS_-018": {
+    "Risk acceptance": "Acceptance retains the exposure.",
+    "Risk transfer": "Transfer shifts specified financial consequences.",
+    "Risk mitigation": "Mitigation reduces likelihood or impact while the activity continues."
+  },
+  "SY701-SCENARIO-0": {
+    "Disaster recovery exercise": "An exercise tests recovery arrangements already designed.",
+    "Business continuity plan": "A continuity plan uses the impact findings to maintain operations.",
+    "Quantitative threat assessment": "Analyzing threat frequency alone cannot establish process dependencies."
+  },
+  "SY701-SCENARIO-2": {
+    "Request a permanent exception": "An exception does not restore service.",
+    "Expand the change to include the database": "The database is outside the approved scope.",
+    "Update the production baseline": "Updating the baseline would normalize the failed change."
+  },
+  "SY701-SCENARIO-4": {
+    "OAuth 2.0": "OAuth delegates resource access.",
+    "LDAP": "LDAP accesses directory information.",
+    "RADIUS": "RADIUS supports centralized network access authentication."
+  },
+  "SY701-SCENARIO-5": {
+    "Bind values in database queries": "Binding protects database queries, not HTML rendering.",
+    "Require a CSRF token when saving comments": "A request token does not encode stored content.",
+    "Set the session cookie to HttpOnly": "HttpOnly limits cookie access but does not prevent script execution."
+  },
+  "SY701-SCENARIO-7": {
+    "Set a shorter session timeout": "A timeout limits session duration after authentication.",
+    "Sign the session cookie": "Signing protects integrity rather than encrypting the initial submission."
+  },
+  "SY701-SCENARIO-8": {
+    "Power down the workstation": "Power loss destroys volatile memory."
+  },
+  "SPX-CLI_TOOLS-003": {
+    "The server is offline": "The successful browser request demonstrates service availability.",
+    "TLS requires ICMP to work": "TLS does not require echo replies.",
+    "The web service must be using plaintext": "An ICMP policy cannot establish plaintext transfer."
+  },
+  "SPX-CLI_TOOLS-008": {
+    "TLS certificate expiration": "Certificate expiration does not explain local address assignment.",
+    "Mail relay configuration": "Mail routing is independent of obtaining a lease."
+  },
+  "SPX-CLI_TOOLS-009": {
+    "MX preference": "MX preference orders receiving servers.",
+    "A PTR record for the recipient": "Reverse lookup maps addresses to names.",
+    "A CAA policy": "CAA restricts certificate issuers."
+  },
+  "SPX-CLI_TOOLS-011": {
+    "AAAA": "AAAA stores IPv6 addresses.",
+    "PTR": "PTR supports reverse resolution.",
+    "MX": "MX identifies mail servers."
+  },
+  "SPX-CLI_TOOLS-012": {
+    "Extend the existing validity period": "Changing dates cannot correct a name mismatch."
+  },
+  "SPX-CLI_TOOLS-014": {
+    "Content-Security-Policy": "CSP restricts permitted web content sources.",
+    "X-Content-Type-Options": "This header prevents MIME sniffing.",
+    "Referrer-Policy": "This controls referral information."
+  },
+  "SPX-CLI_TOOLS-015": {
+    "Accept it if both filenames match": "Names can remain identical after the contents change."
+  },
+  "SPX-CLI_TOOLS-017": {
+    "An IPv4 address": "IPv4 uses A.",
+    "A mail exchanger": "Mail routing uses MX.",
+    "A reverse lookup name": "Reverse lookup uses PTR."
+  },
+  "SPX-CLI_TOOLS-018": {
+    "DHCP assignment": "Reaching the peer shows that transport connectivity already exists."
+  },
+  "SPX-CLI_TOOLS-020": {
+    "The gateway certificate is valid": "ICMP carries no TLS certificate validation."
+  },
+  "SPX-CLI_TOOLS-021": {
+    "Move the deny below the default rule": "A catch-all would still match first.",
+    "Duplicate the permit at the top": "Another broad permit still shadows the exception.",
+    "Change the default action to allow": "A permissive fallback weakens unrelated restrictions."
+  },
+  "SPX-CLI_TOOLS-024": {
+    "A remote user is authenticated": "Listening precedes user authentication.",
+    "The application has completed a transfer": "A listener does not establish a completed exchange."
+  },
+  "SPX-CLI_TOOLS-026": {
+    "An MX record at the domain apex": "MX directs inbound delivery.",
+    "A PTR record for the sender": "PTR supports reverse address resolution.",
+    "A CNAME for the recipient": "An alias does not publish the sender policy itself."
+  },
+  "SPX-CLI_TOOLS-027": {
+    "Execution safety": "Even a genuine release can contain defects.",
+    "Availability": "A digest does not measure uptime."
+  },
+  "SPX-CLI_TOOLS-029": {
+    "Default printer": "Printer defaults do not govern name resolution.",
+    "Screen lock interval": "Screen locking does not determine DNS behavior."
+  },
+  "SPX-CLI_TOOLS-030": {
+    "Local subnet route": "The local subnet is already reachable.",
+    "Host route to itself": "A self route cannot direct off-subnet traffic.",
+    "Loopback route": "Loopback keeps traffic on the local host. A default route handles destinations without a more specific route."
+  },
+  "SPX-CLI_TOOLS-032": {
+    "Account creation date": "Creation time does not establish effective rights.",
+    "Local time zone": "The local clock setting does not grant membership."
+  },
+  "SPX-CLI_TOOLS-033": {
+    "4624": "4624 records a successful logon.",
+    "4720": "4720 records account creation.",
+    "4732": "4732 records addition to a local security group."
+  },
+  "SPX-CLI_TOOLS-035": {
+    "644": "644 makes the file readable by group and others.",
+    "660": "660 grants the group read and write.",
+    "700": "700 grants unnecessary execution to the owner."
+  },
+  "SPX-CLI_TOOLS-036": {
+    "Network adapter model": "Hardware inventory cannot establish process ancestry.",
+    "System uptime alone": "Elapsed time does not identify a parent process.",
+    "Disk capacity": "Storage capacity does not identify who launched the process."
+  },
+  "SPX-CLI_TOOLS-038": {
+    "The destination is unreachable": "The destination replied later in the trace.",
+    "The destination certificate expired": "A missing hop response does not evaluate TLS identity."
+  },
+  "SPX-CLI_TOOLS-039": {
+    "UDP 161": "UDP 161 is used for SNMP polling."
+  },
+  "SPX-CLI_TOOLS-041": {
+    "File extension": "A renamed extension need not alter content.",
+    "Folder name": "A location does not authenticate bytes.",
+    "Number of report pages": "The same page count can contain modified information."
+  },
+  "SPX-CLI_TOOLS-042": {
+    "Move the service to another port": "A different port still exposes the service.",
+    "Keep it enabled but rename it": "Renaming leaves the listener active.",
+    "Increase its logging level only": "Additional logs do not eliminate the unnecessary service."
+  },
+  "SPX-PKI_CRYPT-003": {
+    "Reconfigure NTP on the already synchronized clients": "The clocks already agree. Adjusting them cannot extend the certificate validity period."
+  },
+  "SPX-PACKET_AN-029": {
+    "The sender acknowledged without requesting closure": "ACK acknowledges received data and FIN signals that the sender has finished sending."
+  },
+  "SPX-PKI_CRYPT-017": {
+    "A certificate chain with no signature over the package": "A certificate chain links a key to an identity. A signature binds that identity to the specific package."
+  }
+}

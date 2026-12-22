@@ -15,6 +15,18 @@ A free, local study workspace for Security+ SY0-701 practice. Work through quest
 | Supplemental multi-step simulations | 7 |
 | Assessments | 17 practice exams and one 16-item coverage challenge |
 
+## Study Course
+
+Open **Study Course** at `/security-plus/course`. Start at 1.1 or jump to any of 28 unlocked objectives across the five domains. Recommendations prioritize repeated and recent misses, then scheduled reviews and unseen objectives. Save a lesson with the star or use **Continue** to return to the last section.
+
+Each objective includes a guide, worked example, interactive lab, five-question quiz and related flashcards. Mark the guide as read and earn at least 80% independently in both activities to master the objective. Using hints records an assisted attempt. Retry without hints to earn independent credit. The site saves submitted results and the current section. Finish an activity before leaving to keep your answers in the current review.
+
+The 140 course questions and 28 labs have separate progress under `course/` in the study data directory. Only choosing **Practice bank** starts regular practice that contributes to your overall results. Timed exams withhold explanations until submission. Print a domain sheet or open `/security-plus/course/review` for the full review.
+
+See the [objective and item index](docs/course-coverage.md) for the lesson topics, activities and bank mapping. No textbook or PDF is needed to run the course.
+
+## Practice and results
+
 Use **Pause exam** before stepping away from an exam or timed practice. Wait for **Timer paused** before closing the tab. Reopen the attempt in **History** and choose **Resume timer** to continue. Closing the tab alone leaves the timer running.
 
 If time runs out, choose **Continue untimed** on the exam card or result page. This opens the same attempt at the first blank and keeps saved answers and flags. The original timed percentage stays visible for reference. The attempt leaves progress totals until you submit it again.

@@ -331,6 +331,8 @@ function Feedback({item,feedback,reviewContext}){
     <h3>{f.earned} / {f.possible} practice points</h3>
     {(f.explanation||f.detail||f.correctAnswer!=null)&&<FlagContent item={item} feedback={feedback} target="explanation" reviewContext={reviewContext}/>}
     {f.work&&<WorkFeedback work={f.work} possible={f.possible}/>}{f.explanation&&<p>{f.explanation}</p>}
+    {f.rationales&&item.interaction.options&&<details><summary>Why each choice fits or falls short</summary>{item.interaction.options.map(opt=><div key={optionId(opt)}><b>{optionText(opt)}</b><p>{f.rationales[optionId(opt)]}</p></div>)}</details>}
+    {(f.explanation||f.detail)&&item.objective_id&&/^\d\.\d$/.test(item.objective_id)&&<p><a className="course-link" href={'/security-plus/course/'+item.objective_id}>Study objective {item.objective_id} →</a></p>}
     {f.detail?.tasks?.map(t=>{
       const task=item.interaction.tasks?.find(task=>task.id===t.taskId);
       return <div className="sim-note" key={t.taskId}><b>{t.points}/{t.possible} · {t.label||task?.prompt||t.taskId}</b>

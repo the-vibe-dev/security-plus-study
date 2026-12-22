@@ -1,3 +1,4 @@
+import {courseApi} from './course-api.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -110,6 +111,7 @@ function validPbqResponse(task, response) {
   }
 }
 async function api(req, res, pathname) {
+  if (/^\/api\/course(\/[1-5]\.[1-9])?$/.test(pathname)) return courseApi(req,res,pathname,{dataDir:DATA_DIR,owner:USER || 'local-study-user',send,bodyBytes});
   if (pathname === '/api/health' && req.method === 'GET') return send(res, 200, { ok: true });
   if (pathname === '/api/content-reviews') return handleContentReviews(req, res, { dataDir: DATA_DIR, owner: USER && PASSWORD ? USER : '', send, bodyBytes });
   if (pathname === '/api/flashcards/review') return handleFlashcardReview(req, res, { dataDir: DATA_DIR, owner: USER || 'local-study-user', send, bodyBytes });

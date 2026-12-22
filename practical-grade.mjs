@@ -1,3 +1,4 @@
+import {explanations} from './choice-feedback.mjs';
 import {cleanField,gradeField} from './field-labs.mjs';
 import { isIP } from 'node:net';
 import { gradeCase, sanitizeCase } from './case-grade.mjs';
@@ -215,7 +216,7 @@ export function gradePractical(item, key, rawResponse) {
     }
     default: fail('Unsupported interaction type.');
   }
-  return { earned, possible: points, correct: earned === points, explanation: key.explanation || '', detail, correctAnswer: type === 'legacy_pbq' ? null : wanted, rationales: key.rationales || null };
+  return { earned, possible: points, correct: earned === points, explanation: key.explanation || '', detail, correctAnswer: type === 'legacy_pbq' ? null : wanted, rationales: explanations(item,key) || null };
 }
 
 export function simulateCli(item, key, command) {
