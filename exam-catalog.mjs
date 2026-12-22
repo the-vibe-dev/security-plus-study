@@ -1,3 +1,4 @@
+import { currentEdition, expandedExams, examPresentation } from './exam-format.mjs';
 import { createHash } from 'node:crypto';
 import { fieldLabs } from './field-labs.mjs';
 
@@ -94,7 +95,7 @@ function spread(list, seed) {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, q]) => q);
 }
-export function activeCatalog(base) {
+export function previousCatalog(base) {
   if (cache.has(base)) return cache.get(base);
   const additions = fieldLabs(base);
   const answerKeys = { ...base.answerKeys };
@@ -192,7 +193,16 @@ export function activeCatalog(base) {
   cache.set(base, result);
   return result;
 }
+const expandedCache = new WeakMap();
+export function activeCatalog(base) {
+  if (!expandedCache.has(base)) {
+    const previous = previousCatalog(base);
+    expandedCache.set(base, { ...previous, exams: expandedExams(base, previous, spread) });
+  }
+  return expandedCache.get(base);
+}
 export function forMode(content, mode) {
+  if (mode === 'exam' && content.exams[0]?.version === currentEdition) return examPresentation(content);
   if (mode !== 'exam') return content;
   const answerKeys = { ...content.answerKeys };
   const questions = content.questions.map((q) => {

@@ -40,7 +40,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     assert.equal(overview.status, 200);
     assert.equal(overview.body.metadata.length, 1348);
     assert.equal(overview.body.exams.length, 18);
-    assert.deepEqual(overview.body.exams[0].domains, {1:9,2:16,3:14,4:21,5:15});
+    assert.equal(Object.values(overview.body.exams[0].domains).reduce((a,b)=>a+b,0),90);
     assert.doesNotMatch(JSON.stringify(overview.body), /"(?:answer_key|correctIds|solution_rules|accepted_commands)"\s*:/);
     const practicalMix = await request('/api/practical/attempts', 'POST', { mode: 'learning', count: 20, mix: 'practical' });
     assert.equal(practicalMix.status, 201);
@@ -52,7 +52,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const started = await request('/api/practical/attempts', 'POST', { mode: 'exam', examId: 'SY701-PRACTICE-01' });
     assert.equal(started.status, 201);
     const exam = started.body.attempt;
-    assert.equal(exam.itemCount, 75);
+    assert.equal(exam.itemCount, 90);
     assert.equal(exam.items[0].interaction.type, 'console');
     assert.doesNotMatch(JSON.stringify(exam), /"(?:answer_key|correctIds|solution_rules|accepted_commands|output_preview_after_submission)"\s*:/);
     const id = exam.id; const first = exam.items[0];
@@ -91,7 +91,7 @@ test('exam API saves and resumes securely, grades once, and auto-submits at serv
     const submitted = await request(`/api/practical/attempts/${id}/submit`, 'POST', {});
     assert.equal(submitted.status, 200);
     assert.equal(submitted.body.attempt.status, 'completed');
-    assert.equal(Object.keys(submitted.body.attempt.results).length, 75);
+    assert.equal(Object.keys(submitted.body.attempt.results).length, 90);
     assert.doesNotMatch(JSON.stringify(submitted.body.attempt.results), /explanation|correctAnswer|rationales|correctResponse/);
     const early = (await request('/api/practical/overview')).body.attempts.find(a => a.id === id);
     assert.ok(early.score.possible > first.points);

@@ -1,4 +1,5 @@
-import {activeCatalog,forMode,edition} from './exam-catalog.mjs';
+import {currentEdition} from './exam-format.mjs';
+import {activeCatalog,previousCatalog,forMode,edition} from './exam-catalog.mjs';
 import { replaceTicket, bankPrompt, presentBankItem, cleanBankResponse, scoreBankResponse } from './bank-work.mjs';
 import fs from 'node:fs';
 import { simulations } from './case-data.mjs';
@@ -49,7 +50,8 @@ function contentForAttempt(dataDir, current, attempt) {
   if (typeof version !== 'string' || !version) error(503, 'The original study bank for this attempt is unavailable.');
   const content = version === current.version ? current : getContent(dataDir, version);
   if (attempt.contentSha256 && attempt.contentSha256 !== content.sha256) error(503, 'The study bank changed since this attempt started.');
-  return attempt.workspaceVersion===3?activeCatalog(content):content;
+  if(attempt.workspaceVersion===4)return activeCatalog(content);
+  return attempt.workspaceVersion===3?previousCatalog(content):content;
 }
 function readState(dataDir) {
   return readFileJson(path.join(dataDir, STATE_FILE), { schemaVersion: 1, attempts: {}, learning: {}, archived: {}, activityDates: [] });
@@ -65,7 +67,7 @@ function rateLimit(key, max = 360) {
 }
 // Resolve the same exam presentation for rendering, validation, resumption and grading.
 function assessmentContent(content, mode) {
-  if (content.exams[0]?.version===edition) return forMode(content,mode);
+  if ([edition,currentEdition].includes(content.exams[0]?.version)) return forMode(content,mode);
   if (mode !== 'exam') return content;
   const answerKeys = { ...content.answerKeys };
   const questions = content.questions.map(item => {
@@ -117,7 +119,7 @@ function progressSummary(attempt, byId) {
   return { ...summary, progressScore: { roles, domains } };
 }
 function attemptSummary(attempt) {
-  return { id: attempt.id, mode: attempt.mode, title: attempt.title, previousEdition: attempt.workspaceVersion!==3, excludedFromProgress: Boolean(attempt.excludedFromProgress), examId: attempt.examId, manifestVersion: attempt.manifestVersion,
+  return { id: attempt.id, mode: attempt.mode, title: attempt.title, previousEdition: attempt.workspaceVersion!==4 && (attempt.mode==='exam' || attempt.workspaceVersion!==3), excludedFromProgress: Boolean(attempt.excludedFromProgress), examId: attempt.examId, manifestVersion: attempt.manifestVersion,
     status: attempt.status, startedAt: attempt.startedAt, deadlineAt: attempt.deadlineAt, submittedAt: attempt.submittedAt,
     timedPercent: attempt.timedPercent, remainingMs: attempt.remainingMs, elapsedSeconds: attempt.elapsedSeconds, itemCount: attempt.questionIds.length, answeredCount: answerCount(attempt),
     flaggedCount: Object.values(attempt.flags || {}).filter(Boolean).length, score: attempt.score || null };
@@ -331,7 +333,7 @@ async function handlePracticalApiLocked(req, res, pathname, { dataDir, owner, se
       }
       const now = new Date();
       const id = randomUUID();
-      const attempt = { id, owner, mode, workspaceVersion: 3, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
+      const attempt = { id, owner, mode, workspaceVersion: 4, title, examId, manifestVersion: version, contentVersion: content.version, contentSha256: content.sha256, status: 'in_progress',
         startedAt: now.toISOString(), deadlineAt: limitMinutes ? new Date(now.getTime() + limitMinutes * 60000).toISOString() : null,
         submittedAt: null, elapsedSeconds: null, questionIds: selected.map((entry) => entry.item.id),
         roles: Object.fromEntries(selected.map((entry) => [entry.item.id, entry.role])), responses: {}, flags: {}, cursor: 0,

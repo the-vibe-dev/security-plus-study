@@ -1,0 +1,750 @@
+{
+  "SPX-ACRONYM_R-001": {
+    "prompt": "Which framework brings together identity verification, access decisions and records of resource use?",
+    "correct": "AAA",
+    "alternatives": [
+      "IAM",
+      "PKI",
+      "NAC"
+    ]
+  },
+  "SPX-ACRONYM_R-002": {
+    "prompt": "A security assessment evaluates unauthorized disclosure, unauthorized modification and service interruption. Which model groups these objectives?",
+    "correct": "CIA",
+    "alternatives": [
+      "AAA",
+      "RACI",
+      "PDCA"
+    ]
+  },
+  "SPX-ACRONYM_R-003": {
+    "prompt": "An organization needs a hierarchy of trust, certificate enrollment and revocation for thousands of internal services. What should it implement?",
+    "correct": "PKI",
+    "alternatives": [
+      "KMS",
+      "SSO",
+      "HSM"
+    ]
+  },
+  "SPX-ACRONYM_R-004": {
+    "prompt": "A bank needs a dedicated tamper-resistant appliance to perform high-volume signing without exporting its private keys. What should it use?",
+    "correct": "HSM",
+    "alternatives": [
+      "TPM",
+      "SED",
+      "CA"
+    ]
+  },
+  "SPX-ACRONYM_R-005": {
+    "prompt": "A laptop must release a disk encryption key only when its measured boot state matches policy. Which onboard component supports this?",
+    "correct": "TPM",
+    "alternatives": [
+      "HSM",
+      "UEFI firmware password",
+      "NIC"
+    ]
+  },
+  "SPX-ACRONYM_R-006": {
+    "prompt": "After a registration authority verifies a requester, which PKI component signs and issues the certificate?",
+    "correct": "CA",
+    "alternatives": [
+      "RA",
+      "OCSP responder",
+      "CSR"
+    ]
+  },
+  "SPX-ACRONYM_R-007": {
+    "prompt": "A web administrator generates a private key locally. What should be sent to the issuer to request a certificate without sharing that key?",
+    "correct": "CSR",
+    "alternatives": [
+      "CRL",
+      "PFX with private key",
+      "OCSP response"
+    ]
+  },
+  "SPX-ACRONYM_R-008": {
+    "prompt": "An offline appliance periodically downloads a signed list of invalidated certificate serial numbers. Which artifact is it using?",
+    "correct": "CRL",
+    "alternatives": [
+      "CSR",
+      "OCSP request",
+      "Root certificate"
+    ]
+  },
+  "SPX-ACRONYM_R-009": {
+    "prompt": "A browser needs a current status response for one certificate without retrieving a complete revocation list. Which protocol provides it?",
+    "correct": "OCSP",
+    "alternatives": [
+      "CRL",
+      "SCEP",
+      "LDAPS"
+    ]
+  },
+  "SPX-ACRONYM_R-010": {
+    "prompt": "An attacker later obtains a server’s long-term private key. Which property protects past sessions that used ephemeral key agreement?",
+    "correct": "PFS",
+    "alternatives": [
+      "Nonrepudiation",
+      "Key escrow",
+      "Certificate pinning"
+    ]
+  },
+  "SPX-ACRONYM_R-011": {
+    "prompt": "A device needs asymmetric cryptography based on points on a curve, with short keys suitable for constrained hardware. Which family fits?",
+    "correct": "ECC",
+    "alternatives": [
+      "RSA",
+      "AES",
+      "SHA"
+    ]
+  },
+  "SPX-ACRONYM_R-012": {
+    "prompt": "A storage service needs a symmetric block cipher that supports 128-, 192- and 256-bit keys. Which algorithm fits?",
+    "correct": "AES",
+    "alternatives": [
+      "RSA",
+      "ECC",
+      "SHA-256"
+    ]
+  },
+  "SPX-ACRONYM_R-013": {
+    "prompt": "A legacy integration specifies an asymmetric algorithm that uses a modulus formed from two large primes. Which algorithm is required?",
+    "correct": "RSA",
+    "alternatives": [
+      "AES",
+      "ECC",
+      "HMAC"
+    ]
+  },
+  "SPX-ACRONYM_R-014": {
+    "prompt": "An administrator compares a file with its published 256-bit digest. Which family of unkeyed hash algorithms is commonly used?",
+    "correct": "SHA",
+    "alternatives": [
+      "AES",
+      "RSA",
+      "ECDSA"
+    ]
+  },
+  "SPX-ACRONYM_R-015": {
+    "prompt": "Two systems share a secret and need a hash-based integrity check that authenticates the sender to the recipient. What should they use?",
+    "correct": "HMAC",
+    "alternatives": [
+      "SHA-256 alone",
+      "AES-CBC alone",
+      "CRC32"
+    ]
+  },
+  "SPX-ACRONYM_R-016": {
+    "prompt": "An authenticator generates a new code every 30 seconds, even if no one signs in. Which mechanism is it using?",
+    "correct": "TOTP",
+    "alternatives": [
+      "HOTP",
+      "Push approval",
+      "Smart card certificate"
+    ]
+  },
+  "SPX-ACRONYM_R-017": {
+    "prompt": "A hardware token advances its counter each time the user presses a button. Which mechanism generates these codes?",
+    "correct": "HOTP",
+    "alternatives": [
+      "TOTP",
+      "FIDO2",
+      "SMS delivery"
+    ]
+  },
+  "SPX-ACRONYM_R-018": {
+    "prompt": "Which approach encrypts an entire storage volume, including temporary files and swap space, on a powered-off laptop?",
+    "correct": "FDE",
+    "alternatives": [
+      "File-level encryption",
+      "Database encryption",
+      "TLS"
+    ]
+  },
+  "SPX-ACRONYM_R-019": {
+    "prompt": "Which protocol protects a browser session by negotiating keys and authenticating the web server with a certificate?",
+    "correct": "TLS",
+    "alternatives": [
+      "IPsec",
+      "S/MIME",
+      "SSH"
+    ]
+  },
+  "SPX-ACRONYM_R-020": {
+    "prompt": "A drive controller automatically encrypts every sector in hardware independent of the operating system. What type of drive is this?",
+    "correct": "SED",
+    "alternatives": [
+      "TPM",
+      "HSM",
+      "NAS"
+    ]
+  },
+  "SPX-ACRONYM_R-021": {
+    "prompt": "A well-funded group maintains covert access to a strategic target over several years. Which term best describes this threat?",
+    "correct": "APT",
+    "alternatives": [
+      "Insider threat",
+      "Hacktivist campaign",
+      "Opportunistic fraud"
+    ]
+  },
+  "SPX-ACRONYM_R-022": {
+    "prompt": "A web service is overwhelmed by simultaneous traffic from thousands of compromised devices. Which term most specifically describes this incident?",
+    "correct": "DDoS",
+    "alternatives": [
+      "Single-source DoS",
+      "DNS poisoning",
+      "Replay attack"
+    ]
+  },
+  "SPX-ACRONYM_R-023": {
+    "prompt": "A single client exhausts a service’s connection pool and prevents legitimate access. Which availability attack is evident?",
+    "correct": "DoS",
+    "alternatives": [
+      "DDoS",
+      "On-path attack",
+      "Session replay"
+    ]
+  },
+  "SPX-ACRONYM_R-024": {
+    "prompt": "An analyst must correlate the same publicly disclosed vulnerability across vendor advisories and scanner reports. Which identifier should be used?",
+    "correct": "CVE",
+    "alternatives": [
+      "CWE",
+      "CVSS",
+      "CPE"
+    ]
+  },
+  "SPX-ACRONYM_R-025": {
+    "prompt": "A team wants a standardized numerical measure of technical vulnerability severity. Which system provides one?",
+    "correct": "CVSS",
+    "alternatives": [
+      "CVE",
+      "CWE",
+      "KEV"
+    ]
+  },
+  "SPX-ACRONYM_R-026": {
+    "prompt": "An administrator needs alerts when protected configuration files differ from a trusted hash baseline. Which capability fits?",
+    "correct": "FIM",
+    "alternatives": [
+      "DLP",
+      "NAC",
+      "MDM"
+    ]
+  },
+  "SPX-ACRONYM_R-027": {
+    "prompt": "Untrusted data stored in a profile runs as script in another visitor’s browser. Which vulnerability is present?",
+    "correct": "XSS",
+    "alternatives": [
+      "CSRF",
+      "SQL injection",
+      "SSRF"
+    ]
+  },
+  "SPX-ACRONYM_R-028": {
+    "prompt": "A signed-in user visits an unrelated page that causes the browser to submit an unwanted transaction using the existing session. Which weakness is illustrated?",
+    "correct": "CSRF",
+    "alternatives": [
+      "XSS",
+      "SSRF",
+      "SQL injection"
+    ]
+  },
+  "SPX-ACRONYM_R-029": {
+    "prompt": "A switch must place finance and guest devices in separate Layer 2 broadcast domains on the same hardware. What should be configured?",
+    "correct": "VLAN",
+    "alternatives": [
+      "VPN",
+      "NAT",
+      "ACL"
+    ]
+  },
+  "SPX-ACRONYM_R-030": {
+    "prompt": "An administrator centrally programs packet forwarding on multiple switches through a controller that separates control and data planes. Which architecture fits?",
+    "correct": "SDN",
+    "alternatives": [
+      "SD-WAN overlay only",
+      "NAC",
+      "VLAN"
+    ]
+  },
+  "SPX-ACRONYM_R-031": {
+    "prompt": "A business wants a cloud-delivered architecture combining wide-area networking and security services for branch and remote users. What fits?",
+    "correct": "SASE",
+    "alternatives": [
+      "CASB alone",
+      "ZTNA alone",
+      "MPLS alone"
+    ]
+  },
+  "SPX-ACRONYM_R-032": {
+    "prompt": "A company needs visibility and policy enforcement between employees and sanctioned cloud applications. Which cloud-specific broker fits?",
+    "correct": "CASB",
+    "alternatives": [
+      "WAF",
+      "NAC",
+      "EDR"
+    ]
+  },
+  "SPX-ACRONYM_R-033": {
+    "prompt": "The provider supplies virtual machines and networking. The customer patches the guest operating system. Which service model is this?",
+    "correct": "IaaS",
+    "alternatives": [
+      "PaaS",
+      "SaaS",
+      "FaaS"
+    ]
+  },
+  "SPX-ACRONYM_R-034": {
+    "prompt": "Developers deploy application code while the provider manages the operating system and runtime. Which service model fits?",
+    "correct": "PaaS",
+    "alternatives": [
+      "IaaS",
+      "SaaS",
+      "Colocation"
+    ]
+  },
+  "SPX-ACRONYM_R-035": {
+    "prompt": "Employees subscribe to a complete hosted payroll application and manage only their data and user settings. Which model fits?",
+    "correct": "SaaS",
+    "alternatives": [
+      "PaaS",
+      "IaaS",
+      "Colocation"
+    ]
+  },
+  "SPX-ACRONYM_R-036": {
+    "prompt": "A tenant needs a logically isolated cloud network with its own subnets and routing tables. What should be provisioned?",
+    "correct": "VPC",
+    "alternatives": [
+      "VPN",
+      "CASB",
+      "CDN"
+    ]
+  },
+  "SPX-ACRONYM_R-037": {
+    "prompt": "A security team needs to aggregate events from many platforms and correlate them into alerts. Which platform is designed for this?",
+    "correct": "SIEM",
+    "alternatives": [
+      "SOAR",
+      "DLP",
+      "WAF"
+    ]
+  },
+  "SPX-ACRONYM_R-038": {
+    "prompt": "An approved playbook must enrich an alert, create a ticket and coordinate containment through separate products. Which capability fits?",
+    "correct": "SOAR",
+    "alternatives": [
+      "SIEM log collection",
+      "FIM",
+      "NIDS"
+    ]
+  },
+  "SPX-ACRONYM_R-039": {
+    "prompt": "Which operational team continuously monitors security alerts, triages incidents and coordinates the initial response?",
+    "correct": "SOC",
+    "alternatives": [
+      "NOC",
+      "CAB",
+      "PMO"
+    ]
+  },
+  "SPX-ACRONYM_R-040": {
+    "prompt": "Log timestamps differ across systems. Which protocol synchronizes their clocks with a trusted time source?",
+    "correct": "NTP",
+    "alternatives": [
+      "SNMP",
+      "Syslog",
+      "DNS"
+    ]
+  },
+  "SPX-ACRONYM_R-041": {
+    "prompt": "A monitoring system polls router interface counters and receives device traps. Which protocol is it using?",
+    "correct": "SNMP",
+    "alternatives": [
+      "NTP",
+      "SSH",
+      "Syslog"
+    ]
+  },
+  "SPX-ACRONYM_R-042": {
+    "prompt": "An administrator needs an encrypted interactive shell on a Linux server. Which protocol is designed for this?",
+    "correct": "SSH",
+    "alternatives": [
+      "RDP",
+      "SFTP",
+      "Telnet"
+    ]
+  },
+  "SPX-ACRONYM_R-043": {
+    "prompt": "A Windows administrator needs a remote graphical desktop using the native Microsoft protocol. Which protocol fits?",
+    "correct": "RDP",
+    "alternatives": [
+      "SSH",
+      "SMB",
+      "WinRM"
+    ]
+  },
+  "SPX-ACRONYM_R-044": {
+    "prompt": "Windows clients need shared folders and network printer access through the native file-sharing protocol. Which protocol is appropriate?",
+    "correct": "SMB",
+    "alternatives": [
+      "SFTP",
+      "RDP",
+      "LDAP"
+    ]
+  },
+  "SPX-ACRONYM_R-045": {
+    "prompt": "Which risk metric estimates expected financial loss per year by combining event frequency with the loss per occurrence?",
+    "correct": "ALE",
+    "alternatives": [
+      "SLE",
+      "ARO",
+      "EF"
+    ]
+  },
+  "SPX-ACRONYM_R-046": {
+    "prompt": "Which metric represents the expected monetary loss from one incident before considering its annual frequency?",
+    "correct": "SLE",
+    "alternatives": [
+      "ALE",
+      "ARO",
+      "EF"
+    ]
+  },
+  "SPX-ACRONYM_R-047": {
+    "prompt": "A risk register expresses the expected number of incidents per year. Which value is being recorded?",
+    "correct": "ARO",
+    "alternatives": [
+      "SLE",
+      "ALE",
+      "EF"
+    ]
+  },
+  "SPX-ACRONYM_R-048": {
+    "prompt": "A continuity team is identifying critical business functions, dependencies and the cost of disruption over time. Which assessment is it performing?",
+    "correct": "BIA",
+    "alternatives": [
+      "DRP",
+      "BCP",
+      "SLA"
+    ]
+  },
+  "SPX-ACRONYM_R-049": {
+    "prompt": "Which plan describes how critical business operations will continue using alternate procedures during an extended outage?",
+    "correct": "BCP",
+    "alternatives": [
+      "DRP",
+      "IRP",
+      "BIA"
+    ]
+  },
+  "SPX-ACRONYM_R-050": {
+    "prompt": "The business requires an application to resume within two hours after an outage. What does this limit specify?",
+    "correct": "RTO",
+    "alternatives": [
+      "RPO",
+      "MTTR",
+      "MTBF"
+    ]
+  },
+  "SPX-ACRONYM_R-051": {
+    "prompt": "A database owner can tolerate losing no more than 15 minutes of recent transactions. Which objective is being set?",
+    "correct": "RPO",
+    "alternatives": [
+      "RTO",
+      "MTTR",
+      "MTBF"
+    ]
+  },
+  "SPX-ACRONYM_R-052": {
+    "prompt": "Operations measures the average elapsed time to repair a failed service across the last ten incidents. Which metric is this?",
+    "correct": "MTTR",
+    "alternatives": [
+      "MTBF",
+      "RTO",
+      "RPO"
+    ]
+  },
+  "SPX-CLI_TOOLS-002": {
+    "prompt": "A resolver's logs show a client query followed by a matching DNS reply over UDP. What does the exchange establish?",
+    "correct": "The resolver replied to that query",
+    "alternatives": [
+      "All zone transfers are authorized",
+      "The response was signed by DNSSEC",
+      "All clients can resolve the name"
+    ],
+    "explanation": "One completed exchange establishes service for that client. It cannot establish other clients’ access or validation of signatures."
+  },
+  "SPX-CLI_TOOLS-003": {
+    "prompt": "A browser loads a secure page from a server that does not reply to ICMP echo requests. Which explanation best fits both observations?",
+    "correct": "The firewall treats ICMP and HTTPS separately",
+    "alternatives": [
+      "The server is offline",
+      "TLS requires ICMP to work",
+      "The web service must be using plaintext"
+    ],
+    "explanation": "Application traffic can be allowed while ICMP echo traffic is filtered."
+  },
+  "SPX-CLI_TOOLS-005": {
+    "prompt": "A host inventory shows a TCP service bound only to 127.0.0.1. Which description best fits this listener?",
+    "correct": "It accepts direct connections through local loopback",
+    "alternatives": [
+      "It listens on all IPv4 interfaces",
+      "It serves only remote IPv6 clients",
+      "It requires a public address"
+    ],
+    "explanation": "An IPv4 loopback binding limits direct connections to the host itself."
+  },
+  "SPX-CLI_TOOLS-006": {
+    "prompt": "A server inventory shows UDP 123 bound to its time service. What should an administrator expect in the transport logs?",
+    "correct": "Datagrams without a TCP handshake",
+    "alternatives": [
+      "A SYN followed by SYN-ACK",
+      "A persistent TCP session",
+      "A TCP FIN sequence after every reply"
+    ],
+    "explanation": "UDP carries independent datagrams. The standard NTP exchange does not require TCP session establishment."
+  },
+  "SPX-CLI_TOOLS-008": {
+    "prompt": "An employee laptop has only the IPv4 address 169.254.42.17 and no default gateway. Other users have normal leases. What should support investigate first?",
+    "correct": "DHCP connectivity for that client",
+    "alternatives": [
+      "TLS certificate expiration",
+      "Mail relay configuration",
+      "Domain password complexity"
+    ],
+    "explanation": "An IPv4 link-local address often appears when the host cannot obtain a DHCP lease."
+  },
+  "SPX-CLI_TOOLS-009": {
+    "prompt": "A mail administrator wants receiving servers to verify which hosts can send for the envelope domain. Which DNS data should be reviewed?",
+    "correct": "SPF policy in a TXT record",
+    "alternatives": [
+      "MX preference",
+      "A PTR record for the recipient",
+      "A CAA policy"
+    ],
+    "explanation": "SPF lists authorized senders in DNS TXT data. MX specifies inbound mail routing."
+  },
+  "SPX-CLI_TOOLS-011": {
+    "prompt": "An internal application moved to another IPv4 address. Which DNS resource record normally maps its host name directly to the new address?",
+    "correct": "A",
+    "alternatives": [
+      "AAAA",
+      "PTR",
+      "MX"
+    ],
+    "explanation": "An A record maps a name to IPv4. AAAA stores IPv6 and PTR supports reverse lookups."
+  },
+  "SPX-CLI_TOOLS-012": {
+    "prompt": "The certificate presented for shop.example.test is current and trusted but only lists mail.example.test in its SAN. Which change resolves the warning?",
+    "correct": "Issue a certificate covering the requested host",
+    "alternatives": [
+      "Extend the existing validity period",
+      "Install another copy of the root",
+      "Enable a newer TLS version"
+    ],
+    "explanation": "A trusted chain and valid dates do not establish the requested server identity. The SAN must cover the host."
+  },
+  "SPX-CLI_TOOLS-014": {
+    "prompt": "Which HTTP response header tells a browser to require HTTPS on future visits for a specified period?",
+    "correct": "Strict-Transport-Security",
+    "alternatives": [
+      "Content-Security-Policy",
+      "X-Content-Type-Options",
+      "Referrer-Policy"
+    ],
+    "explanation": "HSTS instructs the browser to use secure transport for the policy lifetime."
+  },
+  "SPX-CLI_TOOLS-015": {
+    "prompt": "A forensic copy has a different SHA-256 digest from the preserved original. What should the analyst do before relying on it?",
+    "correct": "Document the mismatch and repeat verified acquisition",
+    "alternatives": [
+      "Change the recorded source digest",
+      "Accept it if both filenames match",
+      "Delete the original after comparing sizes"
+    ],
+    "explanation": "The mismatch indicates that integrity has not been established. Preserve the original and investigate acquisition."
+  },
+  "SPX-CLI_TOOLS-017": {
+    "prompt": "A packet report shows a client sending a DNS question for an AAAA record. What data is the client requesting?",
+    "correct": "An IPv6 address",
+    "alternatives": [
+      "An IPv4 address",
+      "A mail exchanger",
+      "A reverse lookup name"
+    ],
+    "explanation": "AAAA records map names to IPv6 addresses regardless of the transport used to send the query."
+  },
+  "SPX-CLI_TOOLS-018": {
+    "prompt": "An endpoint log shows a successful TCP handshake to port 443 followed by a certificate validation error. Which stage failed?",
+    "correct": "TLS peer authentication",
+    "alternatives": [
+      "Initial TCP connection",
+      "DHCP assignment",
+      "DNS name lookup"
+    ],
+    "explanation": "The transport connection succeeded. Certificate validation occurs during TLS negotiation."
+  },
+  "SPX-CLI_TOOLS-020": {
+    "prompt": "An administrator receives an ICMP echo reply from a gateway. Which conclusion is supported?",
+    "correct": "The gateway responded to ICMP at that time",
+    "alternatives": [
+      "The gateway permits every application",
+      "The gateway certificate is valid",
+      "The DNS server is operating correctly"
+    ],
+    "explanation": "An echo reply demonstrates limited reachability. Application and identity checks are separate."
+  },
+  "SPX-CLI_TOOLS-021": {
+    "prompt": "A first-match firewall permits a subnet before a rule denying one host in it for the same service. What should change?",
+    "correct": "Place the specific deny before the broader permit",
+    "alternatives": [
+      "Move the deny below the default rule",
+      "Duplicate the permit at the top",
+      "Change the default action to allow"
+    ],
+    "explanation": "The broader rule currently matches the host first. Evaluate the exception before permitting the subnet."
+  },
+  "SPX-CLI_TOOLS-023": {
+    "prompt": "An inbound policy defaults to deny. A new web service needs HTTPS from a single load balancer. Which rule is most restrictive while meeting the requirement?",
+    "correct": "Permit TCP 443 from the balancer to the web host",
+    "alternatives": [
+      "Permit TCP 443 from the entire LAN",
+      "Permit all TCP from the balancer",
+      "Permit UDP 443 from the balancer for a TCP-only service"
+    ],
+    "explanation": "Constrain the source, destination, protocol and port together."
+  },
+  "SPX-CLI_TOOLS-024": {
+    "prompt": "A Windows service is listed in the LISTEN state with no established sessions. Which statement best describes it?",
+    "correct": "It is waiting for connection requests",
+    "alternatives": [
+      "A remote user is authenticated",
+      "The firewall permits public access",
+      "The application has completed a transfer"
+    ],
+    "explanation": "A listening socket describes local state. It gives no assurance of remote access or authentication."
+  },
+  "SPX-CLI_TOOLS-026": {
+    "prompt": "A mail gateway must obtain a domain’s DMARC policy. Which DNS location contains that policy?",
+    "correct": "A TXT record under _dmarc",
+    "alternatives": [
+      "An MX record at the domain apex",
+      "A PTR record for the sender",
+      "A CNAME for the recipient"
+    ],
+    "explanation": "DMARC policy is published as TXT data under the domain’s _dmarc name."
+  },
+  "SPX-CLI_TOOLS-027": {
+    "prompt": "A downloaded installer matches a SHA-256 digest published through an independently authenticated vendor channel. Which property does this comparison most directly verify?",
+    "correct": "File integrity",
+    "alternatives": [
+      "Execution safety",
+      "Confidentiality",
+      "Availability"
+    ],
+    "explanation": "The digest comparison checks whether the bytes match the vendor release. It cannot guarantee safe behavior."
+  },
+  "SPX-CLI_TOOLS-029": {
+    "prompt": "A workstation reaches internal applications by IP address but cannot resolve their names. Which client setting should be checked first?",
+    "correct": "DNS server addresses",
+    "alternatives": [
+      "Default printer",
+      "System proxy password",
+      "Screen lock interval"
+    ],
+    "explanation": "Working IP connectivity and failed name lookups point to the configured resolvers."
+  },
+  "SPX-CLI_TOOLS-030": {
+    "prompt": "A laptop reaches its own subnet but has no route to any external network. Which missing route most directly explains this?",
+    "correct": "Default route",
+    "alternatives": [
+      "Loopback route",
+      "Local subnet route",
+      "Host route to itself"
+    ],
+    "explanation": "The default route provides a next hop for destinations without a more specific entry."
+  },
+  "SPX-CLI_TOOLS-032": {
+    "prompt": "A support account retains administrator privileges after a transfer. The user has no direct assignment. What should the reviewer inspect next?",
+    "correct": "Nested group memberships",
+    "alternatives": [
+      "Account creation date",
+      "Password age",
+      "Local time zone"
+    ],
+    "explanation": "Membership in an administrative group can grant privileges indirectly."
+  },
+  "SPX-CLI_TOOLS-033": {
+    "prompt": "Which Windows Security event indicates a failed sign-in attempt?",
+    "correct": "4625",
+    "alternatives": [
+      "4624",
+      "4720",
+      "4732"
+    ],
+    "explanation": "Event 4625 records a failed logon. 4624 indicates success and the other events concern account or group changes."
+  },
+  "SPX-CLI_TOOLS-035": {
+    "prompt": "A private key file should be readable and writable only by its owner. Which UNIX permission mode meets that requirement?",
+    "correct": "600",
+    "alternatives": [
+      "644",
+      "660",
+      "700"
+    ],
+    "explanation": "The owner receives read and write permissions. Group and other users receive none. Execute permission is unnecessary."
+  },
+  "SPX-CLI_TOOLS-036": {
+    "prompt": "An endpoint alert reports an unexpected process launch. Which evidence best identifies the application responsible for starting it?",
+    "correct": "Parent process identifier and creation event",
+    "alternatives": [
+      "Network adapter model",
+      "System uptime alone",
+      "Disk capacity"
+    ],
+    "explanation": "The parent identifier and matching creation event establish process lineage."
+  },
+  "SPX-CLI_TOOLS-038": {
+    "prompt": "A path diagnostic shows no response at one intermediate hop but receives replies from later hops and the destination. What is the best interpretation?",
+    "correct": "The intermediate device may suppress diagnostic replies while forwarding traffic",
+    "alternatives": [
+      "All traffic stopped at that hop",
+      "The destination is unreachable",
+      "The destination certificate expired"
+    ],
+    "explanation": "Later replies demonstrate forwarding beyond the silent hop. Devices may limit diagnostic messages."
+  },
+  "SPX-CLI_TOOLS-039": {
+    "prompt": "Several authentication failures coincide with clock drift. Which outbound service should clients use to synchronize with an approved time source?",
+    "correct": "UDP 123",
+    "alternatives": [
+      "UDP 161",
+      "TCP 636",
+      "TCP 443"
+    ],
+    "explanation": "Standard NTP uses UDP 123. Accurate time supports authentication and event correlation."
+  },
+  "SPX-CLI_TOOLS-041": {
+    "prompt": "An auditor needs to confirm that an archived service inventory has remained unchanged since collection. What should the team compare with a trusted baseline?",
+    "correct": "Cryptographic digest",
+    "alternatives": [
+      "File extension",
+      "Folder name",
+      "Number of report pages"
+    ],
+    "explanation": "A protected reference digest enables detection of changes to the report contents."
+  },
+  "SPX-CLI_TOOLS-042": {
+    "prompt": "A server baseline allows HTTPS only. Its current configuration also enables an unused remote desktop service. Which action best reduces unnecessary exposure?",
+    "correct": "Disable the unused service and verify the baseline",
+    "alternatives": [
+      "Move the service to another port",
+      "Keep it enabled but rename it",
+      "Increase its logging level only"
+    ],
+    "explanation": "Removing unneeded services reduces the attack surface. Renaming or logging a service leaves it running."
+  }
+}
